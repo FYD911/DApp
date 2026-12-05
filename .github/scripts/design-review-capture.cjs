@@ -14,12 +14,22 @@ const designCss = `
     max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
 `;
 
+async function screenshot(page) {
+  await page.bringToFront();
+  try {
+    return await page.screenshot({ animations: 'disabled' });
+  } catch (error) {
+    if (!String(error.message).includes('Unable to capture screenshot')) throw error;
+    return page.screenshot({ animations: 'disabled' });
+  }
+}
+
 async function captureDesign(page, base, id) {
   await page.goto(new URL(`index.html#${id}`, base).href);
   await page.addStyleTag({ content: designCss });
   await page.locator(`#page-${id}`).waitFor({ state: 'visible' });
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  return page.screenshot({ animations: 'disabled' });
+  return screenshot(page);
 }
 
 async function captureApp(page, base, id) {
@@ -35,7 +45,7 @@ async function captureApp(page, base, id) {
   const hash = new URL(page.url()).hash;
   assert.ok(hash === fragment || (id === 'Splash' && hash === ''),
     `Unexpected Flutter route for ${id}: ${hash}`);
-  return page.screenshot({ animations: 'disabled' });
+  return screenshot(page);
 }
 
 function join(left, right) {
@@ -72,17 +82,17 @@ async function main() {
       });
       try {
         const design = await context.newPage();
+        const designImage = await captureDesign(design, designBase, id);
+        await design.close();
+
         const app = await context.newPage();
         await app.addInitScript(() => {
           window.addEventListener('flutter-first-frame', () => {
             window.designReviewFirstFrame = true;
           }, { once: true });
         });
-        const pair = await Promise.all([
-          captureDesign(design, designBase, id),
-          captureApp(app, appBase, id),
-        ]);
-        await fs.writeFile(path.join(output, `${id}.png`), join(...pair));
+        const appImage = await captureApp(app, appBase, id);
+        await fs.writeFile(path.join(output, `${id}.png`), join(designImage, appImage));
         console.log(`Captured ${id}`);
       } catch (error) {
         failures.push(id);
