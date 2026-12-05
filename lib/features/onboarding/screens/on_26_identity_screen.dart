@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
@@ -96,24 +95,6 @@ class _On26IdentityScreenState extends ConsumerState<On26IdentityScreen> {
     context.push('/onboarding/on-27');
   }
 
-  Widget _choice(String option, bool selected, VoidCallback onPressed) =>
-      ChoiceChip(
-        label: Text(option),
-        selected: selected,
-        showCheckmark: false,
-        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        labelPadding: const EdgeInsets.symmetric(horizontal: 8),
-        labelStyle: TextStyle(
-          color: selected ? AppColors.dark : AppColors.text,
-        ),
-        selectedColor: AppColors.text,
-        backgroundColor: AppColors.surface,
-        shape: const StadiumBorder(),
-        side: BorderSide.none,
-        onSelected: (_) => onPressed(),
-      );
-
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
     footerBottom: 16,
@@ -129,15 +110,15 @@ class _On26IdentityScreenState extends ConsumerState<On26IdentityScreen> {
           runSpacing: 8,
           children: [
             for (final option in _genders)
-              _choice(
+              DesignPill(
                 option,
-                _gender == option,
-                () => setState(() => _gender = option),
+                selected: _gender == option,
+                onPressed: () => setState(() => _gender = option),
               ),
-            _choice(
+            DesignPill(
               _genders.contains(_gender) ? 'More options' : _gender,
-              !_genders.contains(_gender),
-              _moreGenders,
+              selected: !_genders.contains(_gender),
+              onPressed: _moreGenders,
             ),
           ],
         ),
@@ -147,14 +128,19 @@ class _On26IdentityScreenState extends ConsumerState<On26IdentityScreen> {
           runSpacing: 8,
           children: [
             for (final option in {..._orientations, ..._orientation})
-              _choice(option, _orientation.contains(option), () {
-                setState(() {
-                  if (!_orientation.remove(option) && _orientation.length < 3) {
-                    _orientation.add(option);
-                  }
-                  _showOrientationError = false;
-                });
-              }),
+              DesignPill(
+                option,
+                selected: _orientation.contains(option),
+                onPressed: () {
+                  setState(() {
+                    if (!_orientation.remove(option) &&
+                        _orientation.length < 3) {
+                      _orientation.add(option);
+                    }
+                    _showOrientationError = false;
+                  });
+                },
+              ),
           ],
         ),
         if (_showOrientationError)

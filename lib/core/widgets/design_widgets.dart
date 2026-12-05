@@ -461,24 +461,41 @@ class DesignPanel extends StatelessWidget {
 }
 
 class DesignPill extends StatelessWidget {
-  const DesignPill(this.label, {required this.onPressed, super.key});
+  const DesignPill(
+    this.label, {
+    required this.onPressed,
+    this.selected,
+    super.key,
+  });
   final String label;
   final VoidCallback onPressed;
+  final bool? selected;
 
   @override
-  Widget build(BuildContext context) => TextButton(
-    style: TextButton.styleFrom(
-      minimumSize: const Size(0, 34),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-      foregroundColor: AppColors.text,
-      backgroundColor: AppColors.surface,
-      textStyle: Theme.of(
-        context,
-      ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    child: DecoratedBox(
+      decoration: ShapeDecoration(
+        gradient: selected == true ? AppColors.actionGradient : null,
+        shape: const StadiumBorder(),
+      ),
+      child: TextButton(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 34),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.standard,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+          shape: const StadiumBorder(),
+          foregroundColor: AppColors.text,
+          backgroundColor: selected == true
+              ? Colors.transparent
+              : AppColors.surface,
+          textStyle: AppTheme.cardTitle.copyWith(fontSize: 13),
+        ),
+        onPressed: onPressed,
+        child: Text(label),
+      ),
     ),
-    onPressed: onPressed,
-    child: Text(label),
   );
 }
 
