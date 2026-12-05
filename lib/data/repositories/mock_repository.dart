@@ -11,6 +11,13 @@ class MockRepository {
   String get invite => 'AVA-7K2Q';
   final profiles = demoProfiles;
   final spaces = demoDiscoverSpaces;
+  final interestModes = demoInterestModes;
+  final recentlyPassed = demoRecentlyPassed;
+  final standouts = demoStandouts;
+  final passingThoughts = demoPassingThoughts;
+  final incomingViews = demoIncomingViews;
+  final outgoingViews = demoOutgoingViews;
+  final spotlightIds = demoSpotlightIds;
   final secondLookIds = demoSecondLookIds;
   final crossedPaths = demoCrossedPaths;
   final boostStats = demoBoostStats;

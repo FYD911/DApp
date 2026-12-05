@@ -22,6 +22,18 @@ import '../../features/discover/screens/ds_15_boost_screen.dart';
 import '../../features/discover/screens/ds_16_type_feedback_screen.dart';
 import '../../features/discover/screens/ds_17_reset_feed_screen.dart';
 import '../../features/discover/screens/ds_18_crossed_paths_screen.dart';
+import '../../features/discover/screens/ds_19_interest_modes_screen.dart';
+import '../../features/discover/screens/ds_20_explore_more_screen.dart';
+import '../../features/discover/screens/ds_21_recently_passed_screen.dart';
+import '../../features/discover/screens/ds_22_today_screen.dart';
+import '../../features/discover/screens/ds_23_standouts_screen.dart';
+import '../../features/discover/screens/ds_24_passing_thoughts_screen.dart';
+import '../../features/discover/screens/ds_25_add_thought_screen.dart';
+import '../../features/discover/screens/ds_26_ai_search_screen.dart';
+import '../../features/discover/screens/ds_27_profile_views_screen.dart';
+import '../../features/discover/screens/ds_28_spotlight_screen.dart';
+import '../../features/discover/screens/ds_29_instant_match_screen.dart';
+import '../../features/discover/screens/ds_30_instant_match_confirmed_screen.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/onboarding/screens/on_01_welcome_screen.dart';
 import '../../features/onboarding/screens/on_02_waitlist_screen.dart';
@@ -199,6 +211,54 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/discover/ds-18',
             builder: (_, _) => const Ds18CrossedPathsScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-19',
+            builder: (_, _) => const Ds19InterestModesScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-20',
+            builder: (_, _) => const Ds20ExploreMoreScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-21',
+            builder: (_, _) => const Ds21RecentlyPassedScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-22',
+            builder: (_, _) => const Ds22TodayScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-23',
+            builder: (_, _) => const Ds23StandoutsScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-24',
+            builder: (_, _) => const Ds24PassingThoughtsScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-25',
+            builder: (_, _) => const Ds25AddThoughtScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-26',
+            builder: (_, _) => const Ds26AiSearchScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-27',
+            builder: (_, _) => const Ds27ProfileViewsScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-28',
+            builder: (_, _) => const Ds28SpotlightScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-29',
+            builder: (_, _) => const Ds29InstantMatchScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-30',
+            builder: (_, _) => const Ds30InstantMatchConfirmedScreen(),
           ),
           for (final tab in MainTab.values.where(
             (tab) => tab != MainTab.discover,

@@ -54,6 +54,7 @@ class _CrossedPathRow extends ConsumerWidget {
     final profile = ref.watch(mockRepositoryProvider).discoverProfile(id);
     return DesignRow(
       title: profile.nameAndAge,
+      minHeight: 66,
       subtitle: detail,
       trailing: DesignCopy(day, size: 13),
       leading: Container(

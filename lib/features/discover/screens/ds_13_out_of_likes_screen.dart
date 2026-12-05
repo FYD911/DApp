@@ -82,7 +82,7 @@ class _Ds13OutOfLikesScreenState extends State<Ds13OutOfLikesScreen> {
             style: const TextStyle(
               color: AppColors.hot,
               fontSize: 40,
-              height: 1.2,
+              height: 1.1,
               fontWeight: FontWeight.w800,
               fontVariations: [FontVariation('wght', 800)],
               letterSpacing: 0,

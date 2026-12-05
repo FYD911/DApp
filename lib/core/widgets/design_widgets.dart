@@ -349,6 +349,7 @@ class DesignField extends StatelessWidget {
     this.fillColor,
     this.textStyle = const TextStyle(fontSize: 16),
     this.verticalPadding = 14,
+    this.constraints,
     super.key,
   });
   final String label;
@@ -362,6 +363,7 @@ class DesignField extends StatelessWidget {
   final Color? fillColor;
   final TextStyle textStyle;
   final double verticalPadding;
+  final BoxConstraints? constraints;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -392,6 +394,7 @@ class DesignField extends StatelessWidget {
           style: textStyle,
           decoration: InputDecoration(
             hintText: hint,
+            constraints: constraints,
             fillColor: fillColor,
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),

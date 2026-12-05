@@ -267,6 +267,42 @@ class _SamplePortrait extends StatelessWidget {
   );
 }
 
+class DiscoverInitial extends StatelessWidget {
+  const DiscoverInitial(
+    this.initial, {
+    this.size = 44,
+    this.fontSize = 17,
+    super.key,
+  });
+
+  final String initial;
+  final double size;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          colors: [AppColors.rich, AppColors.deepPurple],
+        ),
+      ),
+      child: Text(
+        initial,
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0,
+        ),
+      ),
+    ),
+  );
+}
+
 class DiscoverProfileTile extends StatelessWidget {
   const DiscoverProfileTile(this.profile, {required this.height, super.key});
 
@@ -307,6 +343,7 @@ class ProfileSwipeCard extends StatelessWidget {
     required this.onPass,
     required this.onLike,
     this.swipeEnabled = false,
+    this.lowerDetails = false,
     super.key,
   });
 
@@ -315,6 +352,7 @@ class ProfileSwipeCard extends StatelessWidget {
   final VoidCallback onPass;
   final VoidCallback onLike;
   final bool swipeEnabled;
+  final bool lowerDetails;
 
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -358,7 +396,7 @@ class ProfileSwipeCard extends StatelessWidget {
           Positioned(
             left: 18,
             right: 18,
-            bottom: 86,
+            bottom: lowerDetails ? 76 : 86,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 4,

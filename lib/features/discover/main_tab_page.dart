@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/widgets/design_widgets.dart';
 import '../../data/repositories/mock_repository.dart';
 import 'discover_session.dart';
+import 'discover_extras_state.dart';
 import 'discover_widgets.dart';
 
 class MainTabPage extends ConsumerWidget {
@@ -16,6 +17,8 @@ class MainTabPage extends ConsumerWidget {
     final repo = ref.watch(mockRepositoryProvider);
     final onboarding = ref.watch(onboardingProvider);
     final liked = ref.watch(discoverProvider).liked;
+    final maybe = ref.watch(maybeListProvider);
+    final instant = ref.watch(instantMatchProvider);
     final profiles = {
       for (final profile in repo.discoverProfiles) profile.person.id: profile,
     };
@@ -46,6 +49,16 @@ class MainTabPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: switch (tab) {
           MainTab.likes => [
+            if (maybe.isNotEmpty) ...[
+              const DesignHeading('Maybe list', size: 24),
+              for (final id in maybe)
+                if (profiles[id] case final profile?)
+                  DesignRow(
+                    title: profile.nameAndAge,
+                    subtitle: profile.location,
+                    onTap: () => openDiscoverProfile(context, profile),
+                  ),
+            ],
             const DesignHeading('Likes you'),
             for (final id in repo.likes)
               if (profiles[id] case final profile?)
@@ -67,6 +80,14 @@ class MainTabPage extends ConsumerWidget {
             ],
           ],
           MainTab.chats => [
+            if (instant != null)
+              DesignRow(
+                title: 'Aisha',
+                subtitle: 'Instant Match · ${instant.zone}',
+                onTap: () => showDetails('Aisha', const [
+                  DesignCopy('You matched through Instant Match.'),
+                ]),
+              ),
             for (final chat in repo.chats)
               if (profiles[chat.profileId] case final profile?)
                 DesignRow(
@@ -116,6 +137,17 @@ class MainTabPage extends ConsumerWidget {
           ],
           MainTab.profile => [
             const DesignHeading('Your profile'),
+            for (final (title, path) in [
+              ('Profile views', '/discover/ds-27'),
+              ('Passing Thoughts', '/discover/ds-24'),
+              ('Recently passed', '/discover/ds-21'),
+              ('Explore more matches', '/discover/ds-20'),
+            ])
+              DesignRow(
+                title: title,
+                subtitle: '',
+                onTap: () => context.push(path),
+              ),
             DesignRow(
               title: 'Boost status and results',
               subtitle: '',

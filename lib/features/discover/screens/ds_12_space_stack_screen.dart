@@ -44,6 +44,7 @@ class Ds12SpaceStackScreen extends ConsumerWidget {
               profile: profile,
               height: 470,
               swipeEnabled: true,
+              lowerDetails: true,
               onPass: () => session.pass(profile.person.id),
               onLike: () {
                 session.like(profile.person.id);

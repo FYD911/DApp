@@ -140,6 +140,8 @@ class Ds16TypeFeedbackScreen extends ConsumerWidget {
             children: [
               DesignRow(
                 title: 'Edit traits',
+                verticalPadding: 9,
+                minHeight: 54,
                 subtitle: '${data.traits.length} of ${options.length}',
                 onTap: () => _editTraits(context, ref, data.traits, options),
               ),
@@ -147,6 +149,8 @@ class Ds16TypeFeedbackScreen extends ConsumerWidget {
                 toggled: data.useAi,
                 child: DesignRow(
                   title: 'Use AI for this',
+                  verticalPadding: 9,
+                  minHeight: 54,
                   subtitle: '',
                   trailing: DesignSwitch(enabled: data.useAi),
                   onTap: () => notifier.update(
@@ -160,6 +164,8 @@ class Ds16TypeFeedbackScreen extends ConsumerWidget {
               ),
               DesignRow(
                 title: 'Share my type',
+                verticalPadding: 9,
+                minHeight: 54,
                 subtitle: '',
                 onTap: () async {
                   await Clipboard.setData(

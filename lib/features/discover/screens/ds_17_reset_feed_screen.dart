@@ -40,27 +40,7 @@ class Ds17ResetFeedScreen extends ConsumerWidget {
       if (confirm) session.resetFeed(DateTime.now());
     }
 
-    if (!context.mounted) return;
-    final mode = await showModalBottomSheet<String>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const DesignHeading('Interest modes', size: 24),
-            for (final zone in ['Dating', 'Marriage', 'Friendship'])
-              ListTile(
-                title: Text(zone),
-                onTap: () => Navigator.pop(context, zone),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (!context.mounted || mode == null) return;
-    session.setZone(mode);
-    context.go(discoverHome);
+    if (context.mounted) context.push('/discover/ds-19');
   }
 
   @override

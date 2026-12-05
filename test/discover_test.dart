@@ -69,6 +69,18 @@ void main() {
       '16': 'Your Type and feedback',
       '17': 'Reset feed',
       '18': 'Crossed paths',
+      '19': 'Interest modes',
+      '20': 'Explore more matches',
+      '21': 'Recently passed',
+      '22': 'Today summary panel',
+      '23': 'Standouts',
+      '24': 'Passing Thoughts feed',
+      '25': 'Add a passing thought',
+      '26': 'AI search',
+      '27': 'Profile views',
+      '28': 'Spotlight',
+      '29': 'Instant Match',
+      '30': 'Instant Match confirmed',
     };
     for (final screen in headers.entries) {
       router.go('/discover/ds-${screen.key}');
@@ -106,7 +118,7 @@ void main() {
 
     router.go('/discover/ds-09');
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(TextFormField)).height, closeTo(108, 4));
+    expect(tester.getSize(find.byType(TextFormField)).height, closeTo(109, 2));
     await tester.tap(find.text('Priority interest confirm'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Send a Rose'));
@@ -140,6 +152,66 @@ void main() {
     await tester.tap(find.text('Likes').last);
     await tester.pumpAndSettle();
     expect(find.text('Liked by you'), findsOneWidget);
+  });
+
+  testWidgets('rewind, thought publishing and Instant Match use local state', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const DatingToMarryApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    final router = container.read(routerProvider);
+
+    router.go('/discover/ds-21');
+    await tester.pumpAndSettle();
+    expect(find.text('Liam, 31'), findsOneWidget);
+    await tester.tap(find.text('Undo').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Undo pass'));
+    await tester.pumpAndSettle();
+    expect(find.text('Liam, 31'), findsNothing);
+
+    router.go('/discover/ds-24');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add a passing thought'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField),
+      'Coffee with an old friend.',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    router.go('/discover/ds-24');
+    await tester.pumpAndSettle();
+    expect(find.text('Coffee with an old friend.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    router.go('/discover/ds-29');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Friendship'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Instant Match confirmed'));
+    await tester.pumpAndSettle();
+    expect(find.text('You matched with Aisha'), findsOneWidget);
+    await tester.tap(find.text('Chat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Instant Match · Friendship'), findsOneWidget);
   });
 
   test(

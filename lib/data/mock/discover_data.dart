@@ -139,3 +139,34 @@ const demoTraits = [
   'Homebody',
   'Adventurous',
 ];
+
+const demoInterestModes = [
+  ('Music', 'See top artists first', 'interest-music'),
+  ('Astrology', 'See signs first', 'interest-astrology'),
+  ('Food', 'See favourite cuisines first', 'interest-food'),
+];
+const demoRecentlyPassed = [
+  ('person-2', 'Passed 2 hours ago'),
+  ('person-4', 'Passed 5 hours ago'),
+  ('person-7', 'Passed yesterday'),
+];
+const demoStandouts = [
+  ('person-1', 'My simple pleasures', 'Hot chips at the beach in winter.'),
+  ('person-3', 'A perfect weekend', 'A book and time with friends.'),
+  ('person-5', 'Something I love', 'Finding new coffee spots.'),
+];
+const demoPassingThoughts = [
+  ('person-0', 'Rain on a tin roof is the best sleep.'),
+  ('person-3', "Learning to make my nani's biryani."),
+  ('ethan', 'First swim of summer, done.'),
+];
+const demoIncomingViews = [
+  ('person-1', 'Viewed you today', '2h'),
+  ('person-4', 'Viewed you yesterday', 'Tue'),
+  ('person-6', 'Viewed you twice', 'Mon'),
+];
+const demoOutgoingViews = [
+  ('person-0', 'You viewed this profile today', 'Today'),
+  ('person-5', 'You viewed this profile yesterday', 'Tue'),
+];
+const demoSpotlightIds = ['person-2', 'person-6'];

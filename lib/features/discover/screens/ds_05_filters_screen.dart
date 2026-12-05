@@ -183,8 +183,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
               for (final filter in DiscoverFilter.values)
                 DesignRow(
                   title: filter.label,
-                  verticalPadding: 8.5,
-                  minHeight: 53,
+                  verticalPadding: 8,
+                  minHeight: 52,
                   subtitle: state.value(filter),
                   trailing: DesignCopy(
                     state.strict.contains(filter) ? 'Strict' : 'Flexible',
@@ -196,8 +196,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.signalsOnly,
                 child: DesignRow(
                   title: 'Has Signals badge',
-                  verticalPadding: 8.5,
-                  minHeight: 53,
+                  verticalPadding: 8,
+                  minHeight: 52,
                   subtitle: '',
                   trailing: DesignSwitch(enabled: state.signalsOnly),
                   onTap: () => session.setSignals(!state.signalsOnly),
@@ -207,8 +207,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.prioritiseNearby,
                 child: DesignRow(
                   title: 'Prioritise nearby',
-                  verticalPadding: 8.5,
-                  minHeight: 53,
+                  verticalPadding: 8,
+                  minHeight: 52,
                   subtitle: 'Not a hard filter',
                   trailing: DesignSwitch(enabled: state.prioritiseNearby),
                   onTap: () => session.setNearby(!state.prioritiseNearby),
@@ -236,6 +236,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                   style: const TextStyle(
                     color: AppColors.hot,
                     fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    fontVariations: [FontVariation('wght', 600)],
                     letterSpacing: 0,
                   ),
                 ),
@@ -266,7 +268,10 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
             ),
         ],
       ),
-      footer: AppButton('AI search', onPressed: _search),
+      footer: AppButton(
+        'AI search',
+        onPressed: () => context.push('/discover/ds-26'),
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -63,7 +64,7 @@ class Ds15BoostScreen extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 5,
-                      vertical: 14,
+                      vertical: 12,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
@@ -100,21 +101,7 @@ class Ds15BoostScreen extends ConsumerWidget {
       ),
       footer: AppButton(
         'Spotlight',
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Spotlight'),
-            content: const Text(
-              'Boost puts your profile first for 30 minutes.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Done'),
-              ),
-            ],
-          ),
-        ),
+        onPressed: () => context.push('/discover/ds-28'),
       ),
     );
   }

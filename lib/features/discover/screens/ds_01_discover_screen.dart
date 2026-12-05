@@ -54,23 +54,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
             leading: const DesignIcon('discover-today', 22),
             subtitle:
                 '${repo.likes.length} new likes · ${repo.unreadCount} unread · Week ${repo.coachingWeek} of coaching',
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              showDragHandle: true,
-              builder: (context) => SafeArea(
-                child: ListView(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 20),
-                  children: [
-                    for (final notice in repo.notifications)
-                      ListTile(
-                        title: Text(notice.title),
-                        subtitle: Text(notice.body),
-                      ),
-                  ],
-                ),
-              ),
-            ),
+            onTap: () => context.push('/discover/ds-22'),
           ),
           if (profile != null)
             ProfileSwipeCard(
@@ -97,16 +81,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
               ),
               DesignPill(
                 'Standouts',
-                onPressed: () {
-                  final standouts = [...pool]
-                    ..sort((a, b) => b.match.compareTo(a.match));
-                  final top = standouts.firstOrNull;
-                  if (top == null) {
-                    context.push('/discover/ds-06');
-                  } else {
-                    openDiscoverProfile(context, top);
-                  }
-                },
+                onPressed: () => context.push('/discover/ds-23'),
               ),
               DesignPill(
                 'Spaces',
@@ -114,7 +89,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
               ),
               DesignPill(
                 'AI search',
-                onPressed: () => context.push('/discover/ds-05?search=1'),
+                onPressed: () => context.push('/discover/ds-26'),
               ),
               DesignPill(
                 'Filters',
@@ -122,7 +97,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
               ),
               DesignPill(
                 'Instant Match',
-                onPressed: () => context.push('/discover/ds-02'),
+                onPressed: () => context.push('/discover/ds-29'),
               ),
             ],
           ),

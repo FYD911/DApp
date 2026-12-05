@@ -105,6 +105,9 @@ class DiscoverSession extends Notifier<DiscoverState> {
   void setNearby(bool value) => state = state.copyWith(prioritiseNearby: value);
   void pass(String id) =>
       state = state.copyWith(passed: Set.unmodifiable({...state.passed, id}));
+  void rewind(String id) => state = state.copyWith(
+    passed: Set.unmodifiable(state.passed.where((item) => item != id)),
+  );
   void like(String id) =>
       state = state.copyWith(liked: Set.unmodifiable({...state.liked, id}));
   void hide(String id) =>

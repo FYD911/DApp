@@ -56,6 +56,7 @@ class _Ds03SwipeScreenState extends ConsumerState<Ds03SwipeScreen> {
               profile: profile,
               height: 560,
               swipeEnabled: true,
+              lowerDetails: true,
               onPass: () => movePast(() => session.pass(profile.person.id)),
               onLike: () {
                 showDiscoverMessage(context, 'Liked ${profile.person.name}');
