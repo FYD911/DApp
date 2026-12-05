@@ -137,6 +137,11 @@ void main() {
             'ON-22' => 'Age check',
             'ON-23' => 'New-device approval',
             'ON-24' => 'Privacy and consent centre',
+            'ON-25' || 'ON-27' => 'Done',
+            'ON-26' => 'Basics and lifestyle',
+            'ON-28' => 'Duplicate account',
+            'ON-29' => 'Required details gate',
+            'ON-30' => 'Show: Offline',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -212,7 +217,9 @@ void main() {
     await tap('Check demo selfie');
     await tap('Privacy and consent centre');
     await tap('Accept updated terms');
-    await tap('Save privacy choices');
+    await tap('Marketing emails');
+    await tap('Done');
+    expect(container.read(onboardingProvider)['marketing'], 'yes');
     await tap('Serious & Marriage');
     await tap('House rules');
     await tap('Profile build choice');
@@ -223,12 +230,11 @@ void main() {
     await type('My perfect Sunday', 'Coffee and a long walk.');
     await tap('Continue');
     await tap('Woman');
-    await tap('Straight');
     await type('Pronouns', 'she/her');
-    await tap('Save identity');
-    await tap('Early bird');
-    await tap('Open to it');
-    await tap('Continue');
+    await tap('Basics and lifestyle');
+    expect(container.read(onboardingProvider)['orientation'], 'Straight');
+    await tap('Done');
+    expect(container.read(onboardingProvider)['height'], '168 cm');
     await tap('Personality quiz');
     expect(find.text('Choose 6 to 9 sample photos.'), findsOneWidget);
     for (final (index, name) in [(5, 'Noah'), (6, 'Mia')]) {
