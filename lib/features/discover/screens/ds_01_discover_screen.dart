@@ -44,7 +44,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
                   option,
                   selected: zone == option,
                   onPressed: option == 'Communities'
-                      ? () => context.go(MainTab.communities.path)
+                      ? () => context.push('/discover/ds-11')
                       : () => session.setZone(option),
                 ),
             ],
@@ -110,7 +110,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
               ),
               DesignPill(
                 'Spaces',
-                onPressed: () => context.go(MainTab.communities.path),
+                onPressed: () => context.push('/discover/ds-11'),
               ),
               DesignPill(
                 'AI search',
@@ -123,10 +123,6 @@ class Ds01DiscoverScreen extends ConsumerWidget {
               DesignPill(
                 'Instant Match',
                 onPressed: () => context.push('/discover/ds-02'),
-              ),
-              DesignPill(
-                'Swipe',
-                onPressed: () => context.push('/discover/ds-03'),
               ),
             ],
           ),

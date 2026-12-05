@@ -3,14 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/models/discover_models.dart';
 import '../discover_session.dart';
 import '../discover_widgets.dart';
 
 class Ds05FiltersScreen extends ConsumerStatefulWidget {
-  const Ds05FiltersScreen({this.openSearch = false, super.key});
+  const Ds05FiltersScreen({
+    this.openSearch = false,
+    this.showSlowMode = false,
+    super.key,
+  });
   final bool openSearch;
+  final bool showSlowMode;
 
   @override
   ConsumerState<Ds05FiltersScreen> createState() => _Ds05FiltersScreenState();
@@ -161,6 +167,16 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
         spacing: 14,
         children: [
           const DesignHeading('Filters'),
+          if (widget.showSlowMode)
+            Semantics(
+              toggled: state.slowMode,
+              child: DesignRow(
+                title: 'Slow Mode',
+                subtitle: '3 people a day, 1 like',
+                trailing: DesignSwitch(enabled: state.slowMode),
+                onTap: () => session.setSlowMode(!state.slowMode),
+              ),
+            ),
           Column(
             spacing: 8,
             children: [
@@ -195,10 +211,41 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
             ],
           ),
           DesignPanel(
-            child: DesignProgress(
-              poolSize == 0 ? 'Your pool: Empty' : 'Your pool: Balanced',
-              '$poolSize people',
-              (poolSize / 20).clamp(0, 1).toDouble(),
+            child: Column(
+              spacing: 8,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  poolSize == 0 ? 'Your pool: Empty' : 'Your pool: Balanced',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.25,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
+                DesignCopy(
+                  poolSize == 0 ? '0 people' : '1,240 people',
+                  size: 13,
+                  align: TextAlign.end,
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: poolSize == 0 ? 0 : .56,
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: AppColors.actionGradient,
+                          borderRadius: BorderRadius.all(Radius.circular(4)),
+                        ),
+                        child: SizedBox(height: 8),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           if (poolSize == 0)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -22,30 +23,12 @@ class Ds04ProfileScreen extends ConsumerWidget {
     final name = profile.person.name;
     final liked = ref.watch(discoverProvider).liked.contains(profile.person.id);
 
-    void showCompatibility() {
-      final values = (profile.match + 5).clamp(0, 100);
-      final lifestyle = profile.match - 3;
-      showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 16,
-              children: [
-                const DesignHeading('Compatibility map', size: 24),
-                DesignProgress('Values', '$values%', values / 100),
-                DesignProgress('Lifestyle', '$lifestyle%', lifestyle / 100),
-                DesignCopy(profile.matchReason ?? profile.person.bio),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
+    void showCompatibility() => context.push(
+      Uri(
+        path: '/discover/ds-07',
+        queryParameters: {'profile': profile.person.id},
+      ).toString(),
+    );
 
     return DiscoverPage(
       title: 'Profile',
@@ -75,45 +58,70 @@ class Ds04ProfileScreen extends ConsumerWidget {
             ),
           ),
           DesignPanel(
-            child: Row(
-              spacing: 10,
-              children: [
-                Expanded(
-                  child: Column(
-                    spacing: 6,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        profile.sunday == null
-                            ? 'About $name'
-                            : 'My perfect Sunday',
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 106),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  DesignCopy(
+                    profile.sunday == null
+                        ? 'About $name'
+                        : 'My perfect Sunday',
+                    size: 14,
+                    height: 1.25,
+                    weight: FontWeight.w600,
+                  ),
+                  if (profile.sunday != null &&
+                      MediaQuery.textScalerOf(context).scale(17) <= 17)
+                    FittedBox(
+                      alignment: Alignment.centerLeft,
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        profile.sunday!,
+                        maxLines: 1,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w700,
+                          color: AppColors.text,
+                          fontSize: 17,
+                          height: 1.25,
                           letterSpacing: 0,
                         ),
                       ),
-                      DesignCopy(profile.sunday ?? profile.person.bio),
-                    ],
+                    )
+                  else
+                    Text(
+                      profile.sunday ?? profile.person.bio,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontSize: 17,
+                        height: 1.25,
+                        letterSpacing: 0,
+                      ),
+                    ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      tooltip: liked ? 'Profile liked' : 'Like this prompt',
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.surfaceStrong,
+                        foregroundColor: AppColors.hot,
+                        disabledForegroundColor: AppColors.hot,
+                        disabledBackgroundColor: AppColors.surfaceStrong,
+                        fixedSize: const Size(44, 44),
+                      ),
+                      onPressed: liked
+                          ? null
+                          : () {
+                              ref
+                                  .read(discoverProvider.notifier)
+                                  .like(profile.person.id);
+                              showDiscoverMessage(context, 'Liked $name');
+                            },
+                      icon: const Icon(Icons.favorite_border_rounded),
+                    ),
                   ),
-                ),
-                IconButton.filledTonal(
-                  tooltip: liked ? 'Profile liked' : 'Like this prompt',
-                  onPressed: liked
-                      ? null
-                      : () {
-                          ref
-                              .read(discoverProvider.notifier)
-                              .like(profile.person.id);
-                          showDiscoverMessage(context, 'Liked $name');
-                        },
-                  icon: Icon(
-                    liked
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    color: AppColors.hot,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           Wrap(

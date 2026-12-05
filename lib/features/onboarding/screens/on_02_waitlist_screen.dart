@@ -17,6 +17,7 @@ class On02WaitlistScreen extends ConsumerWidget {
     final zones =
         session['zones']?.replaceAll('|', ', ') ?? 'Dating, Serious & Marriage';
     return OnboardingScaffold(
+      hasHeroIcon: true,
       title: 'Waitlist status',
       bodySidePadding: 0,
       body: Column(

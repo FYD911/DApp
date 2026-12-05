@@ -28,6 +28,7 @@ class Ds06EmptyPoolScreen extends ConsumerWidget {
 
     return DiscoverPage(
       title: 'Empty pool',
+      hasHeroIcon: true,
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,

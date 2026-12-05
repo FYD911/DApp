@@ -35,6 +35,7 @@ class _On01WelcomeScreenState extends ConsumerState<On01WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     leading: const Center(child: DesignIcon('heart-mark', 26)),
     body: Column(
       spacing: 14,

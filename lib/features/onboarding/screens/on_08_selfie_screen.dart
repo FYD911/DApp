@@ -17,6 +17,7 @@ class On08SelfieScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Liveness selfie',
     body: Column(
       spacing: 14,

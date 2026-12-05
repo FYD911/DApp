@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -108,28 +109,7 @@ class _Ds02MutualPickScreenState extends ConsumerState<Ds02MutualPickScreen> {
       ),
       footer: AppButton(
         'Slow Mode',
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Slow Mode'),
-            content: Text(
-              'Take your time getting to know ${people.first.person.name}.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  openDiscoverProfile(this.context, people.first);
-                },
-                child: const Text('View profile'),
-              ),
-            ],
-          ),
-        ),
+        onPressed: () => context.push('/discover/ds-08'),
       ),
     );
   }

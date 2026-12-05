@@ -37,6 +37,7 @@ class _On28DeviceApprovalScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'New-device approval',
     body: Column(
       spacing: 14,

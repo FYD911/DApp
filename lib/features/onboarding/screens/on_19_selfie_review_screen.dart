@@ -56,6 +56,7 @@ class On19SelfieReviewScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Check pending or failed',
     body: Column(
       spacing: 14,

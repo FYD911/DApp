@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../mock/demo_data.dart';
 import '../mock/discover_data.dart';
+import '../models/discover_models.dart';
 
 final mockRepositoryProvider = Provider((ref) => MockRepository());
 
@@ -9,6 +10,22 @@ class MockRepository {
   String get otp => '481526';
   String get invite => 'AVA-7K2Q';
   final profiles = demoProfiles;
+  final spaces = demoDiscoverSpaces;
+  final slowModeIds = demoSlowModeIds;
+  final doubleDatePartnerId = demoDoubleDatePartnerId;
+  final doubleDatePairIds = demoDoubleDatePairIds;
+  final doubleDateActivities = demoDoubleDateActivities;
+  final roseNote = demoRoseNote;
+  final compatibilityScores = demoCompatibilityScores;
+
+  DiscoverProfile discoverProfile(String? id, {String fallback = 'person-0'}) =>
+      discoverProfiles
+          .where((profile) => profile.person.id == id)
+          .firstOrNull ??
+      discoverProfiles.firstWhere((profile) => profile.person.id == fallback);
+
+  DiscoverSpace discoverSpace(String? id) =>
+      spaces.where((space) => space.id == id).firstOrNull ?? spaces[1];
   final discoverProfiles = demoDiscoverProfiles;
   final featuredSwipeId = demoFeaturedSwipeId;
   final mutualPickIds = demoMutualPickIds;

@@ -25,6 +25,9 @@ class DesignIcon extends StatelessWidget {
   );
 }
 
+double designBodyTopPadding(double base, {required bool hasHeroIcon}) =>
+    hasHeroIcon ? base : base + 4;
+
 class OnboardingScaffold extends StatelessWidget {
   const OnboardingScaffold({
     required this.body,
@@ -34,6 +37,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.footerBottom = 22,
     this.bodySidePadding = 18,
     this.bodyTopPadding = 8,
+    this.hasHeroIcon = false,
     super.key,
   });
 
@@ -44,6 +48,7 @@ class OnboardingScaffold extends StatelessWidget {
   final double footerBottom;
   final double bodySidePadding;
   final double bodyTopPadding;
+  final bool hasHeroIcon;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -71,7 +76,10 @@ class OnboardingScaffold extends StatelessWidget {
                     child: SingleChildScrollView(
                       padding: EdgeInsets.fromLTRB(
                         bodySidePadding,
-                        bodyTopPadding,
+                        designBodyTopPadding(
+                          bodyTopPadding,
+                          hasHeroIcon: hasHeroIcon,
+                        ),
                         bodySidePadding,
                         20,
                       ),
@@ -199,12 +207,14 @@ class DesignCopy extends StatelessWidget {
     this.size = 15,
     this.align,
     this.height,
+    this.weight,
     super.key,
   });
   final String text;
   final double size;
   final TextAlign? align;
   final double? height;
+  final FontWeight? weight;
 
   @override
   Widget build(BuildContext context) => Text(
@@ -214,6 +224,7 @@ class DesignCopy extends StatelessWidget {
       color: AppColors.muted,
       fontSize: size,
       height: height,
+      fontWeight: weight,
     ),
   );
 }
@@ -633,10 +644,17 @@ class DesignSwitch extends StatelessWidget {
 }
 
 class DesignProgress extends StatelessWidget {
-  const DesignProgress(this.label, this.detail, this.fraction, {super.key});
+  const DesignProgress(
+    this.label,
+    this.detail,
+    this.fraction, {
+    this.labelHeight,
+    super.key,
+  });
   final String label;
   final String detail;
   final double fraction;
+  final double? labelHeight;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -650,8 +668,9 @@ class DesignProgress extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
+                height: labelHeight,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0,
               ),
@@ -661,8 +680,9 @@ class DesignProgress extends StatelessWidget {
             child: Text(
               detail,
               textAlign: TextAlign.end,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
+                height: labelHeight,
                 color: AppColors.hot,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0,

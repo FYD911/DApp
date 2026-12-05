@@ -29,3 +29,24 @@ class DiscoverProfile {
       suburb == null ? person.city : '$suburb, ${person.city}';
   String get nameAndAge => '${person.name}, ${person.age}';
 }
+
+class DiscoverSpace {
+  const DiscoverSpace(
+    this.id,
+    this.title,
+    this.memberCount,
+    this.icon,
+    this.profileIds, {
+    this.zone,
+  });
+
+  final String id;
+  final String title;
+  final String memberCount;
+  final String icon;
+  final List<String> profileIds;
+  final String? zone;
+
+  String get description =>
+      zone == null ? '$memberCount people' : '$memberCount people · $zone';
+}

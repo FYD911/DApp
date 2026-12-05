@@ -63,6 +63,7 @@ class _On30OutageScreenState extends State<On30OutageScreen> {
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Service outage',
     body: Column(
       spacing: 10,

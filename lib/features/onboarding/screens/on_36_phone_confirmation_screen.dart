@@ -31,6 +31,7 @@ class _On36PhoneConfirmationScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Still your number?',
     body: Column(
       spacing: 14,

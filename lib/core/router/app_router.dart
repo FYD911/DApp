@@ -10,6 +10,12 @@ import '../../features/discover/screens/ds_03_swipe_screen.dart';
 import '../../features/discover/screens/ds_04_profile_screen.dart';
 import '../../features/discover/screens/ds_05_filters_screen.dart';
 import '../../features/discover/screens/ds_06_empty_pool_screen.dart';
+import '../../features/discover/screens/ds_07_compatibility_screen.dart';
+import '../../features/discover/screens/ds_08_slow_mode_screen.dart';
+import '../../features/discover/screens/ds_09_priority_screen.dart';
+import '../../features/discover/screens/ds_10_double_date_screen.dart';
+import '../../features/discover/screens/ds_11_spaces_screen.dart';
+import '../../features/discover/screens/ds_12_space_stack_screen.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/onboarding/screens/on_01_welcome_screen.dart';
 import '../../features/onboarding/screens/on_02_waitlist_screen.dart';
@@ -127,11 +133,42 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/discover/ds-05',
             builder: (_, state) => Ds05FiltersScreen(
               openSearch: state.uri.queryParameters['search'] == '1',
+              showSlowMode: state.uri.queryParameters['slow'] == '1',
             ),
           ),
           GoRoute(
             path: '/discover/ds-06',
             builder: (_, _) => const Ds06EmptyPoolScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-07',
+            builder: (_, state) => Ds07CompatibilityScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/discover/ds-08',
+            builder: (_, _) => const Ds08SlowModeScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-09',
+            builder: (_, state) => Ds09PriorityScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/discover/ds-10',
+            builder: (_, _) => const Ds10DoubleDateScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-11',
+            builder: (_, _) => const Ds11SpacesScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-12',
+            builder: (_, state) => Ds12SpaceStackScreen(
+              spaceId: state.uri.queryParameters['space'],
+            ),
           ),
           for (final tab in MainTab.values.where(
             (tab) => tab != MainTab.discover,

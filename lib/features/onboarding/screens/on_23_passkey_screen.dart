@@ -36,6 +36,7 @@ class On23PasskeyScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Passkey setup',
     body: const Column(
       spacing: 14,

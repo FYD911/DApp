@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/design_widgets.dart';
 import '../../data/repositories/mock_repository.dart';
@@ -65,7 +66,7 @@ class MainTabPage extends ConsumerWidget {
                   ),
             ],
           ],
-          MainTab.chat => [
+          MainTab.chats => [
             for (final chat in repo.chats)
               if (profiles[chat.profileId] case final profile?)
                 DesignRow(
@@ -82,16 +83,36 @@ class MainTabPage extends ConsumerWidget {
                   ]),
                 ),
           ],
-          MainTab.communities => [
-            for (final group in repo.communities)
+          MainTab.coaching => [
+            DesignRow(
+              title: 'Week ${repo.coachingWeek} of coaching',
+              subtitle: 'Your practice for this week',
+              onTap: () => showDetails('Week ${repo.coachingWeek}', const [
+                DesignCopy(
+                  'Practice starting a conversation with an open-ended question.',
+                ),
+              ]),
+            ),
+          ],
+          MainTab.plans => [
+            for (final plan in repo.plans)
               DesignRow(
-                title: group.name,
-                subtitle: '${group.members} members · ${group.description}',
-                onTap: () => showDetails(group.name, [
-                  DesignCopy(group.description),
-                  DesignCopy('${group.members} members', size: 13),
+                title: plan.title,
+                subtitle: plan.place,
+                onTap: () => showDetails(plan.title, [
+                  DesignCopy(plan.place),
+                  DesignCopy(
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatFullDate(plan.startsAt),
+                  ),
                 ]),
               ),
+            DesignRow(
+              title: 'Pair or group introductions',
+              subtitle: 'Double Date',
+              onTap: () => context.push('/discover/ds-10'),
+            ),
           ],
           MainTab.profile => [
             const DesignHeading('Your profile'),

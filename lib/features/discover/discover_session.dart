@@ -28,6 +28,10 @@ class DiscoverState {
     this.passed = const {},
     this.liked = const {},
     this.hidden = const {},
+    this.notes = const {},
+    this.joinedSpaces = const {},
+    this.roseRecipient,
+    this.slowMode = true,
   });
 
   final String zone;
@@ -38,6 +42,10 @@ class DiscoverState {
   final Set<String> passed;
   final Set<String> liked;
   final Set<String> hidden;
+  final Map<String, String> notes;
+  final Set<String> joinedSpaces;
+  final String? roseRecipient;
+  final bool slowMode;
 
   String value(DiscoverFilter filter) =>
       filters[filter] ?? filter.options.first;
@@ -53,6 +61,10 @@ class DiscoverState {
     Set<String>? passed,
     Set<String>? liked,
     Set<String>? hidden,
+    Map<String, String>? notes,
+    Set<String>? joinedSpaces,
+    String? roseRecipient,
+    bool? slowMode,
   }) => DiscoverState(
     zone: zone ?? this.zone,
     filters: filters ?? this.filters,
@@ -62,6 +74,10 @@ class DiscoverState {
     passed: passed ?? this.passed,
     liked: liked ?? this.liked,
     hidden: hidden ?? this.hidden,
+    notes: notes ?? this.notes,
+    joinedSpaces: joinedSpaces ?? this.joinedSpaces,
+    roseRecipient: roseRecipient ?? this.roseRecipient,
+    slowMode: slowMode ?? this.slowMode,
   );
 }
 
@@ -89,6 +105,30 @@ class DiscoverSession extends Notifier<DiscoverState> {
       state = state.copyWith(liked: Set.unmodifiable({...state.liked, id}));
   void hide(String id) =>
       state = state.copyWith(hidden: Set.unmodifiable({...state.hidden, id}));
+  void likeWithNote(String id, String note) => state = state.copyWith(
+    liked: Set.unmodifiable({...state.liked, id}),
+    notes: Map.unmodifiable({...state.notes, id: note}),
+  );
+
+  bool sendRose(String id, String note) {
+    if (state.roseRecipient != null) return false;
+    state = state.copyWith(
+      roseRecipient: id,
+      liked: Set.unmodifiable({...state.liked, id}),
+      notes: Map.unmodifiable({...state.notes, id: note}),
+    );
+    return true;
+  }
+
+  void setSlowMode(bool enabled) => state = state.copyWith(slowMode: enabled);
+
+  void toggleSpace(String id) => state = state.copyWith(
+    joinedSpaces: Set.unmodifiable({
+      ...state.joinedSpaces.where((item) => item != id),
+      if (!state.joinedSpaces.contains(id)) id,
+    }),
+  );
+
   void secondLook() => state = state.copyWith(passed: const {});
 }
 

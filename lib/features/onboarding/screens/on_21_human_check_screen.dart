@@ -45,6 +45,7 @@ class _On21HumanCheckScreenState extends ConsumerState<On21HumanCheckScreen> {
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Human check',
     body: Column(
       spacing: 14,

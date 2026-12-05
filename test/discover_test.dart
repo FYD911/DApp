@@ -38,8 +38,9 @@ void main() {
 
     const tabs = {
       'Likes': '/likes',
-      'Chat': '/chat',
-      'Communities': '/communities',
+      'Chats': '/chat',
+      'Coaching': '/coaching',
+      'Plans': '/plans',
       'Profile': '/profile',
       'Discover': '/discover/ds-01',
     };
@@ -55,13 +56,57 @@ void main() {
       '04': 'Profile',
       '05': 'Filters',
       '06': 'Empty pool',
+      '07': 'Compatibility map',
+      '08': 'Slow Mode',
+      '09': 'Priority interest',
+      '10': 'Pair or group introductions',
+      '11': 'Explore spaces',
+      '12': 'Space card stack',
     };
     for (final screen in headers.entries) {
       router.go('/discover/ds-${screen.key}');
       await tester.pumpAndSettle();
       expect(find.text(screen.value), findsWidgets);
+      expect(find.text('Chats'), findsNothing, reason: screen.value);
+      expect(find.byTooltip('Back'), findsOneWidget);
       expect(tester.takeException(), isNull, reason: screen.value);
     }
+
+    router.go('/discover/ds-05');
+    await tester.pumpAndSettle();
+    expect(find.text('1,240 people'), findsOneWidget);
+    expect(
+      tester.getRect(find.widgetWithText(TextButton, 'AI search')).bottom,
+      822,
+    );
+
+    router.go('/discover/ds-11');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Coffee date'));
+    await tester.pumpAndSettle();
+    expect(find.text('Space card stack'), findsOneWidget);
+    expect(find.text('Coffee date space · 1.2k people'), findsOneWidget);
+    await tester.tap(find.text('Join or leave a space'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Join space'));
+    await tester.pumpAndSettle();
+    expect(
+      container.read(discoverProvider).joinedSpaces,
+      contains('coffee-date'),
+    );
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    router.go('/discover/ds-09');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Priority interest confirm'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Send a Rose'));
+    await tester.pumpAndSettle();
+    expect(container.read(discoverProvider).roseRecipient, 'person-2');
+    expect(find.text('You’ve used your free Rose this week.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
 
     router.go('/discover/ds-03');
     await tester.pumpAndSettle();
@@ -72,6 +117,8 @@ void main() {
     expect(container.read(discoverProvider).liked, contains('person-1'));
     expect(find.text('Zara, 29'), findsNothing);
 
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Likes').last);
     await tester.pumpAndSettle();
     expect(find.text('Liked by you'), findsOneWidget);

@@ -19,6 +19,7 @@ class _On29WelcomeBackScreenState extends ConsumerState<On29WelcomeBackScreen> {
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Welcome back',
     body: Column(
       spacing: 14,

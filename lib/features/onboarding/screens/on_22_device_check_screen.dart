@@ -13,6 +13,7 @@ class On22DeviceCheckScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Device check',
     body: const Column(
       spacing: 14,

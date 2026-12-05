@@ -68,6 +68,7 @@ class _On10VoiceInterviewScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     footerBottom: 16,
     title: 'AI voice interview',
     body: Column(

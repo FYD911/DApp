@@ -11,8 +11,9 @@ const discoverHome = '/discover/ds-01';
 enum MainTab {
   discover('Discover', discoverHome, Icons.explore_outlined),
   likes('Likes', '/likes', Icons.favorite_border_rounded),
-  chat('Chat', '/chat', Icons.chat_bubble_outline_rounded),
-  communities('Communities', '/communities', Icons.groups_outlined),
+  chats('Chats', '/chat', Icons.chat_bubble_outline_rounded),
+  coaching('Coaching', '/coaching', Icons.book_outlined),
+  plans('Plans', '/plans', Icons.calendar_today_outlined),
   profile('Profile', '/profile', Icons.person_outline_rounded);
 
   const MainTab(this.label, this.path, this.icon);
@@ -28,52 +29,57 @@ class MainTabShell extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: DesignBackdrop(
-      child: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: child,
-          ),
-        ),
-      ),
-    ),
-    bottomNavigationBar: Material(
-      color: AppColors.wine,
-      child: SafeArea(
-        top: false,
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                border: Border(top: BorderSide(color: AppColors.outline)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
-                child: Row(
-                  children: [
-                    for (final tab in MainTab.values)
-                      Expanded(
-                        child: _TabButton(
-                          tab: tab,
-                          selected: tab == MainTab.discover
-                              ? location.startsWith('/discover')
-                              : location == tab.path,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+  Widget build(BuildContext context) {
+    final showNav = MainTab.values.any((tab) => tab.path == location);
+    return Scaffold(
+      body: DesignBackdrop(
+        child: SafeArea(
+          bottom: !showNav,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 500),
+              child: child,
             ),
           ),
         ),
       ),
-    ),
-  );
+      bottomNavigationBar: !showNav
+          ? null
+          : Material(
+              color: AppColors.wine,
+              child: SafeArea(
+                top: false,
+                child: Center(
+                  heightFactor: 1,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 500),
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: AppColors.outline),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+                        child: Row(
+                          children: [
+                            for (final tab in MainTab.values)
+                              Expanded(
+                                child: _TabButton(
+                                  tab: tab,
+                                  selected: location == tab.path,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+    );
+  }
 }
 
 class _TabButton extends StatelessWidget {
@@ -124,6 +130,7 @@ class DiscoverPage extends StatelessWidget {
     this.footer,
     this.topLevel = false,
     this.headerTopPadding = 24,
+    this.hasHeroIcon = false,
     this.leading,
     this.trailing,
     super.key,
@@ -134,6 +141,7 @@ class DiscoverPage extends StatelessWidget {
   final Widget? footer;
   final bool topLevel;
   final double headerTopPadding;
+  final bool hasHeroIcon;
   final Widget? leading;
   final Widget? trailing;
 
@@ -159,14 +167,19 @@ class DiscoverPage extends StatelessWidget {
       Expanded(
         child: DesignEntry(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
+            padding: EdgeInsets.fromLTRB(
+              18,
+              designBodyTopPadding(8, hasHeroIcon: topLevel || hasHeroIcon),
+              18,
+              20,
+            ),
             child: body,
           ),
         ),
       ),
       if (footer != null)
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
           child: footer!,
         ),
     ],
@@ -302,7 +315,17 @@ class ProfileSwipeCard extends StatelessWidget {
               spacing: 4,
               children: [
                 DesignHeading(profile.nameAndAge),
-                DesignCopy(profile.location, size: 13),
+                Row(
+                  spacing: 6,
+                  children: [
+                    const Icon(
+                      Icons.location_on_outlined,
+                      color: AppColors.text,
+                      size: 15,
+                    ),
+                    Flexible(child: DesignCopy(profile.location, size: 13)),
+                  ],
+                ),
                 DesignCopy(profile.matchReason ?? profile.person.bio, size: 14),
               ],
             ),
@@ -322,13 +345,13 @@ class ProfileSwipeCard extends StatelessWidget {
                 ),
                 DiscoverAction(
                   label: 'Like',
-                  icon: Icons.favorite_rounded,
+                  icon: Icons.favorite_border_rounded,
                   onPressed: onLike,
                   primary: true,
                 ),
                 DiscoverAction(
                   label: 'Open profile',
-                  icon: Icons.person_outline_rounded,
+                  icon: Icons.chat_bubble_outline_rounded,
                   onPressed: () => openDiscoverProfile(context, profile),
                 ),
               ],

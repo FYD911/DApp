@@ -21,6 +21,7 @@ class _On17VoiceConsentScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    hasHeroIcon: true,
     title: 'Voice consent',
     footerBottom: 16,
     body: Column(
