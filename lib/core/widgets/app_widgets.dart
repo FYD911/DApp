@@ -7,24 +7,39 @@ class AppButton extends StatelessWidget {
     this.label, {
     required this.onPressed,
     this.primary = true,
+    this.outlined = false,
+    this.filled = false,
     super.key,
   });
   final String label;
   final VoidCallback onPressed;
   final bool primary;
+  final bool outlined;
+  final bool filled;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       gradient: primary ? AppColors.actionGradient : null,
+      color: filled
+          ? AppColors.surfaceStrong
+          : (outlined ? AppColors.surface : null),
+      border: outlined
+          ? Border.all(color: AppColors.outline, width: 1.5)
+          : null,
       borderRadius: BorderRadius.circular(16),
     ),
     child: TextButton(
       style: TextButton.styleFrom(
-        foregroundColor: primary ? AppColors.text : AppColors.hot,
+        foregroundColor: primary || outlined || filled
+            ? AppColors.text
+            : AppColors.hot,
         minimumSize: const Size(double.infinity, 52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          fontSize: 16,
+        ),
       ),
       onPressed: onPressed,
       child: Text(label, textAlign: TextAlign.center),

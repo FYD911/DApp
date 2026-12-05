@@ -1,0 +1,368 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+import '../theme/app_colors.dart';
+import 'app_widgets.dart';
+
+const designPink = Color(0xffff83c3);
+
+class DesignIcon extends StatelessWidget {
+  const DesignIcon(this.name, this.size, {super.key});
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'assets/icons/$name.svg',
+    height: size,
+    width: size,
+    excludeFromSemantics: true,
+  );
+}
+
+class OnboardingScaffold extends StatelessWidget {
+  const OnboardingScaffold({
+    required this.body,
+    required this.footer,
+    this.title,
+    this.leading,
+    super.key,
+  });
+
+  final Widget body;
+  final Widget footer;
+  final String? title;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: DesignBackdrop(
+      child: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 500),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 44,
+                        child:
+                            leading ??
+                            IconButton(
+                              tooltip: 'Back',
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size(44, 44),
+                                backgroundColor: AppColors.surface,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                              onPressed: () {
+                                if (context.canPop()) {
+                                  context.pop();
+                                } else {
+                                  context.go('/onboarding/on-01');
+                                }
+                              },
+                              icon: const DesignIcon('back-chevron', 22),
+                            ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          title ?? '',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 44),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: DesignEntry(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                      child: body,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+                  child: footer,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class DesignEntry extends StatelessWidget {
+  const DesignEntry({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 480),
+      curve: Curves.easeOut,
+      child: child,
+      builder: (_, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 9 * (1 - value)),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class DesignHeading extends StatelessWidget {
+  const DesignHeading(this.text, {this.size = 28, super.key});
+  final String text;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: TextStyle(fontSize: size, height: 1.15, fontWeight: FontWeight.w800),
+  );
+}
+
+class DesignCopy extends StatelessWidget {
+  const DesignCopy(this.text, {this.size = 15, this.align, super.key});
+  final String text;
+  final double size;
+  final TextAlign? align;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    textAlign: align,
+    style: TextStyle(color: AppColors.muted, fontSize: size, height: 1.5),
+  );
+}
+
+class DesignNotice extends StatelessWidget {
+  const DesignNotice(this.icon, this.text, {super.key});
+  final String icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: AppColors.surfaceStrong,
+      border: Border.all(color: AppColors.outline),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DesignIcon(icon, 18),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              color: designPink,
+              fontSize: 14,
+              height: 1.45,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class DesignRow extends StatelessWidget {
+  const DesignRow({
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.icon,
+    super.key,
+  });
+  final String title;
+  final String subtitle;
+  final String? icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.surface,
+    shape: RoundedRectangleBorder(
+      side: const BorderSide(color: AppColors.outline),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          spacing: 12,
+          children: [
+            if (icon case final String iconName)
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceStrong,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: DesignIcon(iconName, 20),
+              ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  DesignCopy(subtitle, size: 13),
+                ],
+              ),
+            ),
+            const DesignIcon('row-chevron', 18),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class DesignField extends StatelessWidget {
+  const DesignField({
+    required this.label,
+    required this.hint,
+    required this.controller,
+    this.keyboard,
+    this.error,
+    this.onSubmitted,
+    super.key,
+  });
+  final String label;
+  final String hint;
+  final TextEditingController controller;
+  final TextInputType? keyboard;
+  final String? error;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 6,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        style: const TextStyle(
+          color: AppColors.muted,
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      Semantics(
+        label: label,
+        child: TextFormField(
+          controller: controller,
+          keyboardType: keyboard,
+          onFieldSubmitted: onSubmitted,
+          textInputAction: TextInputAction.done,
+          style: const TextStyle(fontSize: 16),
+          decoration: InputDecoration(
+            hintText: hint,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(
+                color: AppColors.outline,
+                width: 1.5,
+              ),
+            ),
+            errorText: error,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class DesignBackdrop extends StatelessWidget {
+  const DesignBackdrop({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AppBackdrop(
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        SvgPicture.asset(
+          'assets/icons/background-waves.svg',
+          fit: BoxFit.cover,
+          excludeFromSemantics: true,
+        ),
+        ImageFiltered(
+          imageFilter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: Opacity(
+            opacity: .68,
+            child: SvgPicture.asset(
+              'assets/icons/background-glow.svg',
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+            ),
+          ),
+        ),
+        child,
+      ],
+    ),
+  );
+}
+
+class DesignMiniLogo extends StatelessWidget {
+  const DesignMiniLogo({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Container(
+      width: 86,
+      height: 86,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.rich, AppColors.wine, AppColors.deepPurple],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.hot.withValues(alpha: .5)),
+      ),
+      child: const DesignIcon('heart-mark', 58),
+    ),
+  );
+}

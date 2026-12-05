@@ -1,10 +1,12 @@
 import 'package:dating_to_marry/app.dart';
 import 'package:dating_to_marry/core/router/app_router.dart';
+import 'package:dating_to_marry/core/widgets/design_widgets.dart';
 import 'package:dating_to_marry/data/mock/onboarding_catalog.dart';
 import 'package:dating_to_marry/data/models/onboarding_models.dart';
 import 'package:dating_to_marry/data/repositories/mock_repository.dart';
 import 'package:dating_to_marry/features/onboarding/onboarding_validation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -51,7 +53,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const ProviderScope(child: DatingToMarryApp()));
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), 'Melbourne');
@@ -64,12 +66,12 @@ void main() {
     await tester.enterText(find.byType(TextFormField), '+61 412 345 678');
     await tester.tap(find.text('Continue with phone'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField), '123456');
+    await tester.enterText(find.byKey(const ValueKey('otp-0')), '123456');
     await tester.tap(find.text('Verify code'));
     await tester.pumpAndSettle();
     expect(find.text('That code does not match. Use 481526.'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField), '481526');
+    await tester.enterText(find.byKey(const ValueKey('otp-0')), '481526');
     await tester.tap(find.text('Verify code'));
     await tester.pumpAndSettle();
     expect(find.text('Quick human check'), findsOneWidget);
@@ -86,7 +88,7 @@ void main() {
           child: const DatingToMarryApp(),
         ),
       );
-      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
 
       final router = container.read(routerProvider);
@@ -95,7 +97,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(entry.value.title), findsOneWidget, reason: entry.key);
         expect(
-          find.text(entry.value.action),
+          find.text(switch (entry.key) {
+            'ON-02' => 'Invite redeem',
+            'ON-03' => 'Done',
+            'ON-06' => 'Passkey setup',
+            _ => entry.value.action,
+          }),
           findsOneWidget,
           reason: entry.key,
         );
@@ -115,7 +122,7 @@ void main() {
         child: const DatingToMarryApp(),
       ),
     );
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
 
     Future<void> tap(String label) async {
@@ -126,7 +133,22 @@ void main() {
     }
 
     Future<void> type(String label, String value) async {
-      final field = find.widgetWithText(TextFormField, label);
+      final field =
+          find
+              .ancestor(
+                of: find.text(label),
+                matching: find.byType(DesignField),
+              )
+              .evaluate()
+              .isNotEmpty
+          ? find.descendant(
+              of: find.ancestor(
+                of: find.text(label),
+                matching: find.byType(DesignField),
+              ),
+              matching: find.byType(TextFormField),
+            )
+          : find.widgetWithText(TextFormField, label);
       await tester.ensureVisible(field);
       await tester.enterText(field, value);
     }
@@ -135,7 +157,7 @@ void main() {
     await tap('Get started');
     await type('Phone number', '+61 412 345 678');
     await tap('Continue with phone');
-    await type('6-digit code', '481526');
+    await tester.enterText(find.byKey(const ValueKey('otp-0')), '481526');
     await tap('Verify code');
     await type('What is 3 + 4?', '7');
     await tap('Check answer');
@@ -187,4 +209,46 @@ void main() {
     expect(answers['photos']!.split('|'), hasLength(6));
     expect(answers['published'], 'yes');
   });
+
+  testWidgets(
+    'OTP advances, backspaces across cells, and accepts the completed code',
+    (tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const DatingToMarryApp(),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+      container.read(routerProvider).go(onboardingPath('ON-05'));
+      await tester.pumpAndSettle();
+      Finder digit(int index) => find.byKey(ValueKey('otp-$index'));
+      expect(find.byType(TextField), findsNWidgets(6));
+
+      await tester.enterText(digit(0), '4');
+      await tester.pump();
+      expect(tester.widget<TextField>(digit(1)).focusNode!.hasFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pump();
+      expect(tester.widget<TextField>(digit(0)).focusNode!.hasFocus, isTrue);
+      expect(tester.widget<TextField>(digit(0)).controller!.text, '\u200b');
+
+      await tester.enterText(digit(0), '4');
+      await tester.pump();
+      // A mobile keyboard deletes the invisible character in the empty next box.
+      tester.testTextInput.updateEditingValue(const TextEditingValue());
+      await tester.pump();
+      expect(tester.widget<TextField>(digit(0)).focusNode!.hasFocus, isTrue);
+      for (final (index, value) in '481526'.split('').indexed) {
+        await tester.enterText(digit(index), value);
+        await tester.pump();
+      }
+      await tester.tap(find.text('Verify code'));
+      await tester.pumpAndSettle();
+      expect(find.text('Quick human check'), findsOneWidget);
+    },
+  );
 }
