@@ -27,6 +27,12 @@ import '../../features/onboarding/screens/on_21_human_check_screen.dart';
 import '../../features/onboarding/screens/on_22_device_check_screen.dart';
 import '../../features/onboarding/screens/on_23_passkey_screen.dart';
 import '../../features/onboarding/screens/on_24_terms_screen.dart';
+import '../../features/onboarding/screens/on_25_privacy_screen.dart';
+import '../../features/onboarding/screens/on_26_identity_screen.dart';
+import '../../features/onboarding/screens/on_27_basics_screen.dart';
+import '../../features/onboarding/screens/on_28_device_approval_screen.dart';
+import '../../features/onboarding/screens/on_29_welcome_back_screen.dart';
+import '../../features/onboarding/screens/on_30_outage_screen.dart';
 import '../../features/onboarding/splash_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -62,6 +68,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             'ON-22' => const On22DeviceCheckScreen(),
             'ON-23' => const On23PasskeyScreen(),
             'ON-24' => const On24TermsScreen(),
+            'ON-25' => const On25PrivacyScreen(),
+            'ON-26' => const On26IdentityScreen(),
+            'ON-27' => const On27BasicsScreen(),
+            'ON-28' => const On28DeviceApprovalScreen(),
+            'ON-29' => const On29WelcomeBackScreen(),
+            'ON-30' => const On30OutageScreen(),
             _ => OnboardingPage(
               key: state.pageKey,
               id: entry.key,

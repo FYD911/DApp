@@ -25,18 +25,19 @@ abstract final class AppTheme {
       ),
     );
     final type = base.textTheme;
-    TextStyle? heading(TextStyle? style, double size) => style?.copyWith(
-      fontSize: size,
-      height: 1.15,
-      letterSpacing: -.9,
-      fontWeight: FontWeight.w700,
-      fontVariations: const [FontVariation('wght', 730)],
-    );
+    TextStyle? heading(TextStyle? style, double size, {bool page = true}) =>
+        style?.copyWith(
+          fontSize: size,
+          height: 1.15,
+          letterSpacing: page ? -.9 : 0,
+          fontWeight: FontWeight.w700,
+          fontVariations: const [FontVariation('wght', 730)],
+        );
     return base.copyWith(
       textTheme: type.copyWith(
         headlineLarge: heading(type.headlineLarge, 30),
         headlineMedium: heading(type.headlineMedium, 28),
-        headlineSmall: heading(type.headlineSmall, 24),
+        headlineSmall: heading(type.headlineSmall, 24, page: false),
         bodyLarge: type.bodyLarge?.copyWith(
           fontSize: 16,
           height: 1.55,

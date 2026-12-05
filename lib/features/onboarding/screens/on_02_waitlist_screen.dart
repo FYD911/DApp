@@ -30,6 +30,8 @@ class On02WaitlistScreen extends ConsumerWidget {
               DesignCopy(
                 'Dating to Marry opens in $city soon. We let people in by city and zone so every pool is healthy.',
                 align: TextAlign.center,
+                size: 14,
+                height: 1.66,
               ),
             ],
           ),
@@ -82,7 +84,7 @@ class _WaitlistStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
     decoration: BoxDecoration(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(18),
@@ -92,12 +94,13 @@ class _WaitlistStat extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontSize: 24,
+            fontSize: 23,
+            height: 1.3,
             fontWeight: FontWeight.w800,
             color: AppColors.hot,
           ),
         ),
-        DesignCopy(label, size: 12),
+        DesignCopy(label, size: 12, height: 1.42),
       ],
     ),
   );

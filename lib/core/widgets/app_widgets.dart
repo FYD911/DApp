@@ -18,33 +18,37 @@ class AppButton extends StatelessWidget {
   final bool filled;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: primary ? AppColors.actionGradient : null,
-      color: filled
-          ? AppColors.surfaceStrong
-          : (outlined ? AppColors.surface : null),
-      border: outlined
-          ? Border.all(color: AppColors.outline, width: 1.5)
-          : null,
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: TextButton(
-      style: TextButton.styleFrom(
-        foregroundColor: primary || outlined || filled
-            ? AppColors.text
-            : AppColors.hot,
-        minimumSize: const Size(double.infinity, 52),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-        ),
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(primary ? 999 : 16);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: primary ? AppColors.actionGradient : null,
+        color: filled
+            ? AppColors.surfaceStrong
+            : (outlined ? AppColors.surface : null),
+        border: outlined
+            ? Border.all(color: AppColors.outline, width: 1.5)
+            : null,
+        borderRadius: radius,
       ),
-      onPressed: onPressed,
-      child: Text(label, textAlign: TextAlign.center),
-    ),
-  );
+      child: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: primary || outlined || filled
+              ? AppColors.text
+              : AppColors.hot,
+          minimumSize: Size(double.infinity, primary ? 50 : 52),
+          visualDensity: primary ? VisualDensity.standard : null,
+          shape: RoundedRectangleBorder(borderRadius: radius),
+          textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            fontSize: 16,
+          ),
+        ),
+        onPressed: onPressed,
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+    );
+  }
 }
 
 class AppTextField extends StatelessWidget {

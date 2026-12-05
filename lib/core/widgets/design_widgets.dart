@@ -52,7 +52,7 @@ class OnboardingScaffold extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
                   child: Row(
                     children: [
                       SizedBox(
@@ -96,7 +96,7 @@ class OnboardingScaffold extends StatelessWidget {
                 Expanded(
                   child: DesignEntry(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                      padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
                       child: body,
                     ),
                   ),
@@ -147,23 +147,35 @@ class DesignHeading extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     text,
     textAlign: align,
-    style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: size),
+    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+      fontSize: size,
+      letterSpacing: size < 28 ? 0 : null,
+    ),
   );
 }
 
 class DesignCopy extends StatelessWidget {
-  const DesignCopy(this.text, {this.size = 15, this.align, super.key});
+  const DesignCopy(
+    this.text, {
+    this.size = 15,
+    this.align,
+    this.height,
+    super.key,
+  });
   final String text;
   final double size;
   final TextAlign? align;
+  final double? height;
 
   @override
   Widget build(BuildContext context) => Text(
     text,
     textAlign: align,
-    style: Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(color: AppColors.muted, fontSize: size),
+    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: AppColors.muted,
+      fontSize: size,
+      height: height,
+    ),
   );
 }
 
