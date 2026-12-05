@@ -97,7 +97,7 @@ class _Ds09PriorityScreenState extends ConsumerState<Ds09PriorityScreen> {
             lines: 4,
             textStyle: const TextStyle(fontSize: 17, height: 1.1),
             verticalPadding: 16,
-            constraints: const BoxConstraints(minHeight: 109),
+            fixedHeight: 109,
           ),
         ],
       ),

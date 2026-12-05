@@ -350,6 +350,7 @@ class DesignField extends StatelessWidget {
     this.textStyle = const TextStyle(fontSize: 16),
     this.verticalPadding = 14,
     this.constraints,
+    this.fixedHeight,
     super.key,
   });
   final String label;
@@ -364,55 +365,67 @@ class DesignField extends StatelessWidget {
   final TextStyle textStyle;
   final double verticalPadding;
   final BoxConstraints? constraints;
+  final double? fixedHeight;
 
   @override
-  Widget build(BuildContext context) => Column(
-    spacing: 6,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        label,
-        style: const TextStyle(
-          color: AppColors.muted,
-          fontSize: 13,
-          letterSpacing: 0,
-          fontWeight: FontWeight.w600,
+  Widget build(BuildContext context) {
+    final fontSize = textStyle.fontSize ?? 16;
+    final height = MediaQuery.textScalerOf(context).scale(fontSize) <= fontSize
+        ? fixedHeight
+        : null;
+    return Column(
+      spacing: 6,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: AppColors.muted,
+            fontSize: 13,
+            letterSpacing: 0,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-      ),
-      Semantics(
-        label: label,
-        child: TextFormField(
-          controller: controller,
-          keyboardType: keyboard,
-          minLines: lines,
-          maxLines: lines,
-          inputFormatters: inputFormatters,
-          onFieldSubmitted: onSubmitted,
-          textInputAction: lines == 1
-              ? TextInputAction.done
-              : TextInputAction.newline,
-          style: textStyle,
-          decoration: InputDecoration(
-            hintText: hint,
-            constraints: constraints,
-            fillColor: fillColor,
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(
-                color: AppColors.outline,
-                width: 1.5,
+        Semantics(
+          label: label,
+          child: SizedBox(
+            height: height,
+            child: TextFormField(
+              controller: controller,
+              keyboardType: keyboard,
+              expands: height != null,
+              minLines: height == null ? lines : null,
+              maxLines: height == null ? lines : null,
+              textAlignVertical: height == null ? null : TextAlignVertical.top,
+              inputFormatters: inputFormatters,
+              onFieldSubmitted: onSubmitted,
+              textInputAction: lines == 1
+                  ? TextInputAction.done
+                  : TextInputAction.newline,
+              style: textStyle,
+              decoration: InputDecoration(
+                hintText: hint,
+                constraints: constraints,
+                fillColor: fillColor,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(
+                    color: AppColors.outline,
+                    width: 1.5,
+                  ),
+                ),
+                errorText: error,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: verticalPadding,
+                ),
               ),
-            ),
-            errorText: error,
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: verticalPadding,
             ),
           ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class DesignBackdrop extends StatefulWidget {
