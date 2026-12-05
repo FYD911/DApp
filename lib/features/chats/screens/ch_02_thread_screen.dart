@@ -11,6 +11,7 @@ import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
 import '../../discover/discover_widgets.dart';
 import '../chat_session.dart';
+import '../chat_widgets.dart';
 
 class Ch02ThreadScreen extends ConsumerStatefulWidget {
   const Ch02ThreadScreen({this.profileId, super.key});
@@ -24,6 +25,7 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
   final _controller = TextEditingController();
   final _messagesEnd = GlobalKey();
   Uint8List? _attachment;
+  bool _viewOnce = false;
   bool _picking = false;
 
   @override
@@ -43,7 +45,11 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
             ...messages,
             id: List<LocalChatMessage>.unmodifiable([
               ...?messages[id],
-              LocalChatMessage(text, image: image),
+              LocalChatMessage(
+                text,
+                image: image,
+                viewOnce: image != null && _viewOnce,
+              ),
             ]),
           }),
         );
@@ -70,7 +76,11 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
         return;
       }
       final data = await photo.readAsBytes();
-      if (mounted) setState(() => _attachment = data);
+      if (mounted)
+        setState(() {
+          _attachment = data;
+          _viewOnce = false;
+        });
     } on Exception {
       if (mounted)
         showDiscoverMessage(context, 'The photo could not be opened.');
@@ -140,32 +150,51 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
     }
   }
 
-  void _preview() {
-    final image = _attachment;
-    if (image == null) {
-      _info('Media preview', 'Choose a photo to preview it before sending.');
-    } else {
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Media preview'),
-          content: Image.memory(image, fit: BoxFit.contain),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                setState(() => _attachment = null);
-              },
-              child: const Text('Remove'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Keep'),
-            ),
+  Future<void> _preview() async {
+    final options = await context.push<ChatPhotoOptions>(
+      '/chats/ch-08',
+      extra: _attachment,
+    );
+    if (!mounted || options == null) return;
+    setState(() {
+      if (options.remove) {
+        _attachment = null;
+        _viewOnce = false;
+      } else {
+        if (options.caption.isNotEmpty) _controller.text = options.caption;
+        _viewOnce = options.viewOnce;
+      }
+    });
+  }
+
+  Future<void> _openCoach() async {
+    final draft = await context.push<String>('/chats/ch-12?draft=1');
+    if (mounted && draft != null) _controller.text = draft;
+  }
+
+  Future<void> _showConversationMenu(String id) async {
+    final route = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (label, route) in [
+              ('Match options', '/chats/ch-06?profile=$id'),
+              ('Conversation settings', '/chats/ch-10?profile=$id'),
+              ('Chaperone', '/chats/ch-05'),
+              ('Group call', '/chats/ch-09'),
+            ])
+              ListTile(
+                title: Text(label),
+                onTap: () => Navigator.pop(sheet, route),
+              ),
           ],
         ),
-      );
-    }
+      ),
+    );
+    if (mounted && route != null) context.push(route);
   }
 
   @override
@@ -192,49 +221,54 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
             subtitle: 'Online · Dating zone',
             leading: DiscoverInitial(profile.person.name[0]),
             trailing: const SizedBox.shrink(),
-            onTap: () => openDiscoverProfile(context, profile),
+            onTap: () => _showConversationMenu(id),
           ),
-          Column(
-            spacing: 8,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          Stack(
             children: [
-              for (final message in initial)
-                _ChatBubble(text: message.text, mine: message.fromCurrentUser),
-              for (final message in sent)
-                _ChatBubble(
-                  text: message.text,
-                  mine: true,
-                  image: message.image,
+              Column(
+                spacing: 8,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final message in initial)
+                    ChatBubble(
+                      text: message.text,
+                      mine: message.fromCurrentUser,
+                    ),
+                  for (final message in sent)
+                    ChatBubble(
+                      text: message.text,
+                      mine: true,
+                      image: message.image,
+                      viewOnce: message.viewOnce,
+                    ),
+                ],
+              ),
+              Positioned(bottom: 0, child: SizedBox(key: _messagesEnd)),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                DesignPill('AI coach', onPressed: _openCoach),
+                DesignPill(
+                  'Call',
+                  onPressed: () => context.push('/chats/ch-03?profile=$id'),
                 ),
-              SizedBox(key: _messagesEnd),
-            ],
-          ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              DesignPill(
-                'AI coach',
-                onPressed: () => _suggest('AI coach', openerIdeas),
-              ),
-              DesignPill(
-                'Call',
-                onPressed: () => context.push('/chats/ch-03?profile=$id'),
-              ),
-              DesignPill(
-                'Open to meeting',
-                selected: open,
-                onPressed: () => _meeting(id, open),
-              ),
-              DesignPill(
-                'Game',
-                onPressed: () => _suggest('Game', [
-                  'Two truths and a lie?',
-                  'Would you rather visit the beach or the mountains?',
-                ]),
-              ),
-              DesignPill('Photo', onPressed: _photo),
-            ],
+                DesignPill(
+                  'Open to meeting',
+                  selected: open,
+                  onPressed: () => _meeting(id, open),
+                ),
+                DesignPill(
+                  'Game',
+                  onPressed: () => context.push('/chats/ch-04'),
+                ),
+                DesignPill('Photo', onPressed: _photo),
+              ],
+            ),
           ),
           Column(
             spacing: 6,
@@ -243,18 +277,21 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
                 'Weak opener nudge with better ideas',
                 primary: false,
                 outlined: true,
+                minHeight: 53,
                 onPressed: () => _suggest('Better ideas', openerIdeas),
               ),
               AppButton(
                 'Media preview',
                 primary: false,
                 outlined: true,
+                minHeight: 53,
                 onPressed: _preview,
               ),
               AppButton(
                 'Verification request received',
                 primary: false,
                 outlined: true,
+                minHeight: 53,
                 onPressed: () => _info(
                   'Verification request received',
                   'Verification requests appear here in the demo.',
@@ -304,7 +341,7 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
               tooltip: 'Send',
               color: Colors.white,
               constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-              icon: const Icon(Icons.send_outlined),
+              icon: const DesignIcon('chat-send', 18),
               onPressed: () => _send(id),
             ),
           ),
@@ -312,59 +349,4 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
       ),
     );
   }
-}
-
-class _ChatBubble extends StatelessWidget {
-  const _ChatBubble({required this.text, required this.mine, this.image});
-  final String text;
-  final bool mine;
-  final Uint8List? image;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        constraints: BoxConstraints(maxWidth: constraints.maxWidth * .78),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: mine ? null : AppColors.surface,
-          gradient: mine ? AppColors.actionGradient : null,
-          borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(18),
-            topRight: const Radius.circular(18),
-            bottomLeft: Radius.circular(mine ? 18 : 6),
-            bottomRight: Radius.circular(mine ? 6 : 18),
-          ),
-        ),
-        child: Column(
-          spacing: 6,
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (image != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.memory(
-                  image!,
-                  height: 120,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const Text('Photo unavailable'),
-                ),
-              ),
-            if (text.isNotEmpty)
-              Text(
-                text,
-                style: const TextStyle(
-                  fontSize: 15,
-                  height: 1.4,
-                  color: Colors.white,
-                  letterSpacing: 0,
-                ),
-              ),
-          ],
-        ),
-      ),
-    ),
-  );
 }

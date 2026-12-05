@@ -9,26 +9,28 @@ import '../../discover/discover_extras_state.dart';
 import '../../discover/discover_widgets.dart';
 import '../../likes/likes_session.dart';
 import '../chat_session.dart';
+import '../chat_widgets.dart';
 
-enum _InboxView { yourTurn, theirTurn, archived }
+enum _InboxView { yourTurn, theirTurn, queue }
 
 class Ch01InboxScreen extends ConsumerStatefulWidget {
-  const Ch01InboxScreen({super.key});
+  const Ch01InboxScreen({this.showQueue = false, super.key});
+  final bool showQueue;
   @override
   ConsumerState<Ch01InboxScreen> createState() => _Ch01InboxScreenState();
 }
 
 class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
-  _InboxView _view = _InboxView.yourTurn;
-  String _query = '';
+  late _InboxView _view = widget.showQueue
+      ? _InboxView.queue
+      : _InboxView.yourTurn;
 
-  Future<void> _search() async {
-    final query = await editDesignText(
-      context,
-      title: 'Search messages',
-      initialValue: _query,
-    );
-    if (mounted && query != null) setState(() => _query = query.trim());
+  @override
+  void didUpdateWidget(covariant Ch01InboxScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.showQueue != oldWidget.showQueue) {
+      _view = widget.showQueue ? _InboxView.queue : _InboxView.yourTurn;
+    }
   }
 
   void _toggleArchive(String id) {
@@ -45,6 +47,7 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
     final instant = ref.watch(instantMatchProvider);
     final archived = ref.watch(archivedChatsProvider);
     final local = ref.watch(localMessagesProvider);
+    final removed = ref.watch(removedChatsProvider);
     final connections = ref.watch(restoredConnectionsProvider);
     final entries = {
       if (instant != null)
@@ -59,24 +62,19 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
         ),
     };
     final filtered = entries.entries.where((entry) {
-      final archivedEntry = archived.contains(entry.key);
-      if (_view == _InboxView.archived ? !archivedEntry : archivedEntry)
+      if (archived.contains(entry.key) || removed.contains(entry.key))
         return false;
-      if (_view == _InboxView.theirTurn && !entry.value.$1.startsWith('You:'))
-        return false;
-      final search =
-          '${repo.discoverProfile(entry.key).nameAndAge} ${entry.value.$1}'
-              .toLowerCase();
-      return search.contains(_query.toLowerCase());
+      final sentLast = entry.value.$1.startsWith('You:');
+      return switch (_view) {
+        _InboxView.yourTurn => true,
+        _InboxView.theirTurn => sentLast,
+        _InboxView.queue => !sentLast,
+      };
     }).toList();
     return DiscoverPage(
       title: 'Chats',
       topLevel: true,
       headerTopPadding: 14,
-      leading: const Padding(
-        padding: EdgeInsets.all(10),
-        child: DesignIcon('space-coffee', 24),
-      ),
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +86,6 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
               for (final (label, view) in [
                 ('Your turn', _InboxView.yourTurn),
                 ('Their turn', _InboxView.theirTurn),
-                ('Archived', _InboxView.archived),
               ])
                 DesignPill(
                   label,
@@ -96,35 +93,17 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
                   onPressed: () => setState(() => _view = view),
                 ),
               DesignPill(
-                _query.isEmpty ? 'Search' : 'Search: $_query',
-                onPressed: _search,
+                'Archived',
+                onPressed: () => context.push('/chats/ch-15'),
+              ),
+              DesignPill(
+                'Search',
+                onPressed: () => context.push('/chats/ch-14'),
               ),
               DesignPill(
                 'Reply queue',
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (sheetContext) => SafeArea(
-                    child: ListView(
-                      shrinkWrap: true,
-                      children: [
-                        for (final entry in entries.entries)
-                          if (!archived.contains(entry.key) &&
-                              !entry.value.$1.startsWith('You:'))
-                            ListTile(
-                              title: Text(
-                                repo.discoverProfile(entry.key).nameAndAge,
-                              ),
-                              subtitle: Text(entry.value.$1),
-                              onTap: () {
-                                Navigator.pop(sheetContext);
-                                openChatThread(context, entry.key);
-                              },
-                            ),
-                      ],
-                    ),
-                  ),
-                ),
+                selected: _view == _InboxView.queue,
+                onPressed: () => setState(() => _view = _InboxView.queue),
               ),
               DesignPill(
                 'Unmatched',
@@ -135,10 +114,10 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
           const Text(
             'New matches',
             style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
               letterSpacing: 0,
-              color: AppColors.text,
+              color: AppColors.muted,
             ),
           ),
           SingleChildScrollView(
@@ -146,15 +125,18 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
             child: Row(
               spacing: 12,
               children: [
-                for (final id in {...repo.newMatches, ...connections})
+                for (final id in {
+                  ...repo.newMatches,
+                  ...connections,
+                }.difference(removed))
                   InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => openChatThread(context, id),
                     child: Column(
                       spacing: 4,
                       children: [
-                        DiscoverInitial(
-                          repo.discoverProfile(id).person.name[0],
+                        ChatInitial(
+                          repo.discoverProfile(id).person.name,
                           size: 60,
                           fontSize: 22,
                         ),
@@ -171,9 +153,10 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
           const Text(
             'Messages',
             style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
               letterSpacing: 0,
+              color: AppColors.muted,
             ),
           ),
           Column(
@@ -184,9 +167,10 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
                   onLongPress: () => _toggleArchive(entry.key),
                   child: DesignRow(
                     title: repo.discoverProfile(entry.key).nameAndAge,
+                    verticalPadding: 8.5,
                     subtitle: entry.value.$1,
-                    leading: DiscoverInitial(
-                      repo.discoverProfile(entry.key).person.name[0],
+                    leading: ChatInitial(
+                      repo.discoverProfile(entry.key).person.name,
                     ),
                     trailing: DesignCopy(entry.value.$2, size: 13),
                     onTap: () => openChatThread(context, entry.key),

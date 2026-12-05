@@ -79,17 +79,25 @@ class _Ch03CallScreenState extends ConsumerState<Ch03CallScreen> {
                 ),
               ),
             ),
-            Text(
-              name,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0,
-              ),
-            ),
-            Text(
-              '$minutes:$seconds',
-              style: const TextStyle(color: AppColors.muted, letterSpacing: 0),
+            Column(
+              spacing: 9,
+              children: [
+                Text(
+                  name,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
+                Text(
+                  '$minutes:$seconds',
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    letterSpacing: 0,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -112,7 +120,7 @@ class _Ch03CallScreenState extends ConsumerState<Ch03CallScreen> {
           ),
           _CallButton(
             label: 'End call',
-            icon: Icons.call_end,
+            icon: Icons.call_outlined,
             end: true,
             onPressed: _endCall,
           ),
@@ -143,7 +151,7 @@ class _CallButton extends StatelessWidget {
       gradient: end ? AppColors.actionGradient : null,
       color: end
           ? null
-          : (active ? AppColors.surfaceStrong : const Color(0x2effffff)),
+          : (active ? AppColors.surfaceStrong : AppColors.surface),
     ),
     child: IconButton(
       tooltip: label,

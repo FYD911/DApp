@@ -83,6 +83,7 @@ class Lk05FiltersScreen extends ConsumerWidget {
               ),
               DesignRow(
                 title: 'Age',
+                verticalPadding: 8,
                 subtitle: filter.age,
                 onTap: () => _pick(
                   context,
@@ -93,6 +94,7 @@ class Lk05FiltersScreen extends ConsumerWidget {
               ),
               DesignRow(
                 title: 'Distance',
+                verticalPadding: 8,
                 subtitle: filter.distance,
                 onTap: () => _pick(
                   context,

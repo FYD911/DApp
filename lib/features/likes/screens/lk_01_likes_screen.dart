@@ -62,10 +62,6 @@ class Lk01LikesScreen extends ConsumerWidget {
       title: 'Likes',
       topLevel: true,
       headerTopPadding: 14,
-      leading: const Padding(
-        padding: EdgeInsets.all(10),
-        child: DesignIcon('likes-empty', 24),
-      ),
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,8 +97,8 @@ class Lk01LikesScreen extends ConsumerWidget {
                     const Text(
                       'Ava liked your Sunday prompt',
                       style: TextStyle(
-                        color: AppColors.hot,
-                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 0,
                       ),
                     ),

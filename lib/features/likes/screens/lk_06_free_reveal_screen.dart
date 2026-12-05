@@ -68,22 +68,27 @@ class _Lk06FreeRevealScreenState extends ConsumerState<Lk06FreeRevealScreen> {
                   ),
               ],
             ),
-          Text(
-            countdown,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 40,
-              height: 1.2,
-              fontWeight: FontWeight.w800,
-              fontVariations: [FontVariation('wght', 800)],
-              letterSpacing: 0,
-              color: AppColors.hot,
-            ),
-          ),
-          const DesignCopy(
-            'Next free reveal in 24 hours',
-            size: 13,
-            align: TextAlign.center,
+          Column(
+            spacing: 5,
+            children: [
+              Text(
+                countdown,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 40,
+                  height: 1.2,
+                  fontWeight: FontWeight.w800,
+                  fontVariations: [FontVariation('wght', 800)],
+                  letterSpacing: 0,
+                  color: AppColors.hot,
+                ),
+              ),
+              const DesignCopy(
+                'Next free reveal in 24 hours',
+                size: 13,
+                align: TextAlign.center,
+              ),
+            ],
           ),
         ],
       ),

@@ -9,6 +9,8 @@ class AppButton extends StatelessWidget {
     this.primary = true,
     this.outlined = false,
     this.filled = false,
+    this.minHeight,
+    this.leading,
     super.key,
   });
   final String label;
@@ -16,10 +18,17 @@ class AppButton extends StatelessWidget {
   final bool primary;
   final bool outlined;
   final bool filled;
+  final double? minHeight;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(primary ? 999 : 16);
+    final text = Text(
+      label,
+      textAlign: TextAlign.center,
+      style: const TextStyle(letterSpacing: 0),
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: primary ? AppColors.actionGradient : null,
@@ -36,8 +45,10 @@ class AppButton extends StatelessWidget {
           foregroundColor: primary || outlined || filled
               ? AppColors.text
               : AppColors.hot,
-          minimumSize: Size(double.infinity, primary ? 50 : 52),
-          visualDensity: primary ? VisualDensity.standard : null,
+          minimumSize: Size(double.infinity, minHeight ?? (primary ? 50 : 52)),
+          visualDensity: primary || minHeight != null
+              ? VisualDensity.standard
+              : null,
           shape: RoundedRectangleBorder(borderRadius: radius),
           textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w700,
@@ -46,11 +57,16 @@ class AppButton extends StatelessWidget {
           ),
         ),
         onPressed: onPressed,
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(letterSpacing: 0),
-        ),
+        child: leading == null
+            ? text
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 8,
+                children: [
+                  leading!,
+                  Flexible(child: text),
+                ],
+              ),
       ),
     );
   }

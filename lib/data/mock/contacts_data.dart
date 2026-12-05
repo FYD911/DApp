@@ -58,3 +58,32 @@ const demoContactMessages = <String, List<DemoMessage>>{
   'person-5': [DemoMessage('Voice note · 0:24', fromCurrentUser: false)],
   'person-6': [DemoMessage('Sent a photo', fromCurrentUser: false)],
 };
+
+const demoMatchSearch = [
+  ('person-0', 'Dating · matched 3 days ago'),
+  ('chloe', 'Friendship · matched last month'),
+];
+
+const demoArchivedChats = {
+  'person-5': 'Archived 2 weeks ago',
+  'person-7': 'Archived last month',
+};
+
+const demoCoachIdeas = {
+  'Openers': [
+    'Ask about her Opening Move: "What made that ramen the best of the year?"',
+    'Pick up on hiking: "Any trails you are saving for summer?"',
+  ],
+  'Tone check': [
+    'Sound curious: "What do you like about that market?"',
+    'Keep the invitation low-pressure: "Would you be up for coffee sometime?"',
+  ],
+  'Date ideas': [
+    'Meet at a Sunday market, then grab coffee nearby.',
+    'Pick an easy walking trail and meet during the day.',
+  ],
+  'Recap': [
+    'You both mentioned hiking and Sunday markets.',
+    'The last message suggested coffee this weekend.',
+  ],
+};

@@ -60,7 +60,7 @@ class MainTabShell extends StatelessWidget {
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+                        padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
                         child: Row(
                           children: [
                             for (final tab in MainTab.values)
@@ -97,7 +97,7 @@ class _TabButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         onTap: () => context.go(tab.path),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: const BoxConstraints(minHeight: 60),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -109,8 +109,8 @@ class _TabButton extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: color,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
                   letterSpacing: 0,
                   height: 1.2,
                 ),
@@ -123,11 +123,22 @@ class _TabButton extends StatelessWidget {
   }
 }
 
+class TabRootLogo extends StatelessWidget {
+  const TabRootLogo({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.all(9),
+    child: DesignIcon('discover-brand', 26),
+  );
+}
+
 class DiscoverPage extends StatelessWidget {
   const DiscoverPage({
     required this.title,
     required this.body,
     this.footer,
+    this.footerColor,
     this.topLevel = false,
     this.headerTopPadding = 24,
     this.hasHeroIcon = false,
@@ -139,6 +150,7 @@ class DiscoverPage extends StatelessWidget {
   final String title;
   final Widget body;
   final Widget? footer;
+  final Color? footerColor;
   final bool topLevel;
   final double headerTopPadding;
   final bool hasHeroIcon;
@@ -152,7 +164,7 @@ class DiscoverPage extends StatelessWidget {
       DesignTopBar(
         title: title,
         topPadding: headerTopPadding,
-        leading: leading,
+        leading: topLevel ? const TabRootLogo() : leading,
         trailing: trailing,
         onBack: topLevel
             ? null
@@ -183,7 +195,8 @@ class DiscoverPage extends StatelessWidget {
         ),
       ),
       if (footer != null)
-        Padding(
+        Container(
+          color: footerColor,
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
           child: footer!,
         ),
@@ -277,12 +290,16 @@ class DiscoverInitial extends StatelessWidget {
     this.initial, {
     this.size = 44,
     this.fontSize = 17,
+    this.gradient = const LinearGradient(
+      colors: [AppColors.rich, AppColors.deepPurple],
+    ),
     super.key,
   });
 
   final String initial;
   final double size;
   final double fontSize;
+  final Gradient gradient;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -290,12 +307,7 @@ class DiscoverInitial extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          colors: [AppColors.rich, AppColors.deepPurple],
-        ),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: gradient),
       child: Text(
         initial,
         style: TextStyle(

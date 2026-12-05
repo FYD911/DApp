@@ -83,7 +83,7 @@ class _Ds26AiSearchScreenState extends ConsumerState<Ds26AiSearchScreen> {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 7,
+            spacing: 11,
             children: [
               const DesignCopy('AI made these filters. Edit any.'),
               Wrap(

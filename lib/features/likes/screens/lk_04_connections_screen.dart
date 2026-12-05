@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -87,6 +88,7 @@ class _Lk04ConnectionsScreenState extends ConsumerState<Lk04ConnectionsScreen> {
                     leading: DiscoverInitial(
                       repo.discoverProfile(id).person.name[0],
                     ),
+                    trailing: const SizedBox.shrink(),
                     onTap: () => openChatThread(context, id),
                   ),
               for (final (id, detail) in closed)
@@ -96,7 +98,8 @@ class _Lk04ConnectionsScreenState extends ConsumerState<Lk04ConnectionsScreen> {
                   leading: DiscoverInitial(
                     repo.discoverProfile(id).person.name[0],
                   ),
-                  trailing: DesignPill('Rematch', onPressed: () => rematch(id)),
+                  trailing: const DesignCopy('Rematch', size: 13),
+                  onTap: () => rematch(id),
                 ),
             ],
           ),
@@ -104,21 +107,7 @@ class _Lk04ConnectionsScreenState extends ConsumerState<Lk04ConnectionsScreen> {
       ),
       footer: AppButton(
         'Expired match',
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Expired match'),
-            content: const Text(
-              'You can request a rematch from the Closed list.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-            ],
-          ),
-        ),
+        onPressed: () => context.push('/chats/ch-11'),
       ),
     );
   }

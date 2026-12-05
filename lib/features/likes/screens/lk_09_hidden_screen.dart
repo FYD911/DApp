@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
-import '../../chats/chat_session.dart';
 import '../../discover/discover_widgets.dart';
 import '../likes_session.dart';
 import '../likes_widgets.dart';
@@ -44,7 +44,6 @@ class Lk09HiddenScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(mockRepositoryProvider);
     final hidden = ref.watch(hiddenLikesProvider);
-    final screenContext = context;
     return DiscoverPage(
       title: 'Hidden likes',
       body: Column(
@@ -62,31 +61,37 @@ class Lk09HiddenScreen extends ConsumerWidget {
                 DesignRow(
                   title: repo.discoverProfile(entry.key).nameAndAge,
                   subtitle: entry.value,
+                  minHeight: 67,
                   leading: DiscoverInitial(
                     repo.discoverProfile(entry.key).person.name[0],
                   ),
                 ),
               if (hidden.isNotEmpty) ...[
-                DesignRow(
-                  title: 'View anyway',
-                  subtitle: '',
-                  onTap: () async {
-                    final id = await showDialog<String>(
-                      context: context,
-                      builder: (context) => SimpleDialog(
-                        title: const Text('View a hidden like'),
-                        children: [
-                          for (final id in hidden.keys)
-                            SimpleDialogOption(
-                              onPressed: () => Navigator.pop(context, id),
-                              child: Text(repo.discoverProfile(id).nameAndAge),
-                            ),
-                        ],
-                      ),
-                    );
-                    if (context.mounted && id != null)
-                      openLikeDetail(context, id);
-                  },
+                Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: DesignRow(
+                    title: 'View anyway',
+                    subtitle: '',
+                    onTap: () async {
+                      final id = await showDialog<String>(
+                        context: context,
+                        builder: (context) => SimpleDialog(
+                          title: const Text('View a hidden like'),
+                          children: [
+                            for (final id in hidden.keys)
+                              SimpleDialogOption(
+                                onPressed: () => Navigator.pop(context, id),
+                                child: Text(
+                                  repo.discoverProfile(id).nameAndAge,
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                      if (context.mounted && id != null)
+                        openLikeDetail(context, id);
+                    },
+                  ),
                 ),
                 DesignRow(
                   title: 'Delete all',
@@ -130,22 +135,7 @@ class Lk09HiddenScreen extends ConsumerWidget {
       ),
       footer: AppButton(
         "It's a match",
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text("It's a match"),
-            content: const Text('You and Ava liked each other.'),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  openChatThread(screenContext, 'person-0');
-                },
-                child: const Text('Chat'),
-              ),
-            ],
-          ),
-        ),
+        onPressed: () => context.push('/chats/ch-07'),
       ),
     );
   }

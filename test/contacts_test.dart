@@ -1,6 +1,7 @@
 import 'package:dating_to_marry/app.dart';
 import 'package:dating_to_marry/core/router/app_router.dart';
 import 'package:dating_to_marry/core/theme/app_colors.dart';
+import 'package:dating_to_marry/features/chats/chat_session.dart';
 import 'package:dating_to_marry/features/likes/likes_session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,6 +46,18 @@ void main() {
         '/chats/ch-01': 'Chats',
         '/chats/ch-02': 'Chat',
         '/chats/ch-03': 'Call',
+        '/chats/ch-04': 'Game',
+        '/chats/ch-05': 'Chaperone',
+        '/chats/ch-06': 'Match options',
+        '/chats/ch-07': "It's a match",
+        '/chats/ch-08': 'Media preview',
+        '/chats/ch-09': 'Group call',
+        '/chats/ch-10': 'Conversation settings',
+        '/chats/ch-11': 'Expired match',
+        '/chats/ch-12': 'AI coach panel',
+        '/chats/ch-13': 'Protective warning',
+        '/chats/ch-14': 'Match search',
+        '/chats/ch-15': 'Archived chats',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -55,6 +68,8 @@ void main() {
             .bottomNavigationBar;
         if (entry.key.endsWith('-01')) {
           expect(nav, isNotNull);
+          expect(tester.getTopLeft(find.byWidget(nav!)).dy, 764);
+          expect(find.bySemanticsLabel('Back'), findsNothing);
           expect(
             tester.widget<Text>(find.text(entry.value).last).style?.color,
             AppColors.hot,
@@ -64,6 +79,11 @@ void main() {
           expect(nav, isNull);
           expect(find.byTooltip('Back'), findsOneWidget);
         }
+        expect(find.text('Opens pop-ups (prototype note)'), findsNothing);
+        expect(
+          find.text(entry.key.split('/').last.toUpperCase()),
+          findsNothing,
+        );
         expect(tester.takeException(), isNull, reason: entry.key);
       }
 
@@ -106,6 +126,26 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.text('You: See you at the market!'), findsOneWidget);
+
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Chloe');
+      await tester.pumpAndSettle();
+      expect(find.text('Ava, 27'), findsNothing);
+      expect(find.text('Chloe, 27'), findsOneWidget);
+      await tester.tap(find.text('Archived chats'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Unarchive').first);
+      await tester.pumpAndSettle();
+      expect(
+        container.read(demoArchivedThreadsProvider),
+        isNot(contains('person-5')),
+      );
+      expect(find.text('Sofia, 25'), findsOneWidget);
+      await tester.tap(find.text('Reply queue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chats'), findsWidgets);
+      expect(find.text('You: See you at the market!'), findsNothing);
 
       for (final path in [
         '/discover/ds-09',

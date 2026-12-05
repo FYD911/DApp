@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,6 +16,18 @@ import '../../features/likes/screens/lk_09_hidden_screen.dart';
 import '../../features/chats/screens/ch_01_inbox_screen.dart';
 import '../../features/chats/screens/ch_02_thread_screen.dart';
 import '../../features/chats/screens/ch_03_call_screen.dart';
+import '../../features/chats/screens/ch_04_game_screen.dart';
+import '../../features/chats/screens/ch_05_chaperone_screen.dart';
+import '../../features/chats/screens/ch_06_match_options_screen.dart';
+import '../../features/chats/screens/ch_07_match_screen.dart';
+import '../../features/chats/screens/ch_08_media_screen.dart';
+import '../../features/chats/screens/ch_09_group_call_screen.dart';
+import '../../features/chats/screens/ch_10_settings_screen.dart';
+import '../../features/chats/screens/ch_11_expired_screen.dart';
+import '../../features/chats/screens/ch_12_coach_screen.dart';
+import '../../features/chats/screens/ch_13_warning_screen.dart';
+import '../../features/chats/screens/ch_14_search_screen.dart';
+import '../../features/chats/screens/ch_15_archive_screen.dart';
 import '../../features/discover/discover_widgets.dart';
 import '../../features/discover/main_tab_page.dart';
 import '../../features/discover/screens/ds_01_discover_screen.dart';
@@ -315,7 +329,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: MainTab.chats.path,
-            builder: (_, _) => const Ch01InboxScreen(),
+            builder: (_, state) => Ch01InboxScreen(
+              showQueue: state.uri.queryParameters['queue'] == '1',
+            ),
           ),
           GoRoute(
             path: '/chats/ch-02',
@@ -327,6 +343,64 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/chats/ch-03',
             builder: (_, state) =>
                 Ch03CallScreen(profileId: state.uri.queryParameters['profile']),
+          ),
+          GoRoute(
+            path: '/chats/ch-04',
+            builder: (_, _) => const Ch04GameScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-05',
+            builder: (_, _) => const Ch05ChaperoneScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-06',
+            builder: (_, state) => Ch06MatchOptionsScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-07',
+            builder: (_, _) => const Ch07MatchScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-08',
+            builder: (_, state) => Ch08MediaScreen(
+              image: state.extra is Uint8List ? state.extra as Uint8List : null,
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-09',
+            builder: (_, _) => const Ch09GroupCallScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-10',
+            builder: (_, state) => Ch10SettingsScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-11',
+            builder: (_, _) => const Ch11ExpiredScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-12',
+            builder: (_, state) => Ch12CoachScreen(
+              returnDraft: state.uri.queryParameters['draft'] == '1',
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-13',
+            builder: (_, state) => Ch13WarningScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-14',
+            builder: (_, _) => const Ch14SearchScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-15',
+            builder: (_, _) => const Ch15ArchiveScreen(),
           ),
           for (final tab in [MainTab.coaching, MainTab.plans, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

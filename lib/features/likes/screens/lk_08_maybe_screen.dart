@@ -39,6 +39,7 @@ class Lk08MaybeScreen extends ConsumerWidget {
                 DesignRow(
                   title: repo.discoverProfile(entry.key).nameAndAge,
                   subtitle: entry.value.$1,
+                  minHeight: 66,
                   leading: DiscoverInitial(
                     repo.discoverProfile(entry.key).person.name[0],
                   ),
@@ -49,9 +50,12 @@ class Lk08MaybeScreen extends ConsumerWidget {
                 const DesignCopy('No likes saved for later.'),
             ],
           ),
-          const DesignNotice(
-            'likes-plus',
-            '1 free save each week. Plus gets 10.',
+          const Padding(
+            padding: EdgeInsets.only(top: 2),
+            child: DesignNotice(
+              'likes-plus',
+              '1 free save each week. Plus gets 10.',
+            ),
           ),
         ],
       ),

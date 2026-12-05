@@ -22,10 +22,6 @@ class Ds01DiscoverScreen extends ConsumerWidget {
       title: 'Discover',
       topLevel: true,
       headerTopPadding: 14,
-      leading: const Padding(
-        padding: EdgeInsets.all(9),
-        child: DesignIcon('discover-brand', 26),
-      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 14,
