@@ -1,4 +1,5 @@
 import '../models/discover_models.dart';
+import '../models/demo_models.dart';
 import 'demo_data.dart';
 
 final demoDiscoverProfiles = List<DiscoverProfile>.unmodifiable([
@@ -30,6 +31,37 @@ final demoDiscoverProfiles = List<DiscoverProfile>.unmodifiable([
       tags: person.id == 'person-0'
           ? const ['Non-smoker', 'Hiking', 'Cooking']
           : person.interests,
+    ),
+  for (final (id, name, age, suburb, bio) in [
+    (
+      'ethan',
+      'Ethan',
+      29,
+      'Collingwood',
+      'Weekends are for markets and live music.',
+    ),
+    (
+      'chloe',
+      'Chloe',
+      27,
+      'Brunswick',
+      'I am always looking for a new bookshop.',
+    ),
+  ])
+    DiscoverProfile(
+      person: DemoProfile(
+        id: id,
+        name: name,
+        age: age,
+        city: 'Melbourne',
+        photo: 'assets/icons/photo-avatar.svg',
+        bio: bio,
+        interests: const ['Markets', 'Coffee'],
+        prompt: bio,
+      ),
+      distance: 12,
+      match: 82,
+      suburb: suburb,
     ),
 ]);
 
@@ -72,4 +104,38 @@ const demoDiscoverSpaces = [
     'person-3',
     'person-8',
   ], zone: 'Friendship'),
+];
+
+const demoSecondLookIds = ['person-6', 'person-7', 'ethan', 'chloe'];
+const demoCrossedPaths = [
+  ('person-0', 'Crossed paths 3 times near Fitzroy', 'Mon'),
+  ('person-5', 'Crossed paths near Southbank', 'Mon'),
+  ('ethan', 'Crossed paths near Collingwood', 'Mon'),
+];
+const demoBoostStats = [
+  ('4.2x', 'more views'),
+  ('18', 'new likes'),
+  ('12m', 'left'),
+];
+const demoTraits = [
+  'Hikes',
+  'Big laugh',
+  'Close to family',
+  'Dog person',
+  'Warm',
+  'Outdoorsy',
+  'Creative',
+  'Book lover',
+  'Cooking',
+  'Travel',
+  'Live music',
+  'Early bird',
+  'Coffee dates',
+  'Sporty',
+  'Curious',
+  'Calm',
+  'Funny',
+  'Ambitious',
+  'Homebody',
+  'Adventurous',
 ];

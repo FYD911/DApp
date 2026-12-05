@@ -179,7 +179,7 @@ class DiscoverPage extends StatelessWidget {
       ),
       if (footer != null)
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
           child: footer!,
         ),
     ],
@@ -192,6 +192,7 @@ class ProfilePhoto extends StatelessWidget {
     required this.height,
     this.radius = 24,
     this.overlay,
+    this.cropPortrait = false,
     super.key,
   });
 
@@ -199,6 +200,7 @@ class ProfilePhoto extends StatelessWidget {
   final double height;
   final double radius;
   final Widget? overlay;
+  final bool cropPortrait;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -229,23 +231,70 @@ class ProfilePhoto extends StatelessWidget {
                 alignment: Alignment.bottomCenter,
                 child: FractionallySizedBox(
                   widthFactor: .7,
-                  child: AspectRatio(
-                    aspectRatio: 200 / 240,
-                    child: Opacity(
-                      opacity: .38,
-                      child: SvgPicture.asset(
-                        'assets/icons/photo-avatar.svg',
-                        fit: BoxFit.contain,
-                        alignment: Alignment.bottomCenter,
-                      ),
-                    ),
-                  ),
+                  child: cropPortrait
+                      ? const OverflowBox(
+                          maxHeight: double.infinity,
+                          minHeight: 0,
+                          alignment: Alignment.bottomCenter,
+                          child: _SamplePortrait(),
+                        )
+                      : const _SamplePortrait(),
                 ),
               ),
             ),
           ),
           if (overlay != null) overlay!,
         ],
+      ),
+    ),
+  );
+}
+
+class _SamplePortrait extends StatelessWidget {
+  const _SamplePortrait();
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: 200 / 240,
+    child: Opacity(
+      opacity: .38,
+      child: SvgPicture.asset(
+        'assets/icons/photo-avatar.svg',
+        fit: BoxFit.contain,
+        alignment: Alignment.bottomCenter,
+      ),
+    ),
+  );
+}
+
+class DiscoverProfileTile extends StatelessWidget {
+  const DiscoverProfileTile(this.profile, {required this.height, super.key});
+
+  final DiscoverProfile profile;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: () => openDiscoverProfile(context, profile),
+    borderRadius: BorderRadius.circular(20),
+    child: ProfilePhoto(
+      profile: profile,
+      height: height,
+      radius: 20,
+      cropPortrait: true,
+      overlay: Align(
+        alignment: Alignment.bottomLeft,
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Text(
+            profile.nameAndAge,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0,
+            ),
+          ),
+        ),
       ),
     ),
   );
@@ -340,18 +389,26 @@ class ProfileSwipeCard extends StatelessWidget {
               children: [
                 DiscoverAction(
                   label: 'Pass',
-                  icon: Icons.close_rounded,
+                  icon: const Icon(Icons.close_rounded),
                   onPressed: onPass,
                 ),
                 DiscoverAction(
                   label: 'Like',
-                  icon: Icons.favorite_border_rounded,
+                  icon: const Icon(Icons.favorite_border_rounded),
                   onPressed: onLike,
                   primary: true,
                 ),
                 DiscoverAction(
                   label: 'Open profile',
-                  icon: Icons.chat_bubble_outline_rounded,
+                  icon: SvgPicture.asset(
+                    'assets/icons/space-coffee.svg',
+                    width: 24,
+                    height: 24,
+                    colorFilter: const ColorFilter.mode(
+                      Colors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                   onPressed: () => openDiscoverProfile(context, profile),
                 ),
               ],
@@ -373,7 +430,7 @@ class DiscoverAction extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Widget icon;
   final VoidCallback onPressed;
   final bool primary;
 
@@ -393,7 +450,7 @@ class DiscoverAction extends StatelessWidget {
         height: primary ? 64 : 56,
       ),
       color: AppColors.text,
-      icon: Icon(icon),
+      icon: icon,
     ),
   );
 }

@@ -31,6 +31,7 @@ void main() {
     final router = container.read(routerProvider);
     router.go('/onboarding/on-36');
     await tester.pumpAndSettle();
+    expect(tester.getRect(find.widgetWithText(TextButton, 'Done')).bottom, 822);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(router.routeInformationProvider.value.uri.path, '/discover/ds-01');
@@ -62,6 +63,12 @@ void main() {
       '10': 'Pair or group introductions',
       '11': 'Explore spaces',
       '12': 'Space card stack',
+      '13': 'Out of likes',
+      '14': 'Second look',
+      '15': 'Boost status and results',
+      '16': 'Your Type and feedback',
+      '17': 'Reset feed',
+      '18': 'Crossed paths',
     };
     for (final screen in headers.entries) {
       router.go('/discover/ds-${screen.key}');
@@ -77,7 +84,7 @@ void main() {
     expect(find.text('1,240 people'), findsOneWidget);
     expect(
       tester.getRect(find.widgetWithText(TextButton, 'AI search')).bottom,
-      822,
+      828,
     );
 
     router.go('/discover/ds-11');
@@ -99,6 +106,7 @@ void main() {
 
     router.go('/discover/ds-09');
     await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(TextFormField)).height, closeTo(108, 4));
     await tester.tap(find.text('Priority interest confirm'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Send a Rose'));
@@ -107,6 +115,16 @@ void main() {
     expect(find.text('You’ve used your free Rose this week.'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+
+    router.go('/discover/ds-06');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Second look'));
+    await tester.pumpAndSettle();
+    expect(find.text('Omar, 32'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Out of likes'));
+    await tester.pumpAndSettle();
+    expect(find.text('You are out of likes'), findsOneWidget);
+    expect(find.text('Chats'), findsNothing);
 
     router.go('/discover/ds-03');
     await tester.pumpAndSettle();
@@ -125,7 +143,7 @@ void main() {
   });
 
   test(
-    'second look restores passes while retaining likes and hidden profiles',
+    'feed reset clears passes, retains likes and hidden profiles, and has a cooldown',
     () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
@@ -145,13 +163,18 @@ void main() {
         isNot(contains(passed)),
       );
 
-      session.secondLook();
+      final now = DateTime.utc(2026, 12, 5);
+      expect(session.resetFeed(now), isTrue);
       final restored = container
           .read(discoverPoolProvider)
           .map((profile) => profile.person.id);
       expect(restored, contains(passed));
       expect(restored, isNot(contains(liked)));
       expect(restored, isNot(contains(hidden)));
+      session.pass(passed);
+      expect(session.resetFeed(now.add(const Duration(days: 29))), isFalse);
+      expect(container.read(discoverProvider).passed, contains(passed));
+      expect(session.resetFeed(now.add(const Duration(days: 30))), isTrue);
     },
   );
 }

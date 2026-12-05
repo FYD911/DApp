@@ -183,6 +183,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
               for (final filter in DiscoverFilter.values)
                 DesignRow(
                   title: filter.label,
+                  verticalPadding: 8.5,
+                  minHeight: 53,
                   subtitle: state.value(filter),
                   trailing: DesignCopy(
                     state.strict.contains(filter) ? 'Strict' : 'Flexible',
@@ -194,6 +196,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.signalsOnly,
                 child: DesignRow(
                   title: 'Has Signals badge',
+                  verticalPadding: 8.5,
+                  minHeight: 53,
                   subtitle: '',
                   trailing: DesignSwitch(enabled: state.signalsOnly),
                   onTap: () => session.setSignals(!state.signalsOnly),
@@ -203,6 +207,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.prioritiseNearby,
                 child: DesignRow(
                   title: 'Prioritise nearby',
+                  verticalPadding: 8.5,
+                  minHeight: 53,
                   subtitle: 'Not a hard filter',
                   trailing: DesignSwitch(enabled: state.prioritiseNearby),
                   onTap: () => session.setNearby(!state.prioritiseNearby),
@@ -224,10 +230,14 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                     letterSpacing: 0,
                   ),
                 ),
-                DesignCopy(
+                Text(
                   poolSize == 0 ? '0 people' : '1,240 people',
-                  size: 13,
-                  align: TextAlign.end,
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(
+                    color: AppColors.hot,
+                    fontSize: 13,
+                    letterSpacing: 0,
+                  ),
                 ),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),

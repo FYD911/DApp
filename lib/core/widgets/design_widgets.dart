@@ -272,6 +272,7 @@ class DesignRow extends StatelessWidget {
     this.icon,
     this.leading,
     this.verticalPadding = 10,
+    this.minHeight = 56,
     super.key,
   });
   final String title;
@@ -279,6 +280,7 @@ class DesignRow extends StatelessWidget {
   final String? icon;
   final Widget? leading;
   final double verticalPadding;
+  final double minHeight;
   final VoidCallback? onTap;
   final Widget? trailing;
 
@@ -293,7 +295,7 @@ class DesignRow extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
+        constraints: BoxConstraints(minHeight: minHeight),
         padding: EdgeInsets.symmetric(
           horizontal: 14,
           vertical: verticalPadding,
@@ -345,6 +347,8 @@ class DesignField extends StatelessWidget {
     this.inputFormatters,
     this.lines = 1,
     this.fillColor,
+    this.textStyle = const TextStyle(fontSize: 16),
+    this.verticalPadding = 14,
     super.key,
   });
   final String label;
@@ -356,6 +360,8 @@ class DesignField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final int lines;
   final Color? fillColor;
+  final TextStyle textStyle;
+  final double verticalPadding;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -383,7 +389,7 @@ class DesignField extends StatelessWidget {
           textInputAction: lines == 1
               ? TextInputAction.done
               : TextInputAction.newline,
-          style: const TextStyle(fontSize: 16),
+          style: textStyle,
           decoration: InputDecoration(
             hintText: hint,
             fillColor: fillColor,
@@ -395,9 +401,9 @@ class DesignField extends StatelessWidget {
               ),
             ),
             errorText: error,
-            contentPadding: const EdgeInsets.symmetric(
+            contentPadding: EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 14,
+              vertical: verticalPadding,
             ),
           ),
         ),

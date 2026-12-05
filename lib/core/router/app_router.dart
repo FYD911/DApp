@@ -16,6 +16,12 @@ import '../../features/discover/screens/ds_09_priority_screen.dart';
 import '../../features/discover/screens/ds_10_double_date_screen.dart';
 import '../../features/discover/screens/ds_11_spaces_screen.dart';
 import '../../features/discover/screens/ds_12_space_stack_screen.dart';
+import '../../features/discover/screens/ds_13_out_of_likes_screen.dart';
+import '../../features/discover/screens/ds_14_second_look_screen.dart';
+import '../../features/discover/screens/ds_15_boost_screen.dart';
+import '../../features/discover/screens/ds_16_type_feedback_screen.dart';
+import '../../features/discover/screens/ds_17_reset_feed_screen.dart';
+import '../../features/discover/screens/ds_18_crossed_paths_screen.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/onboarding/screens/on_01_welcome_screen.dart';
 import '../../features/onboarding/screens/on_02_waitlist_screen.dart';
@@ -169,6 +175,30 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, state) => Ds12SpaceStackScreen(
               spaceId: state.uri.queryParameters['space'],
             ),
+          ),
+          GoRoute(
+            path: '/discover/ds-13',
+            builder: (_, _) => const Ds13OutOfLikesScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-14',
+            builder: (_, _) => const Ds14SecondLookScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-15',
+            builder: (_, _) => const Ds15BoostScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-16',
+            builder: (_, _) => const Ds16TypeFeedbackScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-17',
+            builder: (_, _) => const Ds17ResetFeedScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-18',
+            builder: (_, _) => const Ds18CrossedPathsScreen(),
           ),
           for (final tab in MainTab.values.where(
             (tab) => tab != MainTab.discover,

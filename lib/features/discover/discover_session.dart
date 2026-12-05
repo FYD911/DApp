@@ -32,6 +32,7 @@ class DiscoverState {
     this.joinedSpaces = const {},
     this.roseRecipient,
     this.slowMode = true,
+    this.lastFeedReset,
   });
 
   final String zone;
@@ -46,6 +47,7 @@ class DiscoverState {
   final Set<String> joinedSpaces;
   final String? roseRecipient;
   final bool slowMode;
+  final DateTime? lastFeedReset;
 
   String value(DiscoverFilter filter) =>
       filters[filter] ?? filter.options.first;
@@ -65,6 +67,7 @@ class DiscoverState {
     Set<String>? joinedSpaces,
     String? roseRecipient,
     bool? slowMode,
+    DateTime? lastFeedReset,
   }) => DiscoverState(
     zone: zone ?? this.zone,
     filters: filters ?? this.filters,
@@ -78,6 +81,7 @@ class DiscoverState {
     joinedSpaces: joinedSpaces ?? this.joinedSpaces,
     roseRecipient: roseRecipient ?? this.roseRecipient,
     slowMode: slowMode ?? this.slowMode,
+    lastFeedReset: lastFeedReset ?? this.lastFeedReset,
   );
 }
 
@@ -129,7 +133,14 @@ class DiscoverSession extends Notifier<DiscoverState> {
     }),
   );
 
-  void secondLook() => state = state.copyWith(passed: const {});
+  bool resetFeed(DateTime now) {
+    final lastReset = state.lastFeedReset;
+    if (lastReset != null &&
+        now.isBefore(lastReset.add(const Duration(days: 30))))
+      return false;
+    state = state.copyWith(passed: const {}, lastFeedReset: now);
+    return true;
+  }
 }
 
 final discoverPoolProvider = Provider<List<DiscoverProfile>>((ref) {

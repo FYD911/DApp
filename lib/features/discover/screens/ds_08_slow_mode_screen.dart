@@ -33,37 +33,7 @@ class Ds08SlowModeScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final id in repo.slowModeIds)
-                  Builder(
-                    builder: (context) {
-                      final profile = repo.discoverProfile(id);
-                      return Semantics(
-                        button: true,
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: () => openDiscoverProfile(context, profile),
-                          child: ProfilePhoto(
-                            profile: profile,
-                            height: 220,
-                            radius: 20,
-                            overlay: Align(
-                              alignment: Alignment.bottomLeft,
-                              child: Padding(
-                                padding: const EdgeInsets.all(10),
-                                child: Text(
-                                  profile.nameAndAge,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  DiscoverProfileTile(repo.discoverProfile(id), height: 220),
               ],
             ),
             const DesignCopy('Next batch tomorrow at 9 am.', size: 13),

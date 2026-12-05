@@ -95,6 +95,8 @@ class _Ds09PriorityScreenState extends ConsumerState<Ds09PriorityScreen> {
             hint: '',
             controller: _note,
             lines: 4,
+            textStyle: const TextStyle(fontSize: 15, height: 1.25),
+            verticalPadding: 16,
           ),
         ],
       ),

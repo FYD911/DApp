@@ -21,10 +21,7 @@ class Ds06EmptyPoolScreen extends ConsumerWidget {
         .where((option) => int.parse(option.split(' ')[1]) > state.distance)
         .firstOrNull;
 
-    void secondLook() {
-      session.secondLook();
-      context.go('/discover/ds-03');
-    }
+    void secondLook() => context.push('/discover/ds-14');
 
     return DiscoverPage(
       title: 'Empty pool',

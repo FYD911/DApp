@@ -116,6 +116,21 @@ class MainTabPage extends ConsumerWidget {
           ],
           MainTab.profile => [
             const DesignHeading('Your profile'),
+            DesignRow(
+              title: 'Boost status and results',
+              subtitle: '',
+              onTap: () => context.push('/discover/ds-15'),
+            ),
+            DesignRow(
+              title: 'Your Type and feedback',
+              subtitle: '',
+              onTap: () => context.push('/discover/ds-16'),
+            ),
+            DesignRow(
+              title: 'Crossed paths',
+              subtitle: '',
+              onTap: () => context.push('/discover/ds-18'),
+            ),
             if (onboarding['bio'] case final bio?)
               DesignPanel(child: DesignCopy(bio)),
             if (onboarding['city'] case final city?)
