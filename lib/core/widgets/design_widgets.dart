@@ -32,6 +32,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.title,
     this.leading,
     this.footerBottom = 22,
+    this.bodySidePadding = 18,
     super.key,
   });
 
@@ -40,6 +41,7 @@ class OnboardingScaffold extends StatelessWidget {
   final String? title;
   final Widget? leading;
   final double footerBottom;
+  final double bodySidePadding;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -52,7 +54,7 @@ class OnboardingScaffold extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
                   child: Row(
                     children: [
                       SizedBox(
@@ -84,6 +86,7 @@ class OnboardingScaffold extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 17,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -95,7 +98,12 @@ class OnboardingScaffold extends StatelessWidget {
                 Expanded(
                   child: DesignEntry(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                      padding: EdgeInsets.fromLTRB(
+                        bodySidePadding,
+                        8,
+                        bodySidePadding,
+                        20,
+                      ),
                       child: body,
                     ),
                   ),
@@ -146,23 +154,35 @@ class DesignHeading extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     text,
     textAlign: align,
-    style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: size),
+    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+      fontSize: size,
+      letterSpacing: size < 28 ? 0 : null,
+    ),
   );
 }
 
 class DesignCopy extends StatelessWidget {
-  const DesignCopy(this.text, {this.size = 15, this.align, super.key});
+  const DesignCopy(
+    this.text, {
+    this.size = 15,
+    this.align,
+    this.height,
+    super.key,
+  });
   final String text;
   final double size;
   final TextAlign? align;
+  final double? height;
 
   @override
   Widget build(BuildContext context) => Text(
     text,
     textAlign: align,
-    style: Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(color: AppColors.muted, fontSize: size),
+    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: AppColors.muted,
+      fontSize: size,
+      height: height,
+    ),
   );
 }
 
@@ -207,11 +227,13 @@ class DesignRow extends StatelessWidget {
     this.onTap,
     this.trailing,
     this.icon,
+    this.verticalPadding = 10,
     super.key,
   });
   final String title;
   final String subtitle;
   final String? icon;
+  final double verticalPadding;
   final VoidCallback? onTap;
   final Widget? trailing;
 
@@ -227,7 +249,10 @@ class DesignRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: verticalPadding,
+        ),
         child: Row(
           spacing: 12,
           children: [
@@ -448,24 +473,50 @@ class DesignPanel extends StatelessWidget {
 }
 
 class DesignPill extends StatelessWidget {
-  const DesignPill(this.label, {required this.onPressed, super.key});
+  const DesignPill(
+    this.label, {
+    required this.onPressed,
+    this.selected,
+    super.key,
+  });
   final String label;
   final VoidCallback onPressed;
+  final bool? selected;
 
   @override
-  Widget build(BuildContext context) => TextButton(
-    style: TextButton.styleFrom(
-      minimumSize: const Size(0, 34),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-      foregroundColor: AppColors.text,
-      backgroundColor: AppColors.surface,
-      textStyle: Theme.of(
-        context,
-      ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    button: true,
+    child: Material(
+      color: AppColors.surface,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: ShapeDecoration(
+          gradient: selected == true ? AppColors.actionGradient : null,
+          shape: const StadiumBorder(),
+        ),
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const StadiumBorder(),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 34),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.85,
+                color: AppColors.text,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
-    onPressed: onPressed,
-    child: Text(label),
   );
 }
 
@@ -520,7 +571,8 @@ class _DesignTextDialogState extends State<_DesignTextDialog> {
 }
 
 class DesignSwitch extends StatelessWidget {
-  const DesignSwitch({required this.enabled});
+  const DesignSwitch({required this.enabled, this.locked = false});
+  final bool locked;
   final bool enabled;
 
   @override
@@ -530,15 +582,20 @@ class DesignSwitch extends StatelessWidget {
     padding: const EdgeInsets.all(3),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(13),
-      color: enabled ? null : AppColors.deepPurple,
-      gradient: enabled ? AppColors.actionGradient : null,
+      color: locked
+          ? const Color(0xff84224f)
+          : (enabled ? null : AppColors.deepPurple),
+      gradient: enabled && !locked ? AppColors.actionGradient : null,
     ),
     child: AnimatedAlign(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 170),
       alignment: enabled ? Alignment.centerRight : Alignment.centerLeft,
-      child: const CircleAvatar(radius: 10, backgroundColor: AppColors.text),
+      child: CircleAvatar(
+        radius: 10,
+        backgroundColor: locked ? const Color(0xff998992) : AppColors.text,
+      ),
     ),
   );
 }
@@ -669,6 +726,25 @@ class DesignRadioCard extends StatelessWidget {
   );
 }
 
+class DesignStatusBadge extends StatelessWidget {
+  const DesignStatusBadge(this.icon, {super.key});
+  final String icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 5),
+    width: 104,
+    height: 104,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: AppColors.surfaceStrong,
+      shape: BoxShape.circle,
+      border: Border.all(color: const Color(0x55ff168b)),
+    ),
+    child: DesignIcon(icon, 43),
+  );
+}
+
 class DesignStatusHero extends StatelessWidget {
   const DesignStatusHero({
     required this.icon,
@@ -684,11 +760,7 @@ class DesignStatusHero extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     spacing: 14,
     children: [
-      CircleAvatar(
-        radius: 52,
-        backgroundColor: AppColors.surfaceStrong,
-        child: DesignIcon(icon, 43),
-      ),
+      DesignStatusBadge(icon),
       Column(
         spacing: 8,
         children: [

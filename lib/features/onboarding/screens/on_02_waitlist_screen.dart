@@ -18,63 +18,60 @@ class On02WaitlistScreen extends ConsumerWidget {
         session['zones']?.replaceAll('|', ', ') ?? 'Dating, Serious & Marriage';
     return OnboardingScaffold(
       title: 'Waitlist status',
+      bodySidePadding: 0,
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              width: 104,
-              height: 104,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceStrong,
-                shape: BoxShape.circle,
-              ),
-              child: const DesignIcon('waitlist-calendar', 43),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: DesignStatusHero(
+              icon: 'waitlist-calendar',
+              title: 'You are on the list',
+              detail:
+                  'Dating to Marry opens in $city soon. We let people in by city and zone so every pool is healthy.',
             ),
           ),
-          Column(
-            spacing: 8,
-            children: [
-              const DesignHeading('You are on the list'),
-              DesignCopy(
-                'Dating to Marry opens in $city soon. We let people in by city and zone so every pool is healthy.',
-                align: TextAlign.center,
-              ),
-            ],
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18),
+            child: Row(
+              spacing: 8,
+              children: [
+                Expanded(child: _WaitlistStat('#1,284', 'your place')),
+                Expanded(child: _WaitlistStat('Jan', 'expected')),
+              ],
+            ),
           ),
-          const Row(
-            spacing: 8,
-            children: [
-              Expanded(child: _WaitlistStat('#1,284', 'your place')),
-              Expanded(child: _WaitlistStat('Jan', 'expected')),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              spacing: 8,
+              children: [
+                DesignRow(
+                  title: 'Your zones',
+                  subtitle: zones,
+                  onTap: () => context.push('/onboarding/on-09'),
+                ),
+                DesignRow(
+                  title: 'City',
+                  subtitle: city,
+                  onTap: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/onboarding/on-01');
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
-          Column(
-            spacing: 8,
-            children: [
-              DesignRow(
-                title: 'Your zones',
-                subtitle: zones,
-                onTap: () => context.push('/onboarding/on-09'),
-              ),
-              DesignRow(
-                title: 'City',
-                subtitle: city,
-                onTap: () {
-                  if (context.canPop()) {
-                    context.pop();
-                  } else {
-                    context.go('/onboarding/on-01');
-                  }
-                },
-              ),
-            ],
-          ),
-          const DesignNotice(
-            'waitlist-spark',
-            'Invite 3 friends to move up the list.',
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18),
+            child: DesignNotice(
+              'waitlist-spark',
+              'Invite 3 friends to move up the list.',
+            ),
           ),
         ],
       ),
@@ -93,7 +90,7 @@ class _WaitlistStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
     decoration: BoxDecoration(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(18),
@@ -103,12 +100,13 @@ class _WaitlistStat extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontSize: 24,
+            fontSize: 23,
+            height: 1.3,
             fontWeight: FontWeight.w800,
             color: AppColors.hot,
           ),
         ),
-        DesignCopy(label, size: 12),
+        DesignCopy(label, size: 12, height: 1.42),
       ],
     ),
   );

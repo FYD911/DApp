@@ -21,5 +21,14 @@ simulated. No user data goes to remote services. Sample portraits are bundled
 locally from Pravatar. Plus Jakarta Sans is distributed under the included OFL.
 
 Phase 1 ends at an onboarding completion screen. Discovery and other tabs
-follow in their respective phases. APKs already in `downloads/` are the earlier
-prototype builds.
+follow in their respective phases.
+
+## Design review
+
+Pull requests run Flutter analysis and tests, build a temporary web app, and
+upload side-by-side design and Flutter images as the `screenshots` artifact.
+Changes to individual onboarding files select those screens. Shared Flutter
+changes capture all implemented onboarding routes and the splash. The comment
+workflow reads the report from the completed run, including for fork PRs.
+
+The HTML reference is in `design/`. Generated APKs and ZIPs are ignored.

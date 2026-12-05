@@ -137,6 +137,17 @@ void main() {
             'ON-22' => 'Age check',
             'ON-23' => 'New-device approval',
             'ON-24' => 'Privacy and consent centre',
+            'ON-25' || 'ON-27' => 'Done',
+            'ON-26' => 'Basics and lifestyle',
+            'ON-28' => 'Duplicate account',
+            'ON-29' => 'Required details gate',
+            'ON-30' => 'Show: Offline',
+            'ON-31' => 'Preview and publish',
+            'ON-32' => 'Still your number?',
+            'ON-33' => 'Service outage',
+            'ON-34' => 'Dating background',
+            'ON-35' => 'Preferences',
+            'ON-36' => 'Done',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -212,7 +223,9 @@ void main() {
     await tap('Check demo selfie');
     await tap('Privacy and consent centre');
     await tap('Accept updated terms');
-    await tap('Save privacy choices');
+    await tap('Marketing emails');
+    await tap('Done');
+    expect(container.read(onboardingProvider)['marketing'], 'yes');
     await tap('Serious & Marriage');
     await tap('House rules');
     await tap('Profile build choice');
@@ -223,12 +236,11 @@ void main() {
     await type('My perfect Sunday', 'Coffee and a long walk.');
     await tap('Continue');
     await tap('Woman');
-    await tap('Straight');
     await type('Pronouns', 'she/her');
-    await tap('Save identity');
-    await tap('Early bird');
-    await tap('Open to it');
-    await tap('Continue');
+    await tap('Basics and lifestyle');
+    expect(container.read(onboardingProvider)['orientation'], 'Straight');
+    await tap('Done');
+    expect(container.read(onboardingProvider)['height'], '168 cm');
     await tap('Personality quiz');
     expect(find.text('Choose 6 to 9 sample photos.'), findsOneWidget);
     for (final (index, name) in [(5, 'Noah'), (6, 'Mia')]) {
@@ -241,15 +253,15 @@ void main() {
     await tap('Personality quiz');
     await tap('Help the host');
     await tap('Personality result');
-    await tap('Continue');
-    await tap('No');
-    await tap('Continue');
+    await tap('Dating background');
+    await tap('Never');
+    await tap('Preferences');
     await tap('Distance');
     await tap('Within 50 km');
     await tap('Flexible');
     await tap('Save');
     await tap('Invite friends');
-    await tap('Preview my cards');
+    await tap('Preview and publish');
     await tap('Done');
 
     expect(find.text('Your profile is live'), findsOneWidget);

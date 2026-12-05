@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
@@ -28,13 +27,7 @@ class _On17VoiceConsentScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
       children: [
-        const Center(
-          child: CircleAvatar(
-            radius: 52,
-            backgroundColor: AppColors.surfaceStrong,
-            child: DesignIcon('voice-consent', 43),
-          ),
-        ),
+        const Center(child: DesignStatusBadge('voice-consent')),
         const Column(
           spacing: 8,
           children: [
