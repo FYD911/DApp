@@ -1,0 +1,14 @@
+name: dating_to_marry
+description: Interactive offline Dating to Marry demo.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: 4.13.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ui/
