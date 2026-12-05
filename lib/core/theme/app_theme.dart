@@ -3,6 +3,12 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 abstract final class AppTheme {
+  static const cardTitle = TextStyle(
+    fontSize: 15,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    fontVariations: [FontVariation('wght', 600)],
+  );
   static final dark = _makeTheme();
 
   static ThemeData _makeTheme() {
@@ -46,6 +52,9 @@ abstract final class AppTheme {
           height: 1.55,
           letterSpacing: 0,
         ),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        labelStyle: cardTitle.copyWith(fontSize: 13),
       ),
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,

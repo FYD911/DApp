@@ -263,3 +263,15 @@ const profileBuildChoices = [
   ('Myself', 'Write everything by hand'),
   ('Human coach', 'Book a session, paid'),
 ];
+
+const houseRules = [
+  ('rules-self', 'Be yourself', 'Real photos, real age, your own words'),
+  ('rules-safe', 'Stay safe', 'Meet in public, tell a friend'),
+  ('rules-respect', 'Be respectful', 'No hate, no pressure, no pushing'),
+  ('rules-proactive', 'Be proactive', 'Say hello, reply, end kindly'),
+];
+
+const termsChanges = [
+  ('Event refunds', 'Automatic up to 24 hours before'),
+  ('Coaching content', 'Now separate for each zone'),
+];

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 import 'app_widgets.dart';
 
 const designPink = Color(0xffff83c3);
@@ -136,13 +137,15 @@ class DesignEntry extends StatelessWidget {
 }
 
 class DesignHeading extends StatelessWidget {
-  const DesignHeading(this.text, {this.size = 28, super.key});
+  const DesignHeading(this.text, {this.size = 28, this.align, super.key});
   final String text;
   final double size;
+  final TextAlign? align;
 
   @override
   Widget build(BuildContext context) => Text(
     text,
+    textAlign: align,
     style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: size),
   );
 }
@@ -243,13 +246,7 @@ class DesignRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(title, style: AppTheme.cardTitle),
                   if (subtitle.isNotEmpty) DesignCopy(subtitle, size: 13),
                 ],
               ),
@@ -638,13 +635,7 @@ class DesignRadioCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      label,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    Text(label, style: AppTheme.cardTitle),
                     if (detail != null) DesignCopy(detail!, size: 13),
                   ],
                 ),
@@ -675,5 +666,36 @@ class DesignRadioCard extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+class DesignStatusHero extends StatelessWidget {
+  const DesignStatusHero({
+    required this.icon,
+    required this.title,
+    required this.detail,
+    super.key,
+  });
+  final String icon;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 14,
+    children: [
+      CircleAvatar(
+        radius: 52,
+        backgroundColor: AppColors.surfaceStrong,
+        child: DesignIcon(icon, 43),
+      ),
+      Column(
+        spacing: 8,
+        children: [
+          DesignHeading(title, align: TextAlign.center),
+          DesignCopy(detail, align: TextAlign.center),
+        ],
+      ),
+    ],
   );
 }

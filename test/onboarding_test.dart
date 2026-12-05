@@ -131,6 +131,12 @@ void main() {
             'ON-16' => 'Voice consent',
             'ON-17' => 'AI voice interview',
             'ON-18' => 'Coach booking',
+            'ON-19' => 'Updated terms',
+            'ON-20' => 'Profile build choice',
+            'ON-21' => 'Device check',
+            'ON-22' => 'Age check',
+            'ON-23' => 'New-device approval',
+            'ON-24' => 'Privacy and consent centre',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -192,8 +198,8 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('otp-0')), '481526');
     await tester.pumpAndSettle();
     await type('What is 3 + 4?', '7');
-    await tap('Check answer');
-    await tap('Run demo check');
+    await tap('Device check');
+    await tap('Age check');
     await type('Day', '31');
     await type('Month', '02');
     await type('Year', '1997');
@@ -204,13 +210,13 @@ void main() {
     await tap('Birth date confirm');
     await tap('Confirm');
     await tap('Check demo selfie');
-    await tap('I have read and accept the updated terms');
+    await tap('Privacy and consent centre');
     await tap('Accept updated terms');
     await tap('Save privacy choices');
     await tap('Serious & Marriage');
     await tap('House rules');
+    await tap('Profile build choice');
     await tap('I agree to the house rules');
-    await tap('Continue');
     await tap('Typed profile builder');
     await type('About me', 'Weekend market regular.');
     await type('Looking for', 'A serious relationship.');
@@ -430,5 +436,93 @@ void main() {
     await tap('AI voice interview');
     expect(container.read(onboardingProvider)['voice'], 'yes');
     expect(find.text('Listening…'), findsOneWidget);
+  });
+
+  testWidgets(
+    'page headings and card labels use different Jakarta typography',
+    (tester) async {
+      _reduceMotion(tester);
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const DatingToMarryApp(),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+
+      final router = container.read(routerProvider);
+      for (final (id, label) in [
+        ('ON-13', 'Talk deeply with one or two'),
+        ('ON-14', 'Dealbreakers'),
+        ('ON-16', 'Talk to our AI'),
+        ('ON-17', 'Audio is deleted'),
+      ]) {
+        router.go(onboardingPath(id));
+        await tester.pumpAndSettle();
+        final text = tester.widget<Text>(find.text(label));
+        expect(text.style!.letterSpacing, 0, reason: label);
+        expect(text.style!.fontVariations!.single.value, 600, reason: label);
+        final heading = tester.widget<Text>(
+          find
+              .descendant(
+                of: find.byType(DesignHeading),
+                matching: find.byType(Text),
+              )
+              .first,
+        );
+        expect(heading.style!.letterSpacing, -.9, reason: id);
+        expect(heading.style!.fontVariations!.single.value, 730, reason: id);
+      }
+    },
+  );
+
+  testWidgets('selfie review and passkey choices stay in demo state', (
+    tester,
+  ) async {
+    _reduceMotion(tester);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const DatingToMarryApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+
+    Future<void> tap(String label) async {
+      final target = find.text(label).last;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    final router = container.read(routerProvider);
+    router.go(onboardingPath('ON-19'));
+    await tester.pumpAndSettle();
+    await tap('Ask for a person to review');
+    await tap('Save demo request');
+    expect(find.text('Demo review request saved.'), findsOneWidget);
+    expect(container.read(onboardingProvider)['selfieReview'], 'pending');
+
+    await tap('Updated terms');
+    await tap('Read the full terms');
+    expect(find.text('Updated demo terms'), findsOneWidget);
+    await tap('Close');
+    expect(container.read(onboardingProvider)['terms'], isNull);
+    await tap('Privacy and consent centre');
+    await tap('Accept updated terms');
+    expect(container.read(onboardingProvider)['terms'], 'yes');
+
+    router.go(onboardingPath('ON-23'));
+    await tester.pumpAndSettle();
+    await tap('New-device approval');
+    await tap('Skip passkey');
+    expect(container.read(onboardingProvider)['passkey'], 'skipped');
+    expect(find.text('New phone detected'), findsOneWidget);
   });
 }

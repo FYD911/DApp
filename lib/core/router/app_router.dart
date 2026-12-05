@@ -21,6 +21,12 @@ import '../../features/onboarding/screens/on_15_preview_screen.dart';
 import '../../features/onboarding/screens/on_16_build_choice_screen.dart';
 import '../../features/onboarding/screens/on_17_voice_consent_screen.dart';
 import '../../features/onboarding/screens/on_18_typed_profile_screen.dart';
+import '../../features/onboarding/screens/on_19_selfie_review_screen.dart';
+import '../../features/onboarding/screens/on_20_house_rules_screen.dart';
+import '../../features/onboarding/screens/on_21_human_check_screen.dart';
+import '../../features/onboarding/screens/on_22_device_check_screen.dart';
+import '../../features/onboarding/screens/on_23_passkey_screen.dart';
+import '../../features/onboarding/screens/on_24_terms_screen.dart';
 import '../../features/onboarding/splash_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -50,6 +56,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             'ON-16' => const On16BuildChoiceScreen(),
             'ON-17' => const On17VoiceConsentScreen(),
             'ON-18' => const On18TypedProfileScreen(),
+            'ON-19' => const On19SelfieReviewScreen(),
+            'ON-20' => const On20HouseRulesScreen(),
+            'ON-21' => const On21HumanCheckScreen(),
+            'ON-22' => const On22DeviceCheckScreen(),
+            'ON-23' => const On23PasskeyScreen(),
+            'ON-24' => const On24TermsScreen(),
             _ => OnboardingPage(
               key: state.pageKey,
               id: entry.key,
