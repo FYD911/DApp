@@ -16,11 +16,17 @@ const designCss = `
 
 async function screenshot(page) {
   await page.bringToFront();
-  try {
-    return await page.screenshot({ animations: 'disabled' });
-  } catch (error) {
-    if (!String(error.message).includes('Unable to capture screenshot')) throw error;
-    return page.screenshot({ animations: 'disabled' });
+  for (let attempt = 0; ; attempt++) {
+    // Let Chromium submit a new frame before asking the compositor to capture it.
+    await page.evaluate(() => new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
+    try {
+      return await page.screenshot({ animations: 'disabled' });
+    } catch (error) {
+      if (attempt === 3 || !String(error.message).includes('Unable to capture screenshot')) throw error;
+      await page.waitForTimeout(250 * (attempt + 1));
+    }
   }
 }
 
@@ -70,7 +76,9 @@ async function main() {
     return;
   }
   const browser = await chromium.launch({
-    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    ...(process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : { channel: 'chromium' }),
   });
   try {
     const failures = [];
