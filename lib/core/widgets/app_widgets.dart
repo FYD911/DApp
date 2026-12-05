@@ -42,10 +42,15 @@ class AppButton extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w700,
             fontSize: 16,
+            letterSpacing: 0,
           ),
         ),
         onPressed: onPressed,
-        child: Text(label, textAlign: TextAlign.center),
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(letterSpacing: 0),
+        ),
       ),
     );
   }

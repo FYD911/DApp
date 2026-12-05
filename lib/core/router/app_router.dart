@@ -2,6 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/discover/discover_widgets.dart';
+import '../../features/discover/main_tab_page.dart';
+import '../../features/discover/screens/ds_01_discover_screen.dart';
+import '../../features/discover/screens/ds_02_mutual_pick_screen.dart';
+import '../../features/discover/screens/ds_03_swipe_screen.dart';
+import '../../features/discover/screens/ds_04_profile_screen.dart';
+import '../../features/discover/screens/ds_05_filters_screen.dart';
+import '../../features/discover/screens/ds_06_empty_pool_screen.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/onboarding/screens/on_01_welcome_screen.dart';
 import '../../features/onboarding/screens/on_02_waitlist_screen.dart';
@@ -93,6 +101,44 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           },
         ),
+      ShellRoute(
+        builder: (_, state, child) =>
+            MainTabShell(location: state.uri.path, child: child),
+        routes: [
+          GoRoute(
+            path: discoverHome,
+            builder: (_, _) => const Ds01DiscoverScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-02',
+            builder: (_, _) => const Ds02MutualPickScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-03',
+            builder: (_, _) => const Ds03SwipeScreen(),
+          ),
+          GoRoute(
+            path: '/discover/ds-04',
+            builder: (_, state) => Ds04ProfileScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/discover/ds-05',
+            builder: (_, state) => Ds05FiltersScreen(
+              openSearch: state.uri.queryParameters['search'] == '1',
+            ),
+          ),
+          GoRoute(
+            path: '/discover/ds-06',
+            builder: (_, _) => const Ds06EmptyPoolScreen(),
+          ),
+          for (final tab in MainTab.values.where(
+            (tab) => tab != MainTab.discover,
+          ))
+            GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
+        ],
+      ),
       GoRoute(
         path: '/onboarding/complete',
         builder: (_, _) => const OnboardingCompletePage(),

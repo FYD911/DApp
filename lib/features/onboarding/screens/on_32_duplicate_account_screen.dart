@@ -20,6 +20,7 @@ class _On32DuplicateAccountScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    bodyTopPadding: 12,
     title: 'Duplicate account',
     body: Column(
       spacing: 14,

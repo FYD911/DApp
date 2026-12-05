@@ -33,6 +33,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.leading,
     this.footerBottom = 22,
     this.bodySidePadding = 18,
+    this.bodyTopPadding = 8,
     super.key,
   });
 
@@ -42,6 +43,7 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget? leading;
   final double footerBottom;
   final double bodySidePadding;
+  final double bodyTopPadding;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -53,54 +55,23 @@ class OnboardingScaffold extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 44,
-                        child:
-                            leading ??
-                            IconButton(
-                              tooltip: 'Back',
-                              style: IconButton.styleFrom(
-                                minimumSize: const Size(44, 44),
-                                backgroundColor: AppColors.surface,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                              ),
-                              onPressed: () {
-                                if (context.canPop()) {
-                                  context.pop();
-                                } else {
-                                  context.go('/onboarding/on-01');
-                                }
-                              },
-                              icon: const DesignIcon('back-chevron', 22),
-                            ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          title ?? '',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            letterSpacing: 0,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 44),
-                    ],
-                  ),
+                DesignTopBar(
+                  title: title ?? '',
+                  leading: leading,
+                  onBack: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/onboarding/on-01');
+                    }
+                  },
                 ),
                 Expanded(
                   child: DesignEntry(
                     child: SingleChildScrollView(
                       padding: EdgeInsets.fromLTRB(
                         bodySidePadding,
-                        8,
+                        bodyTopPadding,
                         bodySidePadding,
                         20,
                       ),
@@ -117,6 +88,67 @@ class OnboardingScaffold extends StatelessWidget {
           ),
         ),
       ),
+    ),
+  );
+}
+
+class DesignTopBar extends StatelessWidget {
+  const DesignTopBar({
+    required this.title,
+    this.onBack,
+    this.leading,
+    this.trailing,
+    this.topPadding = 24,
+    super.key,
+  });
+
+  final String title;
+  final VoidCallback? onBack;
+  final Widget? leading;
+  final Widget? trailing;
+  final double topPadding;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(16, topPadding, 16, 10),
+    child: Row(
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: 44,
+            maxWidth: 44,
+            minHeight: 44,
+          ),
+          child:
+              leading ??
+              (onBack == null
+                  ? const SizedBox(height: 44)
+                  : IconButton(
+                      tooltip: 'Back',
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(44, 44),
+                        backgroundColor: AppColors.surface,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      onPressed: onBack,
+                      icon: const DesignIcon('back-chevron', 22),
+                    )),
+        ),
+        Expanded(
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 17,
+              letterSpacing: 0,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        SizedBox(width: 44, child: trailing),
+      ],
     ),
   );
 }
@@ -227,12 +259,14 @@ class DesignRow extends StatelessWidget {
     this.onTap,
     this.trailing,
     this.icon,
+    this.leading,
     this.verticalPadding = 10,
     super.key,
   });
   final String title;
   final String subtitle;
   final String? icon;
+  final Widget? leading;
   final double verticalPadding;
   final VoidCallback? onTap;
   final Widget? trailing;
@@ -256,7 +290,9 @@ class DesignRow extends StatelessWidget {
         child: Row(
           spacing: 12,
           children: [
-            if (icon case final String iconName)
+            if (leading != null)
+              leading!
+            else if (icon case final String iconName)
               Container(
                 width: 40,
                 height: 40,
@@ -320,6 +356,7 @@ class DesignField extends StatelessWidget {
         style: const TextStyle(
           color: AppColors.muted,
           fontSize: 13,
+          letterSpacing: 0,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -473,20 +510,15 @@ class DesignPanel extends StatelessWidget {
 }
 
 class DesignPill extends StatelessWidget {
-  const DesignPill(
-    this.label, {
-    required this.onPressed,
-    this.selected,
-    super.key,
-  });
+  const DesignPill(this.label, {this.onPressed, this.selected, super.key});
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool? selected;
 
   @override
   Widget build(BuildContext context) => Semantics(
     selected: selected,
-    button: true,
+    button: onPressed != null,
     child: Material(
       color: AppColors.surface,
       shape: const StadiumBorder(),
@@ -613,17 +645,28 @@ class DesignProgress extends StatelessWidget {
     children: [
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: 8,
         children: [
-          Text(
-            label,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          Flexible(
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
+              ),
+            ),
           ),
-          Text(
-            detail,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.hot,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              detail,
+              textAlign: TextAlign.end,
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.hot,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
+              ),
             ),
           ),
         ],

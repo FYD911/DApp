@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/widgets/design_widgets.dart';
+import '../../data/repositories/mock_repository.dart';
+import 'discover_session.dart';
+import 'discover_widgets.dart';
+
+class MainTabPage extends ConsumerWidget {
+  const MainTabPage(this.tab, {super.key});
+  final MainTab tab;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final repo = ref.watch(mockRepositoryProvider);
+    final onboarding = ref.watch(onboardingProvider);
+    final liked = ref.watch(discoverProvider).liked;
+    final profiles = {
+      for (final profile in repo.discoverProfiles) profile.person.id: profile,
+    };
+
+    void showDetails(String title, List<Widget> details) {
+      showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        builder: (context) => SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            children: [
+              DesignHeading(title, size: 24),
+              const SizedBox(height: 12),
+              ...details,
+            ],
+          ),
+        ),
+      );
+    }
+
+    return DiscoverPage(
+      title: tab.label,
+      topLevel: true,
+      body: Column(
+        spacing: 8,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: switch (tab) {
+          MainTab.likes => [
+            const DesignHeading('Likes you'),
+            for (final id in repo.likes)
+              if (profiles[id] case final profile?)
+                DesignRow(
+                  title: profile.nameAndAge,
+                  subtitle: profile.location,
+                  onTap: () => openDiscoverProfile(context, profile),
+                ),
+            if (liked.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              const DesignHeading('Liked by you', size: 24),
+              for (final id in liked)
+                if (profiles[id] case final profile?)
+                  DesignRow(
+                    title: profile.nameAndAge,
+                    subtitle: profile.location,
+                    onTap: () => openDiscoverProfile(context, profile),
+                  ),
+            ],
+          ],
+          MainTab.chat => [
+            for (final chat in repo.chats)
+              if (profiles[chat.profileId] case final profile?)
+                DesignRow(
+                  title: profile.person.name,
+                  subtitle: chat.messages.lastOrNull?.text ?? '',
+                  onTap: () => showDetails(profile.person.name, [
+                    for (final message in chat.messages)
+                      ListTile(
+                        title: Text(message.text),
+                        subtitle: Text(
+                          message.fromCurrentUser ? 'You' : profile.person.name,
+                        ),
+                      ),
+                  ]),
+                ),
+          ],
+          MainTab.communities => [
+            for (final group in repo.communities)
+              DesignRow(
+                title: group.name,
+                subtitle: '${group.members} members · ${group.description}',
+                onTap: () => showDetails(group.name, [
+                  DesignCopy(group.description),
+                  DesignCopy('${group.members} members', size: 13),
+                ]),
+              ),
+          ],
+          MainTab.profile => [
+            const DesignHeading('Your profile'),
+            if (onboarding['bio'] case final bio?)
+              DesignPanel(child: DesignCopy(bio)),
+            if (onboarding['city'] case final city?)
+              DesignRow(title: 'City', subtitle: city),
+            if (onboarding['goal'] case final goal?)
+              DesignRow(title: 'Looking for', subtitle: goal),
+            if (onboarding['city'] == null &&
+                onboarding['bio'] == null &&
+                onboarding['goal'] == null)
+              const DesignCopy('Your onboarding details will appear here.'),
+          ],
+          MainTab.discover => const [],
+        },
+      ),
+    );
+  }
+}

@@ -39,6 +39,7 @@ class _On35DatingBackgroundScreenState
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    bodyTopPadding: 12,
     title: 'Dating background',
     footerBottom: 16,
     body: Column(

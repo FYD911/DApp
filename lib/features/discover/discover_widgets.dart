@@ -1,0 +1,389 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/design_widgets.dart';
+import '../../data/models/discover_models.dart';
+
+const discoverHome = '/discover/ds-01';
+
+enum MainTab {
+  discover('Discover', discoverHome, Icons.explore_outlined),
+  likes('Likes', '/likes', Icons.favorite_border_rounded),
+  chat('Chat', '/chat', Icons.chat_bubble_outline_rounded),
+  communities('Communities', '/communities', Icons.groups_outlined),
+  profile('Profile', '/profile', Icons.person_outline_rounded);
+
+  const MainTab(this.label, this.path, this.icon);
+  final String label;
+  final String path;
+  final IconData icon;
+}
+
+class MainTabShell extends StatelessWidget {
+  const MainTabShell({required this.location, required this.child, super.key});
+
+  final String location;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: DesignBackdrop(
+      child: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 500),
+            child: child,
+          ),
+        ),
+      ),
+    ),
+    bottomNavigationBar: Material(
+      color: AppColors.wine,
+      child: SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 500),
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                border: Border(top: BorderSide(color: AppColors.outline)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+                child: Row(
+                  children: [
+                    for (final tab in MainTab.values)
+                      Expanded(
+                        child: _TabButton(
+                          tab: tab,
+                          selected: tab == MainTab.discover
+                              ? location.startsWith('/discover')
+                              : location == tab.path,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _TabButton extends StatelessWidget {
+  const _TabButton({required this.tab, required this.selected});
+  final MainTab tab;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.hot : AppColors.muted;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => context.go(tab.path),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 3,
+            children: [
+              Icon(tab.icon, color: color, size: 22),
+              Text(
+                tab.label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 10.5,
+                  letterSpacing: 0,
+                  height: 1.2,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class DiscoverPage extends StatelessWidget {
+  const DiscoverPage({
+    required this.title,
+    required this.body,
+    this.footer,
+    this.topLevel = false,
+    this.headerTopPadding = 24,
+    this.leading,
+    this.trailing,
+    super.key,
+  });
+
+  final String title;
+  final Widget body;
+  final Widget? footer;
+  final bool topLevel;
+  final double headerTopPadding;
+  final Widget? leading;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      DesignTopBar(
+        title: title,
+        topPadding: headerTopPadding,
+        leading: leading,
+        trailing: trailing,
+        onBack: topLevel
+            ? null
+            : () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go(discoverHome);
+                }
+              },
+      ),
+      Expanded(
+        child: DesignEntry(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
+            child: body,
+          ),
+        ),
+      ),
+      if (footer != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: footer!,
+        ),
+    ],
+  );
+}
+
+class ProfilePhoto extends StatelessWidget {
+  const ProfilePhoto({
+    required this.profile,
+    required this.height,
+    this.radius = 24,
+    this.overlay,
+    super.key,
+  });
+
+  final DiscoverProfile profile;
+  final double height;
+  final double radius;
+  final Widget? overlay;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: SizedBox(
+      height: height,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Semantics(
+            image: true,
+            label: 'Sample portrait of ${profile.person.name}',
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.rich,
+                    AppColors.surfaceStrong,
+                    AppColors.deepPurple,
+                  ],
+                  stops: [0, .45, 1],
+                ),
+              ),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: FractionallySizedBox(
+                  widthFactor: .7,
+                  child: AspectRatio(
+                    aspectRatio: 200 / 240,
+                    child: Opacity(
+                      opacity: .38,
+                      child: SvgPicture.asset(
+                        'assets/icons/photo-avatar.svg',
+                        fit: BoxFit.contain,
+                        alignment: Alignment.bottomCenter,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (overlay != null) overlay!,
+        ],
+      ),
+    ),
+  );
+}
+
+class ProfileSwipeCard extends StatelessWidget {
+  const ProfileSwipeCard({
+    required this.profile,
+    required this.height,
+    required this.onPass,
+    required this.onLike,
+    this.swipeEnabled = false,
+    super.key,
+  });
+
+  final DiscoverProfile profile;
+  final double height;
+  final VoidCallback onPass;
+  final VoidCallback onLike;
+  final bool swipeEnabled;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onHorizontalDragEnd: swipeEnabled
+        ? (details) {
+            final velocity = details.primaryVelocity ?? 0;
+            if (velocity < -150) onPass();
+            if (velocity > 150) onLike();
+          }
+        : null,
+    child: ProfilePhoto(
+      profile: profile,
+      height: height,
+      radius: 28,
+      overlay: Stack(
+        children: [
+          Positioned(
+            top: 14,
+            left: 14,
+            child: DecoratedBox(
+              decoration: const ShapeDecoration(
+                gradient: AppColors.actionGradient,
+                shape: StadiumBorder(),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Text(
+                  '${profile.match}% match',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 18,
+            right: 18,
+            bottom: 86,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                DesignHeading(profile.nameAndAge),
+                DesignCopy(profile.location, size: 13),
+                DesignCopy(profile.matchReason ?? profile.person.bio, size: 14),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 16,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 16,
+              children: [
+                DiscoverAction(
+                  label: 'Pass',
+                  icon: Icons.close_rounded,
+                  onPressed: onPass,
+                ),
+                DiscoverAction(
+                  label: 'Like',
+                  icon: Icons.favorite_rounded,
+                  onPressed: onLike,
+                  primary: true,
+                ),
+                DiscoverAction(
+                  label: 'Open profile',
+                  icon: Icons.person_outline_rounded,
+                  onPressed: () => openDiscoverProfile(context, profile),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class DiscoverAction extends StatelessWidget {
+  const DiscoverAction({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+    this.primary = false,
+    super.key,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: ShapeDecoration(
+      color: primary ? null : AppColors.surface,
+      gradient: primary ? AppColors.actionGradient : null,
+      shape: const CircleBorder(),
+    ),
+    child: IconButton(
+      tooltip: label,
+      onPressed: onPressed,
+      iconSize: primary ? 30 : 24,
+      constraints: BoxConstraints.tightFor(
+        width: primary ? 64 : 56,
+        height: primary ? 64 : 56,
+      ),
+      color: AppColors.text,
+      icon: Icon(icon),
+    ),
+  );
+}
+
+void openDiscoverProfile(BuildContext context, DiscoverProfile profile) {
+  context.push(
+    Uri(
+      path: '/discover/ds-04',
+      queryParameters: {'profile': profile.person.id},
+    ).toString(),
+  );
+}
+
+void showDiscoverMessage(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+}

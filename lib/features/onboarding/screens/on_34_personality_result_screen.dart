@@ -58,7 +58,9 @@ class _On34PersonalityResultScreenState
               Text(
                 _type,
                 style: const TextStyle(
-                  fontSize: 30,
+                  fontSize: 28,
+                  height: 1.35,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w800,
                   fontVariations: [FontVariation('wght', 800)],
                 ),
@@ -81,23 +83,7 @@ class _On34PersonalityResultScreenState
               'The Planner',
               'The Listener',
             ])
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: const ShapeDecoration(
-                  color: AppColors.surface,
-                  shape: StadiumBorder(),
-                ),
-                child: Text(
-                  type,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+              DesignPill(type),
           ],
         ),
         Column(

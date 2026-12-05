@@ -33,6 +33,7 @@ class On31InviteFriendsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => OnboardingScaffold(
+    bodyTopPadding: 12,
     title: 'Invite friends',
     footerBottom: 16,
     body: Column(

@@ -46,6 +46,7 @@ class _On25PrivacyScreenState extends ConsumerState<On25PrivacyScreen> {
               enabled: false,
               child: const DesignRow(
                 title: 'Needed to run the app',
+                verticalPadding: 8.5,
                 subtitle: 'Login, safety, payments',
                 trailing: DesignSwitch(enabled: true, locked: true),
               ),
@@ -55,6 +56,7 @@ class _On25PrivacyScreenState extends ConsumerState<On25PrivacyScreen> {
                 toggled: _choices[key] == 'yes',
                 child: DesignRow(
                   title: title,
+                  verticalPadding: 8.5,
                   subtitle: detail,
                   trailing: DesignSwitch(enabled: _choices[key] == 'yes'),
                   onTap: () => setState(() {

@@ -69,7 +69,11 @@ class _On36PhoneConfirmationScreenState
         ref.read(onboardingProvider.notifier).save({
           'phoneConfirmation': _keep ? 'keep' : 'replace',
         });
-        context.push(_keep ? '/onboarding/on-29' : '/onboarding/on-06');
+        if (_keep) {
+          context.go('/discover/ds-01');
+        } else {
+          context.push('/onboarding/on-06');
+        }
       },
     ),
   );
