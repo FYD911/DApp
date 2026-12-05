@@ -33,6 +33,12 @@ import '../../features/onboarding/screens/on_27_basics_screen.dart';
 import '../../features/onboarding/screens/on_28_device_approval_screen.dart';
 import '../../features/onboarding/screens/on_29_welcome_back_screen.dart';
 import '../../features/onboarding/screens/on_30_outage_screen.dart';
+import '../../features/onboarding/screens/on_31_invite_friends_screen.dart';
+import '../../features/onboarding/screens/on_32_duplicate_account_screen.dart';
+import '../../features/onboarding/screens/on_33_required_details_screen.dart';
+import '../../features/onboarding/screens/on_34_personality_result_screen.dart';
+import '../../features/onboarding/screens/on_35_dating_background_screen.dart';
+import '../../features/onboarding/screens/on_36_phone_confirmation_screen.dart';
 import '../../features/onboarding/splash_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -74,6 +80,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             'ON-28' => const On28DeviceApprovalScreen(),
             'ON-29' => const On29WelcomeBackScreen(),
             'ON-30' => const On30OutageScreen(),
+            'ON-31' => const On31InviteFriendsScreen(),
+            'ON-32' => const On32DuplicateAccountScreen(),
+            'ON-33' => const On33RequiredDetailsScreen(),
+            'ON-34' => const On34PersonalityResultScreen(),
+            'ON-35' => const On35DatingBackgroundScreen(),
+            'ON-36' => const On36PhoneConfirmationScreen(),
             _ => OnboardingPage(
               key: state.pageKey,
               id: entry.key,

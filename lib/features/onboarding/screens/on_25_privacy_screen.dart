@@ -47,7 +47,7 @@ class _On25PrivacyScreenState extends ConsumerState<On25PrivacyScreen> {
               child: const DesignRow(
                 title: 'Needed to run the app',
                 subtitle: 'Login, safety, payments',
-                trailing: DesignSwitch(enabled: true),
+                trailing: DesignSwitch(enabled: true, locked: true),
               ),
             ),
             for (final (key, title, detail) in _options)

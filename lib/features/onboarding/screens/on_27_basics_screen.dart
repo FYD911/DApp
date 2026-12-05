@@ -53,6 +53,7 @@ class _On27BasicsScreenState extends ConsumerState<On27BasicsScreen> {
             for (final (key, label, _, visibility) in _fields)
               DesignRow(
                 title: label,
+                verticalPadding: 8,
                 subtitle: _values[key]!,
                 trailing: DesignCopy(visibility, size: 13),
                 onTap: () => _edit(key, label),

@@ -32,6 +32,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.title,
     this.leading,
     this.footerBottom = 22,
+    this.bodySidePadding = 18,
     super.key,
   });
 
@@ -40,6 +41,7 @@ class OnboardingScaffold extends StatelessWidget {
   final String? title;
   final Widget? leading;
   final double footerBottom;
+  final double bodySidePadding;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -96,7 +98,12 @@ class OnboardingScaffold extends StatelessWidget {
                 Expanded(
                   child: DesignEntry(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
+                      padding: EdgeInsets.fromLTRB(
+                        bodySidePadding,
+                        8,
+                        bodySidePadding,
+                        20,
+                      ),
                       child: body,
                     ),
                   ),
@@ -220,11 +227,13 @@ class DesignRow extends StatelessWidget {
     this.onTap,
     this.trailing,
     this.icon,
+    this.verticalPadding = 10,
     super.key,
   });
   final String title;
   final String subtitle;
   final String? icon;
+  final double verticalPadding;
   final VoidCallback? onTap;
   final Widget? trailing;
 
@@ -240,7 +249,10 @@ class DesignRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: verticalPadding,
+        ),
         child: Row(
           spacing: 12,
           children: [
@@ -559,7 +571,8 @@ class _DesignTextDialogState extends State<_DesignTextDialog> {
 }
 
 class DesignSwitch extends StatelessWidget {
-  const DesignSwitch({required this.enabled});
+  const DesignSwitch({required this.enabled, this.locked = false});
+  final bool locked;
   final bool enabled;
 
   @override
@@ -569,15 +582,20 @@ class DesignSwitch extends StatelessWidget {
     padding: const EdgeInsets.all(3),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(13),
-      color: enabled ? null : AppColors.deepPurple,
-      gradient: enabled ? AppColors.actionGradient : null,
+      color: locked
+          ? const Color(0xff84224f)
+          : (enabled ? null : AppColors.deepPurple),
+      gradient: enabled && !locked ? AppColors.actionGradient : null,
     ),
     child: AnimatedAlign(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 170),
       alignment: enabled ? Alignment.centerRight : Alignment.centerLeft,
-      child: const CircleAvatar(radius: 10, backgroundColor: AppColors.text),
+      child: CircleAvatar(
+        radius: 10,
+        backgroundColor: locked ? const Color(0xff998992) : AppColors.text,
+      ),
     ),
   );
 }
@@ -714,6 +732,7 @@ class DesignStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 5),
     width: 104,
     height: 104,
     alignment: Alignment.center,

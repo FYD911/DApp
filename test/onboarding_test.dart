@@ -142,6 +142,12 @@ void main() {
             'ON-28' => 'Duplicate account',
             'ON-29' => 'Required details gate',
             'ON-30' => 'Show: Offline',
+            'ON-31' => 'Preview and publish',
+            'ON-32' => 'Still your number?',
+            'ON-33' => 'Service outage',
+            'ON-34' => 'Dating background',
+            'ON-35' => 'Preferences',
+            'ON-36' => 'Done',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -247,15 +253,15 @@ void main() {
     await tap('Personality quiz');
     await tap('Help the host');
     await tap('Personality result');
-    await tap('Continue');
-    await tap('No');
-    await tap('Continue');
+    await tap('Dating background');
+    await tap('Never');
+    await tap('Preferences');
     await tap('Distance');
     await tap('Within 50 km');
     await tap('Flexible');
     await tap('Save');
     await tap('Invite friends');
-    await tap('Preview my cards');
+    await tap('Preview and publish');
     await tap('Done');
 
     expect(find.text('Your profile is live'), findsOneWidget);
