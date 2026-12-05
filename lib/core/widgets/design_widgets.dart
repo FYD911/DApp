@@ -84,6 +84,7 @@ class OnboardingScaffold extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 17,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -669,6 +670,24 @@ class DesignRadioCard extends StatelessWidget {
   );
 }
 
+class DesignStatusBadge extends StatelessWidget {
+  const DesignStatusBadge(this.icon, {super.key});
+  final String icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 104,
+    height: 104,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: AppColors.surfaceStrong,
+      shape: BoxShape.circle,
+      border: Border.all(color: const Color(0x55ff168b)),
+    ),
+    child: DesignIcon(icon, 43),
+  );
+}
+
 class DesignStatusHero extends StatelessWidget {
   const DesignStatusHero({
     required this.icon,
@@ -684,11 +703,7 @@ class DesignStatusHero extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     spacing: 14,
     children: [
-      CircleAvatar(
-        radius: 52,
-        backgroundColor: AppColors.surfaceStrong,
-        child: DesignIcon(icon, 43),
-      ),
+      DesignStatusBadge(icon),
       Column(
         spacing: 8,
         children: [

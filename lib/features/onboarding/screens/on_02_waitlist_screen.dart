@@ -22,18 +22,7 @@ class On02WaitlistScreen extends ConsumerWidget {
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              width: 104,
-              height: 104,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceStrong,
-                shape: BoxShape.circle,
-              ),
-              child: const DesignIcon('waitlist-calendar', 43),
-            ),
-          ),
+          const Center(child: DesignStatusBadge('waitlist-calendar')),
           Column(
             spacing: 8,
             children: [

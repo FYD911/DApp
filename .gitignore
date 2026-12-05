@@ -5,3 +5,6 @@ build/
 .idea/
 *.iml
 android/local.properties
+
+*.apk
+*.zip
