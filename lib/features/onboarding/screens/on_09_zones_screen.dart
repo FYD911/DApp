@@ -92,7 +92,7 @@ class _On09ZonesScreenState extends ConsumerState<On09ZonesScreen> {
                               ],
                             ),
                           ),
-                          _ZoneSwitch(enabled: _zones.contains(title)),
+                          DesignSwitch(enabled: _zones.contains(title)),
                         ],
                       ),
                     ),
@@ -109,29 +109,5 @@ class _On09ZonesScreenState extends ConsumerState<On09ZonesScreen> {
       ],
     ),
     footer: AppButton('House rules', onPressed: _continue),
-  );
-}
-
-class _ZoneSwitch extends StatelessWidget {
-  const _ZoneSwitch({required this.enabled});
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 44,
-    height: 26,
-    padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(13),
-      color: enabled ? null : AppColors.deepPurple,
-      gradient: enabled ? AppColors.actionGradient : null,
-    ),
-    child: AnimatedAlign(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 170),
-      alignment: enabled ? Alignment.centerRight : Alignment.centerLeft,
-      child: const CircleAvatar(radius: 10, backgroundColor: AppColors.text),
-    ),
   );
 }

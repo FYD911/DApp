@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 void _reduceMotion(WidgetTester tester) {
   tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -19,7 +18,6 @@ void _reduceMotion(WidgetTester tester) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  GoogleFonts.config.allowRuntimeFetching = false;
 
   test('all 36 onboarding routes are linked from welcome', () {
     final visited = <String>{};
@@ -110,6 +108,7 @@ void main() {
           find.text(switch (entry.key) {
             'ON-07' => "When's your birthday?",
             'ON-10' => 'AI voice interview',
+            'ON-18' => 'Typed profile builder',
             _ => entry.value.title,
           }),
           findsOneWidget,
@@ -126,6 +125,12 @@ void main() {
             'ON-10' => 'Profile draft review',
             'ON-11' => 'Identity',
             'ON-12' => 'Personality quiz',
+            'ON-13' => 'Personality result',
+            'ON-14' => 'Invite friends',
+            'ON-15' => 'Done',
+            'ON-16' => 'Voice consent',
+            'ON-17' => 'AI voice interview',
+            'ON-18' => 'Coach booking',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -206,7 +211,7 @@ void main() {
     await tap('House rules');
     await tap('I agree to the house rules');
     await tap('Continue');
-    await tap('Type my profile');
+    await tap('Typed profile builder');
     await type('About me', 'Weekend market regular.');
     await type('Looking for', 'A serious relationship.');
     await type('My perfect Sunday', 'Coffee and a long walk.');
@@ -229,15 +234,17 @@ void main() {
     }
     await tap('Personality quiz');
     await tap('Help the host');
-    await tap('See my result');
+    await tap('Personality result');
     await tap('Continue');
     await tap('No');
     await tap('Continue');
+    await tap('Distance');
+    await tap('Within 50 km');
     await tap('Flexible');
-    await tap('25 km');
-    await tap('Continue');
+    await tap('Save');
+    await tap('Invite friends');
     await tap('Preview my cards');
-    await tap('Publish profile');
+    await tap('Done');
 
     expect(find.text('Your profile is live'), findsOneWidget);
     final answers = container.read(onboardingProvider);
@@ -245,6 +252,9 @@ void main() {
     expect(answers['zones'], 'Dating');
     expect(answers['photos']!.split('|'), hasLength(6));
     expect(answers['published'], 'yes');
+    expect(answers['publishedZones'], 'Dating');
+    expect(answers['pref-distance'], 'Within 50 km');
+    expect(answers['pref-distance-mode'], 'Strict');
   });
 
   testWidgets(
@@ -379,5 +389,46 @@ void main() {
     expect(tester.getTopLeft(box).dx, isNot(before));
     expect(find.text('That code does not match. Use 481526.'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('profile choices enforce consent and save a demo coach booking', (
+    tester,
+  ) async {
+    _reduceMotion(tester);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const DatingToMarryApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    container.read(routerProvider).go(onboardingPath('ON-16'));
+    await tester.pumpAndSettle();
+
+    Future<void> tap(String text) async {
+      final target = find.text(text).last;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tap('Human coach');
+    await tap('Coach booking');
+    await tap('Tuesday at 6 pm');
+    await tap('OK');
+    expect(
+      container.read(onboardingProvider)['coachBooking'],
+      'Tuesday at 6 pm',
+    );
+    await tap('Voice consent');
+    await tap('AI voice interview');
+    expect(find.text('Agree to voice processing to continue.'), findsOneWidget);
+    await tap('I agree to voice processing');
+    await tap('AI voice interview');
+    expect(container.read(onboardingProvider)['voice'], 'yes');
+    expect(find.text('Listening…'), findsOneWidget);
   });
 }

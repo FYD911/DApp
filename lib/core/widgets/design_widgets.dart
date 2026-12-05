@@ -201,14 +201,16 @@ class DesignRow extends StatelessWidget {
   const DesignRow({
     required this.title,
     required this.subtitle,
-    required this.onTap,
+    this.onTap,
+    this.trailing,
     this.icon,
     super.key,
   });
   final String title;
   final String subtitle;
   final String? icon;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -248,11 +250,14 @@ class DesignRow extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  DesignCopy(subtitle, size: 13),
+                  if (subtitle.isNotEmpty) DesignCopy(subtitle, size: 13),
                 ],
               ),
             ),
-            const DesignIcon('row-chevron', 18),
+            if (trailing != null)
+              trailing!
+            else if (onTap != null)
+              const DesignIcon('row-chevron', 18),
           ],
         ),
       ),
@@ -269,6 +274,8 @@ class DesignField extends StatelessWidget {
     this.error,
     this.onSubmitted,
     this.inputFormatters,
+    this.lines = 1,
+    this.fillColor,
     super.key,
   });
   final String label;
@@ -278,6 +285,8 @@ class DesignField extends StatelessWidget {
   final String? error;
   final ValueChanged<String>? onSubmitted;
   final List<TextInputFormatter>? inputFormatters;
+  final int lines;
+  final Color? fillColor;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -297,12 +306,17 @@ class DesignField extends StatelessWidget {
         child: TextFormField(
           controller: controller,
           keyboardType: keyboard,
+          minLines: lines,
+          maxLines: lines,
           inputFormatters: inputFormatters,
           onFieldSubmitted: onSubmitted,
-          textInputAction: TextInputAction.done,
+          textInputAction: lines == 1
+              ? TextInputAction.done
+              : TextInputAction.newline,
           style: const TextStyle(fontSize: 16),
           decoration: InputDecoration(
             hintText: hint,
+            fillColor: fillColor,
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: const BorderSide(
@@ -505,5 +519,161 @@ class _DesignTextDialogState extends State<_DesignTextDialog> {
         child: const Text('Save'),
       ),
     ],
+  );
+}
+
+class DesignSwitch extends StatelessWidget {
+  const DesignSwitch({required this.enabled});
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 44,
+    height: 26,
+    padding: const EdgeInsets.all(3),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(13),
+      color: enabled ? null : AppColors.deepPurple,
+      gradient: enabled ? AppColors.actionGradient : null,
+    ),
+    child: AnimatedAlign(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 170),
+      alignment: enabled ? Alignment.centerRight : Alignment.centerLeft,
+      child: const CircleAvatar(radius: 10, backgroundColor: AppColors.text),
+    ),
+  );
+}
+
+class DesignProgress extends StatelessWidget {
+  const DesignProgress(this.label, this.detail, this.fraction, {super.key});
+  final String label;
+  final String detail;
+  final double fraction;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 6,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+          Text(
+            detail,
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.hot,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+      Semantics(
+        label: label,
+        value: detail,
+        child: Container(
+          height: 8,
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: FractionallySizedBox(
+            widthFactor: fraction,
+            alignment: Alignment.centerLeft,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: AppColors.actionGradient,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class DesignRadioCard extends StatelessWidget {
+  const DesignRadioCard(
+    this.label, {
+    required this.selected,
+    required this.onTap,
+    this.detail,
+    super.key,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final String? detail;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    inMutuallyExclusiveGroup: true,
+    child: Material(
+      color: selected ? AppColors.surfaceStrong : AppColors.surface,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(
+          color: selected ? AppColors.hot : AppColors.outline,
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(
+            spacing: 12,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (detail != null) DesignCopy(detail!, size: 13),
+                  ],
+                ),
+              ),
+              Container(
+                width: 22,
+                height: 22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? AppColors.hot : AppColors.outline,
+                    width: 2,
+                  ),
+                ),
+                child: selected
+                    ? const DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: AppColors.actionGradient,
+                        ),
+                        child: SizedBox.square(dimension: 12),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
   );
 }

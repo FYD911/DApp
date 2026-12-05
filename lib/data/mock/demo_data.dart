@@ -237,3 +237,29 @@ const onboardingDraftAlternates = [
   'A lasting relationship with someone kind and curious.',
   'Coffee at the market, a walk by the bay, and dinner with friends.',
 ];
+
+const personalityOptions = [
+  'Meet lots of new people',
+  'Talk deeply with one or two',
+  'Help the host',
+  'Leave early, happily',
+];
+
+const onboardingPreferences = [
+  ('age', 'Age', ['26 to 34', '25 to 40', '30 to 45'], true),
+  (
+    'distance',
+    'Distance',
+    ['Within 25 km', 'Within 50 km', 'Within 100 km'],
+    false,
+  ),
+  ('intent', 'Intent', ['Long-term', 'Marriage', 'Open to exploring'], true),
+  ('dealbreakers', 'Dealbreakers', ['Smoking', 'Drinking', 'None'], true),
+];
+
+const profileBuildChoices = [
+  ('Talk to our AI', 'A 6-minute voice chat writes it for you'),
+  ('Guided', 'We ask, you type'),
+  ('Myself', 'Write everything by hand'),
+  ('Human coach', 'Book a session, paid'),
+];

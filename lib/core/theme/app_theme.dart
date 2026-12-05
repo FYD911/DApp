@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
@@ -9,6 +8,7 @@ abstract final class AppTheme {
   static ThemeData _makeTheme() {
     final base = ThemeData(
       brightness: Brightness.dark,
+      fontFamily: 'Plus Jakarta Sans',
       scaffoldBackgroundColor: AppColors.dark,
       colorScheme: const ColorScheme.dark(
         primary: AppColors.hot,
@@ -18,12 +18,13 @@ abstract final class AppTheme {
         onPrimary: AppColors.text,
       ),
     );
-    final type = GoogleFonts.poppinsTextTheme(base.textTheme);
+    final type = base.textTheme;
     TextStyle? heading(TextStyle? style, double size) => style?.copyWith(
       fontSize: size,
       height: 1.15,
       letterSpacing: -.9,
       fontWeight: FontWeight.w700,
+      fontVariations: const [FontVariation('wght', 730)],
     );
     return base.copyWith(
       textTheme: type.copyWith(
@@ -32,17 +33,17 @@ abstract final class AppTheme {
         headlineSmall: heading(type.headlineSmall, 24),
         bodyLarge: type.bodyLarge?.copyWith(
           fontSize: 16,
-          height: 1.5,
+          height: 1.55,
           letterSpacing: 0,
         ),
         bodyMedium: type.bodyMedium?.copyWith(
           fontSize: 15,
-          height: 1.5,
+          height: 1.55,
           letterSpacing: 0,
         ),
         bodySmall: type.bodySmall?.copyWith(
           fontSize: 13,
-          height: 1.5,
+          height: 1.55,
           letterSpacing: 0,
         ),
       ),

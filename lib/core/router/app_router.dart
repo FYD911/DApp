@@ -15,6 +15,12 @@ import '../../features/onboarding/screens/on_09_zones_screen.dart';
 import '../../features/onboarding/screens/on_10_voice_interview_screen.dart';
 import '../../features/onboarding/screens/on_11_draft_review_screen.dart';
 import '../../features/onboarding/screens/on_12_photos_screen.dart';
+import '../../features/onboarding/screens/on_13_personality_screen.dart';
+import '../../features/onboarding/screens/on_14_preferences_screen.dart';
+import '../../features/onboarding/screens/on_15_preview_screen.dart';
+import '../../features/onboarding/screens/on_16_build_choice_screen.dart';
+import '../../features/onboarding/screens/on_17_voice_consent_screen.dart';
+import '../../features/onboarding/screens/on_18_typed_profile_screen.dart';
 import '../../features/onboarding/splash_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -38,6 +44,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             'ON-10' => const On10VoiceInterviewScreen(),
             'ON-11' => const On11DraftReviewScreen(),
             'ON-12' => const On12PhotosScreen(),
+            'ON-13' => const On13PersonalityScreen(),
+            'ON-14' => const On14PreferencesScreen(),
+            'ON-15' => const On15PreviewScreen(),
+            'ON-16' => const On16BuildChoiceScreen(),
+            'ON-17' => const On17VoiceConsentScreen(),
+            'ON-18' => const On18TypedProfileScreen(),
             _ => OnboardingPage(
               key: state.pageKey,
               id: entry.key,
