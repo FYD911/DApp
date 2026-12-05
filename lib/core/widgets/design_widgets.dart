@@ -402,7 +402,9 @@ class DesignField extends StatelessWidget {
               textInputAction: lines == 1
                   ? TextInputAction.done
                   : TextInputAction.newline,
-              style: textStyle,
+              style: lines > 1
+                  ? textStyle.merge(_textAreaValueStyle)
+                  : textStyle,
               decoration: InputDecoration(
                 hintText: hint,
                 constraints: constraints,
@@ -526,13 +528,19 @@ class DesignMiniLogo extends StatelessWidget {
 }
 
 class DesignPanel extends StatelessWidget {
-  const DesignPanel({required this.child, this.strong = false, super.key});
+  const DesignPanel({
+    required this.child,
+    this.strong = false,
+    this.padding = const EdgeInsets.all(16),
+    super.key,
+  });
   final Widget child;
   final bool strong;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
+    padding: padding,
     decoration: BoxDecoration(
       color: strong ? AppColors.surfaceStrong : AppColors.surface,
       border: Border.all(color: AppColors.outline),
@@ -595,6 +603,12 @@ Future<String?> editDesignText(
       _DesignTextDialog(title: title, initialValue: initialValue),
 );
 
+const _textAreaValueStyle = TextStyle(
+  color: AppColors.text,
+  fontWeight: FontWeight.w600,
+  fontVariations: [FontVariation('wght', 600)],
+);
+
 class _DesignTextDialog extends StatefulWidget {
   const _DesignTextDialog({required this.title, required this.initialValue});
   final String title;
@@ -618,6 +632,7 @@ class _DesignTextDialogState extends State<_DesignTextDialog> {
     title: Text(widget.title),
     content: TextField(
       controller: _controller,
+      style: _textAreaValueStyle,
       minLines: 2,
       maxLines: 4,
       autofocus: true,

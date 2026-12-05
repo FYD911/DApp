@@ -38,8 +38,8 @@ void main() {
     expect(find.text('Ava, 27'), findsOneWidget);
 
     const tabs = {
-      'Likes': '/likes',
-      'Chats': '/chat',
+      'Likes': '/likes/lk-01',
+      'Chats': '/chats/ch-01',
       'Coaching': '/coaching',
       'Plans': '/plans',
       'Profile': '/profile',
@@ -151,7 +151,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Likes').last);
     await tester.pumpAndSettle();
-    expect(find.text('Liked by you'), findsOneWidget);
+    await tester.tap(find.text('Sent'));
+    await tester.pumpAndSettle();
+    expect(find.text('Likes you sent'), findsOneWidget);
+    expect(find.text('Zara, 29'), findsOneWidget);
   });
 
   testWidgets('rewind, thought publishing and Instant Match use local state', (
@@ -211,7 +214,8 @@ void main() {
     expect(find.text('You matched with Aisha'), findsOneWidget);
     await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
-    expect(find.text('Instant Match · Friendship'), findsOneWidget);
+    expect(find.text('Aisha, 26'), findsOneWidget);
+    expect(find.byTooltip('Send'), findsOneWidget);
   });
 
   test(

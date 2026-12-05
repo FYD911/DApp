@@ -79,31 +79,42 @@ class _Ds26AiSearchScreenState extends ConsumerState<Ds26AiSearchScreen> {
             controller: _text,
             lines: 4,
             textStyle: const TextStyle(fontSize: 16, height: 1.25),
-            constraints: const BoxConstraints(minHeight: 109),
+            fixedHeight: 109,
           ),
-          const DesignCopy('AI made these filters. Edit any.'),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 7,
             children: [
-              for (final (index, value) in _filters.indexed)
-                DesignPill(value, onPressed: () => _edit(index)),
+              const DesignCopy('AI made these filters. Edit any.'),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (index, value) in _filters.indexed)
+                    DesignPill(value, onPressed: () => _edit(index)),
+                ],
+              ),
             ],
           ),
-          DesignRow(
-            title: 'Recent: book lovers in Carlton',
-            subtitle: '',
-            onTap: () => _text.text = 'Book lovers in Carlton',
-          ),
-          Semantics(
-            toggled: hidden,
-            child: DesignRow(
-              title: "Don't include me in AI search",
-              subtitle: '',
-              trailing: DesignSwitch(enabled: hidden),
-              onTap: () =>
-                  ref.read(hideAiSearchProvider.notifier).state = !hidden,
-            ),
+          Column(
+            spacing: 9,
+            children: [
+              DesignRow(
+                title: 'Recent: book lovers in Carlton',
+                subtitle: '',
+                onTap: () => _text.text = 'Book lovers in Carlton',
+              ),
+              Semantics(
+                toggled: hidden,
+                child: DesignRow(
+                  title: "Don't include me in AI search",
+                  subtitle: '',
+                  trailing: DesignSwitch(enabled: hidden),
+                  onTap: () =>
+                      ref.read(hideAiSearchProvider.notifier).state = !hidden,
+                ),
+              ),
+            ],
           ),
         ],
       ),

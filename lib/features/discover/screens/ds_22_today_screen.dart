@@ -30,24 +30,28 @@ class Ds22TodayScreen extends ConsumerWidget {
             children: [
               DesignRow(
                 icon: 'likes-empty',
+                minHeight: 62,
                 title: '${repo.likes.length} new likes',
                 subtitle: '',
                 onTap: () => context.go(MainTab.likes.path),
               ),
               DesignRow(
                 icon: 'space-coffee',
+                minHeight: 62,
                 title: '${repo.unreadCount} unread messages',
                 subtitle: '',
                 onTap: () => context.go(MainTab.chats.path),
               ),
               DesignRow(
                 icon: 'space-books',
+                minHeight: 64,
                 title: 'Coaching week ${repo.coachingWeek}',
                 subtitle: 'Connect Better',
                 onTap: () => context.go(MainTab.coaching.path),
               ),
               DesignRow(
                 icon: 'discover-today',
+                minHeight: 64,
                 title: 'Insight',
                 subtitle: 'Your photos with friends get 2x likes',
                 onTap: () => context.go(MainTab.profile.path),

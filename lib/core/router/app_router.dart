@@ -2,6 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/likes/screens/lk_01_likes_screen.dart';
+import '../../features/likes/screens/lk_02_detail_screen.dart';
+import '../../features/likes/screens/lk_03_sent_screen.dart';
+import '../../features/likes/screens/lk_04_connections_screen.dart';
+import '../../features/likes/screens/lk_05_filters_screen.dart';
+import '../../features/likes/screens/lk_06_free_reveal_screen.dart';
+import '../../features/likes/screens/lk_07_secret_admirer_screen.dart';
+import '../../features/likes/screens/lk_08_maybe_screen.dart';
+import '../../features/likes/screens/lk_09_hidden_screen.dart';
+import '../../features/chats/screens/ch_01_inbox_screen.dart';
+import '../../features/chats/screens/ch_02_thread_screen.dart';
+import '../../features/chats/screens/ch_03_call_screen.dart';
 import '../../features/discover/discover_widgets.dart';
 import '../../features/discover/main_tab_page.dart';
 import '../../features/discover/screens/ds_01_discover_screen.dart';
@@ -125,6 +137,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           },
         ),
+      GoRoute(path: '/likes', redirect: (_, _) => MainTab.likes.path),
+      GoRoute(path: '/chat', redirect: (_, _) => MainTab.chats.path),
+      GoRoute(path: '/chats', redirect: (_, _) => MainTab.chats.path),
       ShellRoute(
         builder: (_, state, child) =>
             MainTabShell(location: state.uri.path, child: child),
@@ -260,9 +275,60 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/discover/ds-30',
             builder: (_, _) => const Ds30InstantMatchConfirmedScreen(),
           ),
-          for (final tab in MainTab.values.where(
-            (tab) => tab != MainTab.discover,
-          ))
+          GoRoute(
+            path: MainTab.likes.path,
+            builder: (_, _) => const Lk01LikesScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-02',
+            builder: (_, state) => Lk02DetailScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/likes/lk-03',
+            builder: (_, _) => const Lk03SentScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-04',
+            builder: (_, _) => const Lk04ConnectionsScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-05',
+            builder: (_, _) => const Lk05FiltersScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-06',
+            builder: (_, _) => const Lk06FreeRevealScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-07',
+            builder: (_, _) => const Lk07SecretAdmirerScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-08',
+            builder: (_, _) => const Lk08MaybeScreen(),
+          ),
+          GoRoute(
+            path: '/likes/lk-09',
+            builder: (_, _) => const Lk09HiddenScreen(),
+          ),
+          GoRoute(
+            path: MainTab.chats.path,
+            builder: (_, _) => const Ch01InboxScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-02',
+            builder: (_, state) => Ch02ThreadScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-03',
+            builder: (_, state) =>
+                Ch03CallScreen(profileId: state.uri.queryParameters['profile']),
+          ),
+          for (final tab in [MainTab.coaching, MainTab.plans, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
         ],
       ),

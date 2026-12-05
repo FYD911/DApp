@@ -48,6 +48,7 @@ class _ThoughtCard extends StatelessWidget {
   final Widget? image;
   @override
   Widget build(BuildContext context) => DesignPanel(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     child: Column(
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.stretch,

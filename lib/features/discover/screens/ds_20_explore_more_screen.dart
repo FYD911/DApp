@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
+import '../../likes/likes_session.dart';
 import '../discover_extras_state.dart';
 import '../discover_widgets.dart';
 
@@ -67,7 +68,14 @@ class Ds20ExploreMoreScreen extends ConsumerWidget {
           ref
               .read(maybeListProvider.notifier)
               .update((ids) => Set.unmodifiable({...ids, profile.person.id}));
-          context.go('/likes');
+          ref
+              .read(removedMaybeProvider.notifier)
+              .update(
+                (ids) => Set.unmodifiable(
+                  ids.where((id) => id != profile.person.id),
+                ),
+              );
+          context.push('/likes/lk-08');
         },
       ),
     );

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
+import '../../chats/chat_session.dart';
 import '../discover_extras_state.dart';
 import '../discover_widgets.dart';
 
@@ -109,7 +110,7 @@ class _Ds30InstantMatchConfirmedScreenState
         'Chat',
         onPressed: () {
           ref.read(instantMatchProvider.notifier).state = match;
-          context.go(MainTab.chats.path);
+          openChatThread(context, person.id);
         },
       ),
     );

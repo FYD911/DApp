@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../mock/demo_data.dart';
+import '../mock/contacts_data.dart';
 import '../mock/discover_data.dart';
 import '../models/discover_models.dart';
 
@@ -9,6 +10,18 @@ final mockRepositoryProvider = Provider((ref) => MockRepository());
 class MockRepository {
   String get otp => '481526';
   String get invite => 'AVA-7K2Q';
+  final incomingLikes = demoIncomingLikes;
+  final likeNote = demoLikeNote;
+  final sentLikes = demoSentLikes;
+  final connections = demoConnections;
+  final closedConnections = demoClosedConnections;
+  final maybeLikes = demoMaybeLikes;
+  final hiddenLikes = demoHiddenLikes;
+  final likeReveal = demoLikeReveal;
+  final secretAdmirers = demoSecretAdmirers;
+  final newMatches = demoNewMatches;
+  final inbox = demoInbox;
+  final contactMessages = demoContactMessages;
   final profiles = demoProfiles;
   final spaces = demoDiscoverSpaces;
   final interestModes = demoInterestModes;

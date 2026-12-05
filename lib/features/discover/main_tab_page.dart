@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/design_widgets.dart';
 import '../../data/repositories/mock_repository.dart';
-import 'discover_session.dart';
-import 'discover_extras_state.dart';
 import 'discover_widgets.dart';
 
 class MainTabPage extends ConsumerWidget {
@@ -16,12 +14,6 @@ class MainTabPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(mockRepositoryProvider);
     final onboarding = ref.watch(onboardingProvider);
-    final liked = ref.watch(discoverProvider).liked;
-    final maybe = ref.watch(maybeListProvider);
-    final instant = ref.watch(instantMatchProvider);
-    final profiles = {
-      for (final profile in repo.discoverProfiles) profile.person.id: profile,
-    };
 
     void showDetails(String title, List<Widget> details) {
       showModalBottomSheet<void>(
@@ -48,62 +40,6 @@ class MainTabPage extends ConsumerWidget {
         spacing: 8,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: switch (tab) {
-          MainTab.likes => [
-            if (maybe.isNotEmpty) ...[
-              const DesignHeading('Maybe list', size: 24),
-              for (final id in maybe)
-                if (profiles[id] case final profile?)
-                  DesignRow(
-                    title: profile.nameAndAge,
-                    subtitle: profile.location,
-                    onTap: () => openDiscoverProfile(context, profile),
-                  ),
-            ],
-            const DesignHeading('Likes you'),
-            for (final id in repo.likes)
-              if (profiles[id] case final profile?)
-                DesignRow(
-                  title: profile.nameAndAge,
-                  subtitle: profile.location,
-                  onTap: () => openDiscoverProfile(context, profile),
-                ),
-            if (liked.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              const DesignHeading('Liked by you', size: 24),
-              for (final id in liked)
-                if (profiles[id] case final profile?)
-                  DesignRow(
-                    title: profile.nameAndAge,
-                    subtitle: profile.location,
-                    onTap: () => openDiscoverProfile(context, profile),
-                  ),
-            ],
-          ],
-          MainTab.chats => [
-            if (instant != null)
-              DesignRow(
-                title: 'Aisha',
-                subtitle: 'Instant Match · ${instant.zone}',
-                onTap: () => showDetails('Aisha', const [
-                  DesignCopy('You matched through Instant Match.'),
-                ]),
-              ),
-            for (final chat in repo.chats)
-              if (profiles[chat.profileId] case final profile?)
-                DesignRow(
-                  title: profile.person.name,
-                  subtitle: chat.messages.lastOrNull?.text ?? '',
-                  onTap: () => showDetails(profile.person.name, [
-                    for (final message in chat.messages)
-                      ListTile(
-                        title: Text(message.text),
-                        subtitle: Text(
-                          message.fromCurrentUser ? 'You' : profile.person.name,
-                        ),
-                      ),
-                  ]),
-                ),
-          ],
           MainTab.coaching => [
             DesignRow(
               title: 'Week ${repo.coachingWeek} of coaching',
@@ -174,7 +110,7 @@ class MainTabPage extends ConsumerWidget {
                 onboarding['goal'] == null)
               const DesignCopy('Your onboarding details will appear here.'),
           ],
-          MainTab.discover => const [],
+          MainTab.discover || MainTab.likes || MainTab.chats => const [],
         },
       ),
     );

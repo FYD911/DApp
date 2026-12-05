@@ -10,8 +10,8 @@ const discoverHome = '/discover/ds-01';
 
 enum MainTab {
   discover('Discover', discoverHome, Icons.explore_outlined),
-  likes('Likes', '/likes', Icons.favorite_border_rounded),
-  chats('Chats', '/chat', Icons.chat_bubble_outline_rounded),
+  likes('Likes', '/likes/lk-01', Icons.favorite_border_rounded),
+  chats('Chats', '/chats/ch-01', Icons.chat_bubble_outline_rounded),
   coaching('Coaching', '/coaching', Icons.book_outlined),
   plans('Plans', '/plans', Icons.calendar_today_outlined),
   profile('Profile', '/profile', Icons.person_outline_rounded);
@@ -160,7 +160,12 @@ class DiscoverPage extends StatelessWidget {
                 if (context.canPop()) {
                   context.pop();
                 } else {
-                  context.go(discoverHome);
+                  final path = GoRouterState.of(context).uri.path;
+                  context.go(switch (path.split('/').elementAtOrNull(1)) {
+                    'likes' => MainTab.likes.path,
+                    'chats' => MainTab.chats.path,
+                    _ => discoverHome,
+                  });
                 }
               },
       ),
