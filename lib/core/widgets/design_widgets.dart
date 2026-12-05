@@ -474,26 +474,35 @@ class DesignPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     selected: selected,
-    child: DecoratedBox(
-      decoration: ShapeDecoration(
-        gradient: selected == true ? AppColors.actionGradient : null,
-        shape: const StadiumBorder(),
-      ),
-      child: TextButton(
-        style: TextButton.styleFrom(
-          minimumSize: const Size(0, 34),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.standard,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+    button: true,
+    child: Material(
+      color: AppColors.surface,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: ShapeDecoration(
+          gradient: selected == true ? AppColors.actionGradient : null,
           shape: const StadiumBorder(),
-          foregroundColor: AppColors.text,
-          backgroundColor: selected == true
-              ? Colors.transparent
-              : AppColors.surface,
-          textStyle: AppTheme.cardTitle.copyWith(fontSize: 13),
         ),
-        onPressed: onPressed,
-        child: Text(label),
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const StadiumBorder(),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 34),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.85,
+                color: AppColors.text,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
+              ),
+            ),
+          ),
+        ),
       ),
     ),
   );
