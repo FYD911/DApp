@@ -65,7 +65,7 @@ class _On30OutageScreenState extends State<On30OutageScreen> {
   Widget build(BuildContext context) => OnboardingScaffold(
     title: 'Service outage',
     body: Column(
-      spacing: 8,
+      spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const DesignStatusHero(
@@ -74,7 +74,7 @@ class _On30OutageScreenState extends State<On30OutageScreen> {
           detail: 'Something on our side is down. Your data is safe.',
         ),
         Column(
-          spacing: 4,
+          spacing: 12,
           children: [
             Text(
               '0:${_seconds.toString().padLeft(2, '0')}',
