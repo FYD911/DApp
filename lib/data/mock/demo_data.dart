@@ -210,3 +210,30 @@ const demoNotifications = [
   DemoNotification('New like', 'Zara liked your profile.'),
   DemoNotification('New message', 'Ava replied to your chat.'),
 ];
+
+const onboardingZones = [
+  ('Dating', 'Casual to exclusive', 'dating'),
+  ('Serious & Marriage', 'Long-term, with family options', 'marriage'),
+  ('Friendship', 'New in town, hobbies', 'friendship'),
+  ('Communities', 'Groups, events, voice rooms', 'communities'),
+];
+
+const voiceQuestion = 'What does a perfect Sunday look like for you?';
+const sampleVoiceResponse =
+    'Farmers market, a long walk by the bay, then cooking for friends…';
+
+const onboardingDraft = [
+  ('bio', 'About me', 'Weekend market regular, bay walker, cooks for a crowd.'),
+  ('goal', 'Looking for', 'Something real that could turn into forever.'),
+  (
+    'sunday',
+    'Prompt: My perfect Sunday',
+    'Market, long walk, friends round for dinner.',
+  ),
+];
+
+const onboardingDraftAlternates = [
+  'Usually found at the market or cooking with friends.',
+  'A lasting relationship with someone kind and curious.',
+  'Coffee at the market, a walk by the bay, and dinner with friends.',
+];

@@ -11,6 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+void _reduceMotion(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
@@ -52,6 +58,7 @@ void main() {
   testWidgets('signup validates phone and OTP, then reaches the human check', (
     tester,
   ) async {
+    _reduceMotion(tester);
     await tester.pumpWidget(const ProviderScope(child: DatingToMarryApp()));
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
@@ -66,13 +73,16 @@ void main() {
     await tester.enterText(find.byType(TextFormField), '+61 412 345 678');
     await tester.tap(find.text('Continue with phone'));
     await tester.pumpAndSettle();
+    expect(
+      find.text('We sent a 6-digit code to +61 412 345 678.'),
+      findsOneWidget,
+    );
+    expect(find.text('Verify code'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('otp-0')), '123456');
-    await tester.tap(find.text('Verify code'));
     await tester.pumpAndSettle();
     expect(find.text('That code does not match. Use 481526.'), findsOneWidget);
 
     await tester.enterText(find.byKey(const ValueKey('otp-0')), '481526');
-    await tester.tap(find.text('Verify code'));
     await tester.pumpAndSettle();
     expect(find.text('Quick human check'), findsOneWidget);
   });
@@ -80,6 +90,7 @@ void main() {
   testWidgets(
     'every onboarding screen renders an action without an exception',
     (tester) async {
+      _reduceMotion(tester);
       final container = ProviderContainer();
       addTearDown(container.dispose);
       await tester.pumpWidget(
@@ -95,11 +106,26 @@ void main() {
       for (final entry in onboardingScreens.entries) {
         router.go(onboardingPath(entry.key));
         await tester.pumpAndSettle();
-        expect(find.text(entry.value.title), findsOneWidget, reason: entry.key);
+        expect(
+          find.text(switch (entry.key) {
+            'ON-07' => "When's your birthday?",
+            'ON-10' => 'AI voice interview',
+            _ => entry.value.title,
+          }),
+          findsOneWidget,
+          reason: entry.key,
+        );
         expect(
           find.text(switch (entry.key) {
             'ON-02' => 'Invite redeem',
             'ON-03' => 'Done',
+            'ON-05' => "Didn't get the code?",
+            'ON-07' => 'Birth date confirm',
+            'ON-08' => 'Check pending or failed',
+            'ON-09' => 'House rules',
+            'ON-10' => 'Profile draft review',
+            'ON-11' => 'Identity',
+            'ON-12' => 'Personality quiz',
             'ON-06' => 'Passkey setup',
             _ => entry.value.action,
           }),
@@ -114,6 +140,7 @@ void main() {
   testWidgets('typed signup is publishable with a complete local profile', (
     tester,
   ) async {
+    _reduceMotion(tester);
     final container = ProviderContainer();
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -158,19 +185,25 @@ void main() {
     await type('Phone number', '+61 412 345 678');
     await tap('Continue with phone');
     await tester.enterText(find.byKey(const ValueKey('otp-0')), '481526');
-    await tap('Verify code');
+    await tester.pumpAndSettle();
     await type('What is 3 + 4?', '7');
     await tap('Check answer');
     await tap('Run demo check');
-    await type('Birth date', '14/03/1997');
-    await tap('Continue');
+    await type('Day', '31');
+    await type('Month', '02');
+    await type('Year', '1997');
+    await tap('Birth date confirm');
+    expect(find.text('Enter a valid date of birth.'), findsOneWidget);
+    await type('Day', '14');
+    await type('Month', '03');
+    await tap('Birth date confirm');
     await tap('Confirm');
     await tap('Check demo selfie');
     await tap('I have read and accept the updated terms');
     await tap('Accept updated terms');
     await tap('Save privacy choices');
-    await tap('Dating');
-    await tap('Continue');
+    await tap('Serious & Marriage');
+    await tap('House rules');
     await tap('I agree to the house rules');
     await tap('Continue');
     await tap('Type my profile');
@@ -185,12 +218,16 @@ void main() {
     await tap('Early bird');
     await tap('Open to it');
     await tap('Continue');
-    await tap('Continue');
+    await tap('Personality quiz');
     expect(find.text('Choose 6 to 9 sample photos.'), findsOneWidget);
-    for (var i = 1; i <= 6; i++) {
-      await tap('Photo $i');
+    for (final (index, name) in [(5, 'Noah'), (6, 'Mia')]) {
+      final slot = find.bySemanticsLabel('Add photo $index');
+      await tester.ensureVisible(slot);
+      await tester.tap(slot);
+      await tester.pumpAndSettle();
+      await tap(name);
     }
-    await tap('Continue');
+    await tap('Personality quiz');
     await tap('Help the host');
     await tap('See my result');
     await tap('Continue');
@@ -213,6 +250,7 @@ void main() {
   testWidgets(
     'OTP advances, backspaces across cells, and accepts the completed code',
     (tester) async {
+      _reduceMotion(tester);
       final container = ProviderContainer();
       addTearDown(container.dispose);
       await tester.pumpWidget(
@@ -246,9 +284,100 @@ void main() {
         await tester.enterText(digit(index), value);
         await tester.pump();
       }
-      await tester.tap(find.text('Verify code'));
       await tester.pumpAndSettle();
       expect(find.text('Quick human check'), findsOneWidget);
     },
   );
+
+  testWidgets('voice controls and draft card actions update session state', (
+    tester,
+  ) async {
+    _reduceMotion(tester);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const DatingToMarryApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    container.read(routerProvider).go(onboardingPath('ON-10'));
+    await tester.pumpAndSettle();
+
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.text('Pause'));
+    expect(find.text('Paused'), findsOneWidget);
+    await tap(find.text('Resume'));
+    expect(find.text('Listening…'), findsOneWidget);
+    await tap(find.text('Type instead'));
+    await tester.enterText(find.byType(TextField), 'Coffee by the bay.');
+    await tap(find.text('Save'));
+    await tap(find.text('Profile draft review'));
+    expect(find.text('Coffee by the bay.'), findsOneWidget);
+
+    await tap(find.text('Reject').first);
+    await tap(find.text('Identity'));
+    expect(
+      find.text('Complete each draft card before continuing.'),
+      findsOneWidget,
+    );
+    await tap(find.text('Regenerate').first);
+    await tap(find.text('Edit').first);
+    await tester.enterText(
+      find.byType(TextField),
+      'Live music and long walks.',
+    );
+    await tap(find.text('Save'));
+    await tap(find.text('Identity'));
+    expect(
+      container.read(onboardingProvider)['bio'],
+      'Live music and long walks.',
+    );
+    expect(container.read(onboardingProvider)['sunday'], 'Coffee by the bay.');
+  });
+
+  testWidgets('waves drift and an invalid OTP shakes the boxes', (
+    tester,
+  ) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const DatingToMarryApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 600));
+    container.read(routerProvider).go(onboardingPath('ON-05'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    final wave = find
+        .descendant(
+          of: find.byType(DesignBackdrop),
+          matching: find.byType(Transform),
+        )
+        .first;
+    final first = tester.widget<Transform>(wave).transform.getTranslation();
+    await tester.pump(const Duration(seconds: 1));
+    final second = tester.widget<Transform>(wave).transform.getTranslation();
+    expect(second, isNot(first));
+
+    final box = find.byKey(const ValueKey('otp-0'));
+    final before = tester.getTopLeft(box).dx;
+    await tester.enterText(box, '123456');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    expect(tester.getTopLeft(box).dx, isNot(before));
+    expect(find.text('That code does not match. Use 481526.'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }

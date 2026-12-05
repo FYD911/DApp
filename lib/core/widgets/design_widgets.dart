@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,6 +30,7 @@ class OnboardingScaffold extends StatelessWidget {
     required this.footer,
     this.title,
     this.leading,
+    this.footerBottom = 22,
     super.key,
   });
 
@@ -36,6 +38,7 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget footer;
   final String? title;
   final Widget? leading;
+  final double footerBottom;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -97,7 +100,7 @@ class OnboardingScaffold extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+                  padding: EdgeInsets.fromLTRB(20, 12, 20, footerBottom),
                   child: footer,
                 ),
               ],
@@ -140,7 +143,7 @@ class DesignHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: TextStyle(fontSize: size, height: 1.15, fontWeight: FontWeight.w800),
+    style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: size),
   );
 }
 
@@ -154,20 +157,23 @@ class DesignCopy extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     text,
     textAlign: align,
-    style: TextStyle(color: AppColors.muted, fontSize: size, height: 1.5),
+    style: Theme.of(
+      context,
+    ).textTheme.bodyMedium?.copyWith(color: AppColors.muted, fontSize: size),
   );
 }
 
 class DesignNotice extends StatelessWidget {
-  const DesignNotice(this.icon, this.text, {super.key});
+  const DesignNotice(this.icon, this.text, {this.subdued = false, super.key});
   final String icon;
   final String text;
+  final bool subdued;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: AppColors.surfaceStrong,
+      color: subdued ? AppColors.surface : AppColors.surfaceStrong,
       border: Border.all(color: AppColors.outline),
       borderRadius: BorderRadius.circular(20),
     ),
@@ -179,8 +185,8 @@ class DesignNotice extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: designPink,
+            style: TextStyle(
+              color: subdued ? AppColors.muted : designPink,
               fontSize: 14,
               height: 1.45,
             ),
@@ -262,6 +268,7 @@ class DesignField extends StatelessWidget {
     this.keyboard,
     this.error,
     this.onSubmitted,
+    this.inputFormatters,
     super.key,
   });
   final String label;
@@ -270,6 +277,7 @@ class DesignField extends StatelessWidget {
   final TextInputType? keyboard;
   final String? error;
   final ValueChanged<String>? onSubmitted;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -289,6 +297,7 @@ class DesignField extends StatelessWidget {
         child: TextFormField(
           controller: controller,
           keyboardType: keyboard,
+          inputFormatters: inputFormatters,
           onFieldSubmitted: onSubmitted,
           textInputAction: TextInputAction.done,
           style: const TextStyle(fontSize: 16),
@@ -313,17 +322,45 @@ class DesignField extends StatelessWidget {
   );
 }
 
-class DesignBackdrop extends StatelessWidget {
+class DesignBackdrop extends StatefulWidget {
   const DesignBackdrop({required this.child, super.key});
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => AppBackdrop(
+  State<DesignBackdrop> createState() => _DesignBackdropState();
+}
+
+class _DesignBackdropState extends State<DesignBackdrop>
+    with SingleTickerProviderStateMixin {
+  late final _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 10),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _motion.stop();
+      _motion.value = .5;
+    } else if (!_motion.isAnimating) {
+      _motion.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  Widget _wave(String edge, double direction) => AnimatedBuilder(
+    animation: _motion,
     child: Stack(
       fit: StackFit.expand,
       children: [
         SvgPicture.asset(
-          'assets/icons/background-waves.svg',
+          'assets/icons/wave-$edge.svg',
           fit: BoxFit.cover,
           excludeFromSemantics: true,
         ),
@@ -332,14 +369,29 @@ class DesignBackdrop extends StatelessWidget {
           child: Opacity(
             opacity: .68,
             child: SvgPicture.asset(
-              'assets/icons/background-glow.svg',
+              'assets/icons/glow-$edge.svg',
               fit: BoxFit.cover,
               excludeFromSemantics: true,
             ),
           ),
         ),
-        child,
       ],
+    ),
+    builder: (_, layer) {
+      final progress = Curves.easeInOut.transform(_motion.value);
+      final drift = direction * (progress - .5);
+      return Transform.translate(
+        offset: Offset(18 * drift, 14 * drift),
+        child: Transform.scale(scale: 1.02 + .025 * progress, child: layer),
+      );
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) => AppBackdrop(
+    child: Stack(
+      fit: StackFit.expand,
+      children: [_wave('top', 1), _wave('bottom', -1), widget.child],
     ),
   );
 }
@@ -364,5 +416,94 @@ class DesignMiniLogo extends StatelessWidget {
       ),
       child: const DesignIcon('heart-mark', 58),
     ),
+  );
+}
+
+class DesignPanel extends StatelessWidget {
+  const DesignPanel({required this.child, this.strong = false, super.key});
+  final Widget child;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: strong ? AppColors.surfaceStrong : AppColors.surface,
+      border: Border.all(color: AppColors.outline),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: child,
+  );
+}
+
+class DesignPill extends StatelessWidget {
+  const DesignPill(this.label, {required this.onPressed, super.key});
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    style: TextButton.styleFrom(
+      minimumSize: const Size(0, 34),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      foregroundColor: AppColors.text,
+      backgroundColor: AppColors.surface,
+      textStyle: Theme.of(
+        context,
+      ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+    ),
+    onPressed: onPressed,
+    child: Text(label),
+  );
+}
+
+Future<String?> editDesignText(
+  BuildContext context, {
+  required String title,
+  required String initialValue,
+}) => showDialog<String>(
+  context: context,
+  builder: (context) =>
+      _DesignTextDialog(title: title, initialValue: initialValue),
+);
+
+class _DesignTextDialog extends StatefulWidget {
+  const _DesignTextDialog({required this.title, required this.initialValue});
+  final String title;
+  final String initialValue;
+
+  @override
+  State<_DesignTextDialog> createState() => _DesignTextDialogState();
+}
+
+class _DesignTextDialogState extends State<_DesignTextDialog> {
+  late final _controller = TextEditingController(text: widget.initialValue);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: TextField(
+      controller: _controller,
+      minLines: 2,
+      maxLines: 4,
+      autofocus: true,
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+      TextButton(
+        onPressed: () => Navigator.pop(context, _controller.text.trim()),
+        child: const Text('Save'),
+      ),
+    ],
   );
 }

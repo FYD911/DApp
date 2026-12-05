@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,11 +19,16 @@ class On05OtpScreen extends ConsumerStatefulWidget {
   ConsumerState<On05OtpScreen> createState() => _On05OtpScreenState();
 }
 
-class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
+class _On05OtpScreenState extends ConsumerState<On05OtpScreen>
+    with SingleTickerProviderStateMixin {
   Timer? _timer;
   int _seconds = 24;
   int _attempt = 0;
-  String _code = '';
+  late final _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 400),
+  );
+  bool _verified = false;
   String? _error;
 
   @override
@@ -39,21 +45,37 @@ class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
     });
   }
 
-  void _verify() {
+  Future<void> _verify(String code) async {
+    if (_verified) return;
+    if (code.length != 6) {
+      if (_error != null) setState(() => _error = null);
+      return;
+    }
     final error = validateAnswer(
       const OnboardingField('otp', '6-digit code', AnswerKind.otp),
-      _code,
+      code,
       ref.read(mockRepositoryProvider),
       today: DateTime.now(),
     );
     setState(() => _error = error);
-    if (error != null) return;
+    if (error != null) {
+      if (!MediaQuery.disableAnimationsOf(context)) _shake.forward(from: 0);
+      return;
+    }
+    _verified = true;
+    FocusManager.instance.primaryFocus?.unfocus();
     _timer?.cancel();
     final purpose = ref.read(onboardingProvider)['otpPurpose'];
     ref.read(onboardingProvider.notifier).save({'otpVerified': 'yes'});
-    context.push(
+    await context.push(
       purpose == 'recovery' ? '/onboarding/on-23' : '/onboarding/on-21',
     );
+    if (!mounted) return;
+    setState(() {
+      _verified = false;
+      _attempt++;
+    });
+    if (_seconds > 0) _startCountdown();
   }
 
   Future<void> _help() async {
@@ -92,7 +114,6 @@ class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
     if (resend != true || !mounted) return;
     setState(() {
       _seconds = 24;
-      _code = '';
       _error = null;
       _attempt++;
     });
@@ -102,12 +123,19 @@ class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _shake.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final demoCode = ref.watch(mockRepositoryProvider).otp;
+    final session = ref.watch(onboardingProvider);
+    final destination = switch (session['authMethod']?.toLowerCase()) {
+      'email' => session['email'] ?? 'your email',
+      'apple' || 'google' => 'your demo account',
+      _ => session['phone'] ?? '+61 412 345 678',
+    };
     return OnboardingScaffold(
       title: 'Code verify',
       body: Column(
@@ -115,17 +143,19 @@ class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const DesignHeading('Enter the code'),
-          DesignCopy(
-            'Enter the six-digit demo code below. Demo code: $demoCode',
+          DesignCopy('We sent a 6-digit code to $destination.'),
+          AnimatedBuilder(
+            animation: _shake,
+            child: OtpBoxes(key: ValueKey(_attempt), onChanged: _verify),
+            builder: (_, child) => Transform.translate(
+              offset: Offset(
+                8 * math.sin(_shake.value * 6 * math.pi) * (1 - _shake.value),
+                0,
+              ),
+              child: child,
+            ),
           ),
-          OtpBoxes(
-            key: ValueKey(_attempt),
-            onChanged: (value) => setState(() {
-              _code = value;
-              _error = null;
-            }),
-            onSubmitted: _verify,
-          ),
+          DesignCopy('Demo code: $demoCode', size: 12),
           DesignCopy(
             _seconds > 0
                 ? 'Resend in 0:${_seconds.toString().padLeft(2, '0')}'
@@ -139,18 +169,7 @@ class _On05OtpScreenState extends ConsumerState<On05OtpScreen> {
             ),
         ],
       ),
-      footer: Column(
-        spacing: 8,
-        children: [
-          AppButton(
-            'Verify code',
-            outlined: true,
-            primary: false,
-            onPressed: _verify,
-          ),
-          AppButton("Didn't get the code?", onPressed: _help),
-        ],
-      ),
+      footer: AppButton("Didn't get the code?", onPressed: _help),
     );
   }
 }

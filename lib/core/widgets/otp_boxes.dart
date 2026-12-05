@@ -4,13 +4,8 @@ import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 
 class OtpBoxes extends StatefulWidget {
-  const OtpBoxes({
-    required this.onChanged,
-    required this.onSubmitted,
-    super.key,
-  });
+  const OtpBoxes({required this.onChanged, super.key});
   final ValueChanged<String> onChanged;
-  final VoidCallback onSubmitted;
 
   @override
   State<OtpBoxes> createState() => _OtpBoxesState();
@@ -27,7 +22,7 @@ class _OtpBoxesState extends State<OtpBoxes> {
   final _digits = List.filled(6, '');
 
   void _set(int index, String digit) {
-    _digits[index] = digit;
+    setState(() => _digits[index] = digit);
     final text = digit.isEmpty ? _empty : digit;
     _controllers[index].value = TextEditingValue(
       text: text,
@@ -121,6 +116,9 @@ class _OtpBoxesState extends State<OtpBoxes> {
                 ),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.zero,
+                  fillColor: _digits[index].isEmpty
+                      ? AppColors.surfaceStrong
+                      : AppColors.surface,
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: const BorderSide(
@@ -147,11 +145,7 @@ class _OtpBoxesState extends State<OtpBoxes> {
                 },
                 onChanged: (input) => _change(index, input),
                 onSubmitted: (_) {
-                  if (index == 5) {
-                    widget.onSubmitted();
-                  } else {
-                    _focus[index + 1].requestFocus();
-                  }
+                  if (index < 5) _focus[index + 1].requestFocus();
                 },
               ),
             ),
