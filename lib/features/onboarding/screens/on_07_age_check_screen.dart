@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -61,38 +62,13 @@ class _On07AgeCheckScreenState extends ConsumerState<On07AgeCheckScreen> {
         today.year - date.year - (today.isBefore(birthdayThisYear) ? 1 : 0);
     final monthYear = MaterialLocalizations.of(context).formatMonthYear(date);
     final formatted = '${date.day} $monthYear';
-    final accepted = await showModalBottomSheet<bool>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 10,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: DesignIcon('birth-calendar', 26),
-              ),
-              DesignHeading("You're $age", size: 24),
-              DesignCopy('Born $formatted. You can change this once.'),
-              AppButton(
-                'Confirm',
-                onPressed: () => Navigator.pop(context, true),
-              ),
-              AppButton(
-                'Edit',
-                primary: false,
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
-          ),
-        ),
-      ),
+    final accepted = await openDesignSheet(
+      context,
+      51,
+      title: "You're $age",
+      detail: 'Born $formatted. You can change this once.',
     );
-    if (!mounted || accepted != true) return;
+    if (!mounted || accepted?.confirmed != true) return;
     ref.read(onboardingProvider.notifier).save({'birth': birthday});
     context.push('/onboarding/on-08');
   }

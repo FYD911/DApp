@@ -21,6 +21,16 @@ class Ds01DiscoverScreen extends ConsumerWidget {
     final profile = pool.firstOrNull;
     return DiscoverPage(
       title: 'Discover',
+      trailing: IconButton(
+        tooltip: 'First-run intro video',
+        icon: const Icon(Icons.play_circle_outline),
+        onPressed: () async {
+          final result = await openDesignSheet(context, 54);
+          if (context.mounted && result?.confirmed == true) {
+            await openDesignSheet(context, 31);
+          }
+        },
+      ),
       topLevel: true,
       headerTopPadding: 14,
       body: Column(

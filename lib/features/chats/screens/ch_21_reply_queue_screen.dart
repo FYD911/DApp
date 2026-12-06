@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -64,16 +65,18 @@ class Ch21ReplyQueueScreen extends ConsumerWidget {
                   onTap: () async {
                     if (action == 'Reply') {
                       openChatThread(context, id);
-                    } else if (await confirmChatAction(
-                          context,
-                          'End this chat?',
-                          'Move this chat to Unmatched?',
-                          'End',
-                        ) &&
-                        context.mounted) {
+                      return;
+                    }
+                    final lane = await openDesignSheet(context, 57);
+                    if (!context.mounted || lane?.confirmed != true) return;
+                    if (lane?.choice == 'End kindly') {
+                      final result = await openDesignSheet(context, 58);
+                      if (!context.mounted || result?.confirmed != true) return;
                       ref
                           .read(removedChatsProvider.notifier)
                           .update((ids) => {...ids, id});
+                    } else if (lane?.choice == 'Ask her out') {
+                      context.push('/plans/pl-02');
                     }
                   },
                 ),

@@ -1,10 +1,10 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../../discover/discover_widgets.dart';
 import '../../safety/safety_flow_widgets.dart';
 
@@ -117,13 +117,8 @@ Widget coachingRoadmap(BuildContext context) => SafetyFlowPage(
   title: 'Week roadmap',
   action: 'Task locked',
   onAction: () async {
-    if (await confirmChatAction(
-          context,
-          'Task locked',
-          'Complete the values and skills activities first.',
-          'Continue',
-        ) &&
-        context.mounted) {
+    final result = await openDesignSheet(context, 55);
+    if (context.mounted && result?.confirmed == true) {
       context.push('/coaching/co-03');
     }
   },

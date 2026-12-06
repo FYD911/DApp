@@ -34,6 +34,25 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
       if (action == 'Unmatch') {
         final reason = await openDesignSheet(context, 37);
         if (!context.mounted) return;
+        if (reason?.confirmed == true) {
+          final deletion = await openDesignSheet(context, 53);
+          if (!context.mounted || deletion?.confirmed != true) return;
+          if (deletion?.choice == 'Delete chat for me') {
+            ref
+                .read(localMessagesProvider.notifier)
+                .update(
+                  (messages) => {
+                    for (final entry in messages.entries)
+                      if (entry.key != id) entry.key: entry.value,
+                  },
+                );
+            ref
+                .read(archivedChatsProvider.notifier)
+                .update((ids) => {...ids, id});
+            context.go(MainTab.chats.path);
+            return;
+          }
+        }
         if (reason?.confirmed == true && reason?.choice != null) {
           ref
               .read(unmatchReasonsProvider.notifier)
@@ -71,6 +90,16 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
       ),
       ('Unmatch', Icons.close, () => remove('Unmatch')),
       ('Block', Icons.lock_outline, () => remove('Block')),
+      (
+        'End kindly',
+        Icons.chat_bubble_outline,
+        () async {
+          final result = await openDesignSheet(context, 58);
+          if (!context.mounted || result?.confirmed != true) return;
+          ref.read(removedChatsProvider.notifier).update((ids) => {...ids, id});
+          context.go(MainTab.chats.path);
+        },
+      ),
       (
         'Report',
         Icons.flag_outlined,

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,18 @@ Widget coachingComplete(BuildContext context) => SafetyFlowPage(
       'Insight: you ask great follow-up questions.',
       strong: true,
     ),
-    flowNotice(context, 'Share my result', 'Week 2 complete · Good Listener'),
+    DesignRow(
+      title: 'Share my result',
+      subtitle: '',
+      onTap: () async {
+        final result = await openDesignSheet(context, 56);
+        if (result?.confirmed == true) {
+          await Clipboard.setData(
+            const ClipboardData(text: 'Week 2 complete · Good Listener'),
+          );
+        }
+      },
+    ),
   ],
 );
 

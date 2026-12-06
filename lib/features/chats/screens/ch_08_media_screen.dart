@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -51,6 +52,11 @@ class _Ch08MediaScreenState extends ConsumerState<Ch08MediaScreen> {
                 subtitle: 'Disappears after it is opened',
                 value: _once,
                 onChanged: (value) => setState(() => _once = value),
+              ),
+              DesignRow(
+                title: 'Voice note transcript',
+                subtitle: '',
+                onTap: () => openDesignSheet(context, 59),
               ),
               DesignRow(
                 title: 'Add a caption',

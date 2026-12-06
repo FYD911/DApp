@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,6 +63,9 @@ class Lk08MaybeScreen extends ConsumerWidget {
       footer: AppButton(
         'Saved for later',
         onPressed: () async {
+          final result = await openDesignSheet(context, 60);
+          if (!context.mounted || result?.confirmed != true || entries.isEmpty)
+            return;
           final id = await showDialog<String>(
             context: context,
             builder: (context) => SimpleDialog(

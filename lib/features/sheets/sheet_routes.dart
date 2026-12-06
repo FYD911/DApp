@@ -1,5 +1,6 @@
 import 'sheet_batch_4.dart';
 import 'sheet_batch_5.dart';
+import 'sheet_batch_6.dart';
 import 'sheet_batch_3.dart';
 import 'sheet_batch_2.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ const _sheets = <int, SheetSpec>{
   ...sheetBatch3,
   ...sheetBatch4,
   ...sheetBatch5,
+  ...sheetBatch6,
 };
 
 List<GoRoute> designSheetRoutes() => [

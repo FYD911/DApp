@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -20,13 +21,8 @@ class _Pr22LifestylePhotosScreenState
   int _current = 0;
   final _stories = <int>{0};
   Future<void> _story() async {
-    if (await confirmChatAction(
-          context,
-          'Voice story recorder',
-          'Attach a 15-second sample story to photo ${_current + 1}?',
-          'Use sample',
-        ) &&
-        mounted) {
+    final result = await openDesignSheet(context, 52);
+    if (mounted && result?.confirmed == true) {
       setState(() => _stories.add(_current));
       if (!ref.read(profileStoryQuestProvider)) {
         ref.read(profileStoryQuestProvider.notifier).state = true;

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -12,13 +13,23 @@ class St20TutorialsScreen extends StatelessWidget {
     body: ScreenColumn(
       children: [
         const DesignHeading('Tutorials'),
-        const ScreenColumn(
+        ScreenColumn(
           gap: 8,
           children: [
-            SettingsLink('How Daily Picks work', '', '/discover/ds-01'),
-            SettingsLink('Planning a date', '', '/plans/pl-02'),
-            SettingsLink('Safety tools', '', '/safety/sf-01'),
-            SettingsLink('Coaching weeks', '', '/coaching'),
+            const SettingsLink('How Daily Picks work', '', '/discover/ds-01'),
+            DesignRow(
+              title: 'First-run intro',
+              subtitle: '',
+              onTap: () async {
+                final result = await openDesignSheet(context, 54);
+                if (context.mounted && result?.confirmed == true) {
+                  await openDesignSheet(context, 31);
+                }
+              },
+            ),
+            const SettingsLink('Planning a date', '', '/plans/pl-02'),
+            const SettingsLink('Safety tools', '', '/safety/sf-01'),
+            const SettingsLink('Coaching weeks', '', '/coaching'),
           ],
         ),
       ],

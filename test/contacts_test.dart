@@ -350,7 +350,7 @@ void main() {
       expect(find.text('Reply queue: 6 of 8'), findsOneWidget);
       expect(find.text('Ava, 27'), findsNothing);
 
-      for (var index = 1; index <= 30; index++) {
+      for (var index = 1; index <= 60; index++) {
         final id = index.toString().padLeft(2, '0');
         router.go('/sheets/sh-$id');
         await tester.pumpAndSettle();
