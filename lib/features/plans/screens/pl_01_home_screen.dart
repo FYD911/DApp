@@ -41,9 +41,9 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
                     '${time.$1} · ${time.$2}',
                     initial: 'A',
                   ),
-                  AppButton(
+                  _PlanLink(
                     'View plan',
-                    onPressed: () => context.push('/plans/pl-04'),
+                    onTap: () => context.push('/plans/pl-04'),
                   ),
                 ],
               ),
@@ -58,32 +58,64 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
                     'Pick your times',
                     initial: 'L',
                   ),
-                  AppButton(
+                  _PlanLink(
                     'Set availability',
-                    primary: false,
-                    outlined: true,
-                    onPressed: () => context.push('/plans/pl-02'),
+                    onTap: () => context.push('/plans/pl-02'),
                   ),
                 ],
               ),
             ),
           if (_filter == 'Past')
-            DesignRow(
-              title: 'Post-date check-in',
-              subtitle: 'Keep a private record',
-              onTap: () => context.push('/plans/pl-05'),
+            ScreenColumn(
+              gap: 8,
+              children: [
+                for (final (title, subtitle, route) in const [
+                  (
+                    'Post-date check-in',
+                    'Keep a private record',
+                    '/plans/pl-05',
+                  ),
+                  (
+                    'Ticket wallet',
+                    'Upcoming and past tickets',
+                    '/plans/pl-15',
+                  ),
+                  ('Post-event connections', '', '/plans/pl-16'),
+                ])
+                  DesignRow(
+                    title: title,
+                    subtitle: subtitle,
+                    onTap: () => context.push(route),
+                  ),
+              ],
+            ),
+          if (_filter == 'Pending')
+            ScreenColumn(
+              gap: 8,
+              children: [
+                for (final (title, route) in const [
+                  ('Concierge introduction', '/plans/pl-10'),
+                  ('Venue reservation status', '/plans/pl-11'),
+                  ('Duo centre', '/plans/pl-17'),
+                  ('Squad centre', '/plans/pl-18'),
+                ])
+                  DesignRow(
+                    title: title,
+                    subtitle: '',
+                    onTap: () => context.push(route),
+                  ),
+              ],
             ),
           DesignCopy('Events near you', weight: FontWeight.w700),
           ScreenColumn(
             gap: 8,
             children: [
-              for (final (title, detail, route, icon) in nearbyPlanEvents.take(
+              for (final (title, detail, route, _) in nearbyPlanEvents.take(
                 _filter == 'Events' ? 3 : 2,
               ))
                 DesignRow(
                   title: title,
                   subtitle: detail,
-                  icon: icon,
                   onTap: () => context.push(route),
                 ),
             ],
@@ -99,4 +131,31 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
       ),
     );
   }
+}
+
+class _PlanLink extends StatelessWidget {
+  const _PlanLink(this.label, {required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.white,
+        padding: EdgeInsets.zero,
+        minimumSize: const Size(0, 24),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        textStyle: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0,
+        ),
+      ),
+      child: Text(label),
+    ),
+  );
 }

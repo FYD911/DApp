@@ -47,9 +47,10 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
-                        color: _days.contains(day)
-                            ? AppColors.surfaceStrong
-                            : AppColors.surface,
+                        color: _days.contains(day) ? null : AppColors.surface,
+                        gradient: _days.contains(day)
+                            ? AppColors.actionGradient
+                            : null,
                         border: Border.all(
                           color: _days.contains(day)
                               ? AppColors.hot

@@ -568,9 +568,7 @@ class DesignPill extends StatelessWidget {
     selected: selected,
     button: onPressed != null,
     child: Material(
-      color: selected == true && !accentSelection
-          ? AppColors.dark
-          : AppColors.surface,
+      color: AppColors.surface,
       shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: Ink(
@@ -578,7 +576,12 @@ class DesignPill extends StatelessWidget {
           gradient: selected == true && accentSelection
               ? AppColors.actionGradient
               : null,
-          shape: const StadiumBorder(),
+          color: selected == true && !accentSelection ? AppColors.dark : null,
+          shape: StadiumBorder(
+            side: selected == true && !accentSelection
+                ? const BorderSide(color: AppColors.outline)
+                : BorderSide.none,
+          ),
         ),
         child: InkWell(
           onTap: onPressed,

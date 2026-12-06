@@ -87,28 +87,7 @@ class _Ds10DoubleDateScreenState extends ConsumerState<Ds10DoubleDateScreen> {
       ),
       footer: AppButton(
         'Squad centre',
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Squad centre'),
-            content: Text(
-              'You and ${companion.person.name} · $pairNames${_activity == null ? '' : '\n$_activity'}',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  this.context.go(MainTab.plans.path);
-                },
-                child: const Text('View plans'),
-              ),
-            ],
-          ),
-        ),
+        onPressed: () => context.push('/plans/pl-18'),
       ),
     );
   }

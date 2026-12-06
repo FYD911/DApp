@@ -53,7 +53,7 @@ class PlanPerson extends StatelessWidget {
               name,
               style: const TextStyle(
                 fontWeight: FontWeight.w700,
-                fontSize: 17,
+                fontSize: 16,
                 letterSpacing: 0,
               ),
             ),
@@ -169,6 +169,7 @@ class PlanChoices extends StatelessWidget {
         DesignPill(
           item,
           selected: selected.contains(item),
+          accentSelection: false,
           onPressed: () => onSelect(item),
         ),
     ],

@@ -93,10 +93,25 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
                 ),
               ],
             ),
-            'Rules' => const DesignPanel(
-              child: DesignCopy(
-                'Respect other members and protect their privacy.',
-              ),
+            'Rules' => ScreenColumn(
+              gap: 8,
+              children: [
+                const DesignPanel(
+                  child: DesignCopy(
+                    'Respect other members and protect their privacy.',
+                  ),
+                ),
+                DesignRow(
+                  title: 'Followers and requests',
+                  subtitle: '',
+                  onTap: () => context.push('/communities/cm-15'),
+                ),
+                DesignRow(
+                  title: 'Saved posts and my posts',
+                  subtitle: '',
+                  onTap: () => context.push('/communities/cm-16'),
+                ),
+              ],
             ),
             _ => DesignPanel(
               child: Column(

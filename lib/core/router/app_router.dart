@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/plans/screens/pl_09_live_round_screen.dart';
+import '../../features/plans/screens/pl_10_concierge_screen.dart';
+import '../../features/plans/screens/pl_11_reservation_screen.dart';
+import '../../features/plans/screens/pl_12_share_preview_screen.dart';
+import '../../features/plans/screens/pl_13_dinner_preferences_screen.dart';
+import '../../features/plans/screens/pl_14_event_change_screen.dart';
+import '../../features/plans/screens/pl_15_tickets_screen.dart';
+import '../../features/plans/screens/pl_16_connections_screen.dart';
+import '../../features/plans/screens/pl_17_duo_screen.dart';
+import '../../features/plans/screens/pl_18_squad_screen.dart';
 import '../../features/plans/screens/pl_01_home_screen.dart';
 import '../../features/plans/screens/pl_02_availability_screen.dart';
 import '../../features/plans/screens/pl_03_proposal_screen.dart';
@@ -568,6 +578,46 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, _) => const Pl08GroupActivityScreen(),
           ),
           GoRoute(path: '/plans', redirect: (_, _) => MainTab.plans.path),
+          GoRoute(
+            path: '/plans/pl-09',
+            builder: (_, _) => const Pl09LiveRoundScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-10',
+            builder: (_, _) => const Pl10ConciergeScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-11',
+            builder: (_, _) => const Pl11ReservationScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-12',
+            builder: (_, _) => const Pl12SharePreviewScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-13',
+            builder: (_, _) => const Pl13DinnerPreferencesScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-14',
+            builder: (_, _) => const Pl14EventChangeScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-15',
+            builder: (_, _) => const Pl15TicketsScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-16',
+            builder: (_, _) => const Pl16ConnectionsScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-17',
+            builder: (_, _) => const Pl17DuoScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-18',
+            builder: (_, _) => const Pl18SquadScreen(),
+          ),
           for (final tab in [MainTab.coaching, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
         ],

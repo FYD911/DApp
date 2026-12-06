@@ -8,22 +8,18 @@ import '../community_widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/repositories/mock_repository.dart';
-import '../../../data/models/discover_models.dart';
 
-DiscoverProfile demoProfileForVideo(BuildContext context) =>
-    ProviderScope.containerOf(
-      context,
-    ).read(mockRepositoryProvider).discoverProfile('person-3');
-
-class Cm12VideoFeedScreen extends StatelessWidget {
+class Cm12VideoFeedScreen extends ConsumerWidget {
   const Cm12VideoFeedScreen({super.key});
   @override
-  Widget build(BuildContext context) => CommunityPage(
+  Widget build(BuildContext context, WidgetRef ref) => CommunityPage(
     title: "Video feed",
     body: ScreenColumn(
       children: [
         ProfilePhoto(
-          profile: demoProfileForVideo(context),
+          profile: ref
+              .watch(mockRepositoryProvider)
+              .discoverProfile('person-3'),
           height: 620,
           portraitOpacity: .55,
           background: const LinearGradient(
@@ -36,14 +32,19 @@ class Cm12VideoFeedScreen extends StatelessWidget {
             alignment: Alignment.bottomLeft,
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: ScreenColumn(
-                gap: 4,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 4,
                 children: [
                   Text(
                     'Aisha',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
                   ),
-                  DesignCopy('Sunrise at Brighton beach boxes · 0:24'),
+                  Text(
+                    'Sunrise at Brighton beach boxes · 0:24',
+                    style: TextStyle(fontSize: 13, letterSpacing: 0),
+                  ),
                 ],
               ),
             ),

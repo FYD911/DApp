@@ -70,8 +70,7 @@ class _Cm10FeedScreenState extends State<Cm10FeedScreen> {
           ),
         AppButton(
           'New post',
-          primary: false,
-          outlined: true,
+          leading: const Icon(Icons.add, size: 18),
           onPressed: () => context.push('/communities/cm-03'),
         ),
       ],

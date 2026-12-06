@@ -90,6 +90,16 @@ void main() {
         '/plans/pl-06': 'Events',
         '/plans/pl-07': 'Event booking',
         '/plans/pl-08': 'Group activity',
+        '/plans/pl-09': 'Live voice round',
+        '/plans/pl-10': 'Concierge introduction',
+        '/plans/pl-11': 'Venue reservation status',
+        '/plans/pl-12': 'Share and export preview',
+        '/plans/pl-13': 'Dinner preferences',
+        '/plans/pl-14': 'Event change',
+        '/plans/pl-15': 'Ticket wallet',
+        '/plans/pl-16': 'Post-event connections',
+        '/plans/pl-17': 'Duo centre',
+        '/plans/pl-18': 'Squad centre',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -125,7 +135,11 @@ void main() {
           if (entry.key.startsWith('/chats/') ||
               entry.key.startsWith('/communities/') ||
               (entry.key.startsWith('/plans/') &&
-                  entry.key != '/plans/pl-08')) {
+                  !const [
+                    '/plans/pl-08',
+                    '/plans/pl-17',
+                    '/plans/pl-18',
+                  ].contains(entry.key))) {
             expect(footerBand, findsOneWidget);
             expect(tester.getSize(footerBand).width, 390);
             expect(tester.getBottomLeft(footerBand).dy, 844);
@@ -219,6 +233,26 @@ void main() {
       await tester.tap(find.text('Inner North Book Club'));
       await tester.pumpAndSettle();
       expect(find.text('380 members · Host: Noah'), findsOneWidget);
+
+      router.go('/plans/pl-03');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sun 8 Dec, 11:00'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Plan detail'));
+      await tester.pumpAndSettle();
+      expect(find.text('Albert Park Lake'), findsOneWidget);
+
+      router.go('/plans/pl-07');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Booking confirmed or waitlisted'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Book seat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ticket wallet'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Demo ticket QR code for seat 4'),
+        findsOneWidget,
+      );
 
       for (final path in [
         '/discover/ds-09',

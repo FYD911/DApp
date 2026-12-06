@@ -20,12 +20,17 @@ class _Cm14TopicScreenState extends State<Cm14TopicScreen> {
         const DesignHeading('#hiking'),
         const DesignCopy('12k posts · 3.1k members'),
         const DesignPanel(
+          strong: true,
           child: ScreenColumn(
             gap: 8,
             children: [
               Text(
                 'Question of the week',
-                style: TextStyle(fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: designPink,
+                ),
               ),
               Text('Your favourite day hike near Melbourne?'),
             ],

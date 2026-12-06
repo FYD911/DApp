@@ -49,6 +49,22 @@ class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
               ),
           ],
         ),
+        if (_calendar)
+          ScreenColumn(
+            gap: 8,
+            children: [
+              DesignRow(
+                title: 'Dinner preferences',
+                subtitle: '',
+                onTap: () => context.push('/plans/pl-13'),
+              ),
+              DesignRow(
+                title: 'Event change',
+                subtitle: '',
+                onTap: () => context.push('/plans/pl-14'),
+              ),
+            ],
+          ),
       ],
     ),
     footer: AppButton(
