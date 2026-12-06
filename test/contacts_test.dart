@@ -150,6 +150,16 @@ void main() {
         '/settings/st-09': 'Contact exclusion',
         '/settings/st-10': 'Discovery settings',
         '/settings/st-11': 'Export and deletion status',
+        '/settings/st-12': 'Payment methods',
+        '/settings/st-13': 'Travel and global mode',
+        '/settings/st-14': 'Login and security',
+        '/settings/st-15': 'App preferences',
+        '/settings/st-16': 'Pause or delete',
+        '/settings/st-17': 'Friends in common',
+        '/settings/st-18': 'App lock',
+        '/settings/st-19': 'Language',
+        '/settings/st-20': 'Tutorials',
+        '/safety/sf-01': 'Safety Centre',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -328,6 +338,30 @@ void main() {
       await tester.tap(find.text('Event referral claim'));
       await tester.pumpAndSettle();
       expect(find.text('MIA-FITZ-12'), findsOneWidget);
+
+      router.go('/settings/st-03');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Friendship'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Join'));
+      await tester.pumpAndSettle();
+      expect(find.text('Active'), findsNWidgets(3));
+
+      router.go('/safety/sf-01');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Report someone'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField),
+        'Local report for this test',
+      );
+      await tester.tap(find.widgetWithText(TextButton, 'Save'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Done'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('My reports and appeals'));
+      await tester.pumpAndSettle();
+      expect(find.text('Local report for this test'), findsOneWidget);
 
       for (final path in [
         '/discover/ds-09',

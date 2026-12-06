@@ -28,7 +28,12 @@ class _Pr22LifestylePhotosScreenState
         ) &&
         mounted) {
       setState(() => _stories.add(_current));
-      ref.read(profileStoryQuestProvider.notifier).state = true;
+      if (!ref.read(profileStoryQuestProvider)) {
+        ref.read(profileStoryQuestProvider.notifier).state = true;
+        ref
+            .read(profileCreditsProvider.notifier)
+            .update((credits) => credits + 20);
+      }
     }
   }
 

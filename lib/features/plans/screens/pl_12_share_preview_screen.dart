@@ -19,6 +19,7 @@ class Pl12SharePreviewScreen extends ConsumerWidget {
         children: [
           const DesignHeading('What Mum will see'),
           DesignPanel(
+            strong: true,
             child: ScreenColumn(
               gap: 8,
               children: [
@@ -28,7 +29,7 @@ class Pl12SharePreviewScreen extends ConsumerWidget {
                   ('When', time.$1),
                   ('Check-in', 'You will confirm you are safe'),
                 ])
-                  DesignRow(title: label, subtitle: value),
+                  DesignRow(title: label, subtitle: value, verticalPadding: 8),
               ],
             ),
           ),

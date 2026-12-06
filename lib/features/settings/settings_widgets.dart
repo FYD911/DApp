@@ -39,12 +39,14 @@ class SettingsToggle extends ConsumerWidget {
     required this.initial,
     this.subtitle = '',
     this.preference,
+    this.greyOff = false,
     super.key,
   });
 
   final String label, subtitle;
   final String? preference;
   final bool initial;
+  final bool greyOff;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,6 +54,7 @@ class SettingsToggle extends ConsumerWidget {
     return ChatToggle(
       label,
       subtitle: subtitle,
+      greyOff: greyOff,
       value: ref.watch(settingsToggleProvider)[key] ?? initial,
       onChanged: (value) => ref
           .read(settingsToggleProvider.notifier)

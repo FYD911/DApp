@@ -26,18 +26,22 @@ class _Pr28PersonalityExplorerScreenState
           selected: _category,
           onSelect: (value) => setState(() => _category = value),
         ),
-        DesignPanel(
-          strong: true,
-          child: ScreenColumn(
-            gap: 8,
-            children: [
-              DesignHeading(switch (_category) {
-                'Enneagram' => 'Type 9 · The Peacemaker',
-                'Zodiac' => 'Pisces',
-                _ => 'The Steady Heart',
-              }, size: 22),
-              const DesignCopy('Clicks with The Adventurer and The Planner.'),
-            ],
+        InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => context.push('/profile/pr-04'),
+          child: DesignPanel(
+            strong: true,
+            child: ScreenColumn(
+              gap: 8,
+              children: [
+                DesignHeading(switch (_category) {
+                  'Enneagram' => 'Type 9 · The Peacemaker',
+                  'Zodiac' => 'Pisces',
+                  _ => 'The Steady Heart',
+                }, size: 22),
+                const DesignCopy('Clicks with The Adventurer and The Planner.'),
+              ],
+            ),
           ),
         ),
         const DesignCopy(

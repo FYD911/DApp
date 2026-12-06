@@ -54,7 +54,7 @@ class _Cm17FeedSettingsScreenState extends State<Cm17FeedSettingsScreen> {
             for (final entry in _preferences.entries)
               ChatToggle(
                 verticalPadding: 8,
-                minHeight: 52,
+                minHeight: 54,
                 greyOff: entry.key == 'Autoplay videos',
                 entry.key,
                 value: entry.value,

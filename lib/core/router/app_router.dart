@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/safety/screens/sf_01_home_screen.dart';
+import '../../features/settings/screens/st_12_payment_screen.dart';
+import '../../features/settings/screens/st_13_travel_screen.dart';
+import '../../features/settings/screens/st_14_security_screen.dart';
+import '../../features/settings/screens/st_15_preferences_screen.dart';
+import '../../features/settings/screens/st_16_pause_delete_screen.dart';
+import '../../features/settings/screens/st_17_mutual_friends_screen.dart';
+import '../../features/settings/screens/st_18_app_lock_screen.dart';
+import '../../features/settings/screens/st_19_language_screen.dart';
+import '../../features/settings/screens/st_20_tutorials_screen.dart';
 import '../../features/settings/screens/st_02_privacy_screen.dart';
 import '../../features/settings/screens/st_03_zones_screen.dart';
 import '../../features/settings/screens/st_04_notifications_screen.dart';
@@ -868,6 +878,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/settings/st-11',
             builder: (_, _) => const St11DataExportScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-12',
+            builder: (_, _) => const St12PaymentScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-13',
+            builder: (_, _) => const St13TravelScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-14',
+            builder: (_, _) => const St14SecurityScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-15',
+            builder: (_, _) => const St15PreferencesScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-16',
+            builder: (_, _) => const St16PauseDeleteScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-17',
+            builder: (_, _) => const St17MutualFriendsScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-18',
+            builder: (_, _) => const St18AppLockScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-19',
+            builder: (_, _) => const St19LanguageScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-20',
+            builder: (_, _) => const St20TutorialsScreen(),
+          ),
+          GoRoute(
+            path: '/safety/sf-01',
+            builder: (_, _) => const Sf01HomeScreen(),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
+import 'package:go_router/go_router.dart';
 import '../profile_widgets.dart';
 
 class Pr21ChallengesScreen extends StatelessWidget {
@@ -25,11 +25,7 @@ class Pr21ChallengesScreen extends StatelessWidget {
     ),
     footer: AppButton(
       'Friends in common',
-      onPressed: () => showChatNotice(
-        context,
-        'Friends in common',
-        'Mia and Liam are friends in common in the demo.',
-      ),
+      onPressed: () => context.push('/settings/st-17'),
     ),
   );
 }

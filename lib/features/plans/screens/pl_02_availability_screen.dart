@@ -14,9 +14,9 @@ class Pl02AvailabilityScreen extends StatefulWidget {
 
 class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
   final _days = {'Sat', 'Sun'},
-      _dayParts = {'Morning'},
-      _areas = {'South Melbourne'},
-      _types = {'Coffee', 'Walk'};
+      _dayParts = {'Morning', 'Evening'},
+      _areas = {'South Melbourne', 'CBD'},
+      _types = {'Coffee'};
   void _toggle(Set<String> selection, String value) => setState(() {
     if (!selection.remove(value)) selection.add(value);
   });
@@ -27,7 +27,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
     body: ScreenColumn(
       children: [
         const ScreenColumn(
-          gap: 8,
+          gap: 14,
           children: [
             DesignHeading('When are you free?'),
             DesignCopy('Only times you both pick will show.'),
@@ -50,7 +50,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => _toggle(_days, day),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 9),
+                      height: 62,
                       decoration: BoxDecoration(
                         color: _days.contains(day) ? null : AppColors.surface,
                         gradient: _days.contains(day)
@@ -59,6 +59,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 4,
                         children: [
                           DesignCopy(day, size: 13),
