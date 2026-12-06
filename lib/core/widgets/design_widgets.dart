@@ -285,6 +285,7 @@ class DesignRow extends StatelessWidget {
     this.leading,
     this.verticalPadding = 10,
     this.minHeight = 56,
+    this.outlineColor = AppColors.outline,
     super.key,
   });
   final String title;
@@ -293,6 +294,7 @@ class DesignRow extends StatelessWidget {
   final Widget? leading;
   final double verticalPadding;
   final double minHeight;
+  final Color outlineColor;
   final VoidCallback? onTap;
   final Widget? trailing;
 
@@ -300,7 +302,7 @@ class DesignRow extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: AppColors.surface,
     shape: RoundedRectangleBorder(
-      side: const BorderSide(color: AppColors.outline),
+      side: BorderSide(color: outlineColor),
       borderRadius: BorderRadius.circular(16),
     ),
     clipBehavior: Clip.antiAlias,
@@ -698,8 +700,10 @@ class DesignSwitch extends StatelessWidget {
     this.locked = false,
     this.greyOff = false,
     this.darkOnKnob = false,
+    this.onTrackColor,
   });
   final bool darkOnKnob;
+  final Color? onTrackColor;
   final bool greyOff;
   final bool locked;
   final bool enabled;
@@ -714,11 +718,13 @@ class DesignSwitch extends StatelessWidget {
       color: locked
           ? const Color(0xff84224f)
           : (enabled
-                ? null
+                ? onTrackColor
                 : greyOff
                 ? AppColors.outline
                 : AppColors.deepPurple),
-      gradient: enabled && !locked ? AppColors.actionGradient : null,
+      gradient: enabled && !locked && onTrackColor == null
+          ? AppColors.actionGradient
+          : null,
     ),
     child: AnimatedAlign(
       duration: MediaQuery.disableAnimationsOf(context)
@@ -730,7 +736,7 @@ class DesignSwitch extends StatelessWidget {
         backgroundColor: locked || (greyOff && !enabled)
             ? const Color(0xff998992)
             : enabled && darkOnKnob
-            ? AppColors.wine
+            ? (onTrackColor == null ? AppColors.wine : AppColors.surface)
             : AppColors.text,
       ),
     ),

@@ -30,6 +30,9 @@ Widget safetyReport(BuildContext context) => Consumer(
                   note.isEmpty ? 'Report submitted' : note,
                 ],
               );
+          ref
+              .read(_blockedProfiles.notifier)
+              .update((profiles) => {...profiles, 'Aisha'});
           context.push('/safety/sf-03');
         }
       },
@@ -56,11 +59,13 @@ Widget safetyReport(BuildContext context) => Consumer(
   ),
 );
 
-final _unblockedProfiles = StateProvider<Set<String>>((ref) => {});
+final _blockedProfiles = StateProvider<Set<String>>(
+  (ref) => const {'Sofia', 'Chloe'},
+);
 
 Widget safetyBlocked(BuildContext context) => Consumer(
   builder: (context, ref, _) {
-    final unblocked = ref.watch(_unblockedProfiles);
+    final blocked = ref.watch(_blockedProfiles);
     return SafetyFlowPage(
       title: 'Blocked list',
       action: 'Report closed connection',
@@ -71,8 +76,9 @@ Widget safetyBlocked(BuildContext context) => Consumer(
           for (final (name, age, blockedAt) in const [
             ('Sofia', 25, '2 weeks ago'),
             ('Chloe', 27, 'last month'),
+            ('Aisha', 26, 'just now'),
           ])
-            if (!unblocked.contains(name))
+            if (blocked.contains(name))
               DesignRow(
                 title: '$name, $age',
                 subtitle: 'Blocked $blockedAt',
@@ -91,13 +97,12 @@ Widget safetyBlocked(BuildContext context) => Consumer(
                   );
                   if (confirmed && context.mounted) {
                     ref
-                        .read(_unblockedProfiles.notifier)
-                        .update((names) => {...names, name});
+                        .read(_blockedProfiles.notifier)
+                        .update((names) => {...names}..remove(name));
                   }
                 },
               ),
-          if (unblocked.length == 2)
-            const DesignCopy('Your blocked list is empty.'),
+          if (blocked.isEmpty) const DesignCopy('Your blocked list is empty.'),
         ]),
       ],
     );

@@ -82,9 +82,12 @@ class FlowFormState extends State<FlowForm> {
         height: multiline ? 110 : 52,
         child: TextFormField(
           initialValue: initial,
-          expands: true,
+          expands: multiline,
           minLines: null,
-          maxLines: null,
+          maxLines: multiline ? null : 1,
+          textInputAction: multiline
+              ? TextInputAction.newline
+              : TextInputAction.done,
           keyboardType: keyboard,
           textAlignVertical: multiline
               ? TextAlignVertical.top
@@ -148,16 +151,30 @@ class FlowFormState extends State<FlowForm> {
     );
   }
 
-  ChatToggle toggle(
+  Widget toggle(
     String label, {
     String subtitle = '',
     bool enabled = false,
-  }) => ChatToggle(
-    label,
-    subtitle: subtitle,
-    value: _switches[label] ?? enabled,
-    onChanged: (value) => setState(() => _switches[label] = value),
-  );
+    bool solidTrack = false,
+  }) {
+    final value = _switches[label] ?? enabled;
+    return Semantics(
+      toggled: value,
+      child: DesignRow(
+        title: label,
+        subtitle: subtitle,
+        outlineColor: value && !solidTrack
+            ? const Color(0x99ff168b)
+            : AppColors.outline,
+        trailing: DesignSwitch(
+          enabled: value,
+          darkOnKnob: solidTrack,
+          onTrackColor: solidTrack ? AppColors.hot : null,
+        ),
+        onTap: () => setState(() => _switches[label] = !value),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => widget.builder(context, this);
@@ -204,19 +221,29 @@ class FlowTimeline extends StatelessWidget {
           children: [
             Column(
               children: [
-                CircleAvatar(
-                  radius: 14,
-                  backgroundColor: [
-                    AppColors.hot,
-                    AppColors.surface,
-                    AppColors.outline,
-                  ][index],
-                  foregroundColor: AppColors.text,
+                Container(
+                  width: 28,
+                  height: 28,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: switch (index) {
+                      0 => AppColors.hot,
+                      1 => AppColors.surface,
+                      _ => AppColors.outline,
+                    },
+                    border: index == 1
+                        ? Border.all(color: AppColors.hot)
+                        : null,
+                  ),
                   child: index == 0
                       ? const Icon(Icons.check, size: 14)
                       : Text(
                           '${index + 1}',
-                          style: const TextStyle(fontSize: 13),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.text,
+                          ),
                         ),
                 ),
                 if (index < steps.length - 1)
@@ -280,7 +307,8 @@ class FlowCallout extends StatelessWidget {
             style: TextStyle(
               fontSize: bold ? 16 : 14,
               height: bold ? 21 / 16 : 1.45,
-              fontWeight: bold ? FontWeight.w700 : FontWeight.w600,
+              fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+              color: bold ? AppColors.text : designPink,
             ),
           ),
         ),

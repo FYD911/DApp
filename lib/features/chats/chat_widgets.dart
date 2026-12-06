@@ -154,6 +154,7 @@ class ChatBubble extends StatelessWidget {
     this.image,
     this.viewOnce = false,
     this.outgoingColor,
+    this.incomingColor = AppColors.surface,
     super.key,
   });
   final String text;
@@ -161,6 +162,7 @@ class ChatBubble extends StatelessWidget {
   final Uint8List? image;
   final bool viewOnce;
   final Color? outgoingColor;
+  final Color incomingColor;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -170,7 +172,7 @@ class ChatBubble extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: constraints.maxWidth * .78),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: mine ? outgoingColor : AppColors.surface,
+          color: mine ? outgoingColor : incomingColor,
           gradient: mine && outgoingColor == null
               ? AppColors.actionGradient
               : null,

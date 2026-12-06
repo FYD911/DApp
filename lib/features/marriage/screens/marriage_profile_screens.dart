@@ -12,10 +12,14 @@ Widget marriageProfile(BuildContext context) => FlowForm(
     action: 'Marriage preferences',
     onAction: () => context.push('/marriage/mr-05'),
     children: [
-      const FlowCallout(
-        'Your photos are blurred here by default',
-        icon: 'flow-lock',
-        bold: true,
+      InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => context.push('/marriage/mr-02'),
+        child: const FlowCallout(
+          'Your photos are blurred here by\ndefault',
+          icon: 'flow-lock',
+          bold: true,
+        ),
       ),
       form.field('Marriage timeline', hint: 'Within 1 to 2 years'),
       form.field('Family', hint: 'Close with parents, want children'),

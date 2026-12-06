@@ -35,7 +35,7 @@ Widget safetyEmergencyPartner(BuildContext context) => FlowForm(
               form.setValue('Partner', 'Demo partner connected');
           },
         ),
-        form.toggle('Show badge on profile'),
+        form.toggle('Show badge on profile', enabled: true, solidTrack: true),
       ]),
     ],
   ),
@@ -51,7 +51,7 @@ Widget safetyTravelerAlert(BuildContext context) => FlowForm(
         'You are in a place where LGBTQ+ people may face risk.',
       ),
       flowRows([
-        form.toggle('Hide me in this area'),
+        form.toggle('Hide me in this area', enabled: true, solidTrack: true),
         flowLink(context, 'Learn more', '/safety/sf-08'),
       ]),
     ],
@@ -129,7 +129,11 @@ Widget safetyHiddenWords(BuildContext context) => Consumer(
               ),
           ],
         ),
-        form.toggle('Auto-hide harmful comments', enabled: true),
+        form.toggle(
+          'Auto-hide harmful comments',
+          enabled: true,
+          solidTrack: true,
+        ),
       ],
     );
   }),

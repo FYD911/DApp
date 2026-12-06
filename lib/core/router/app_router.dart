@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../data/mock/onboarding_catalog.dart';
 import '../../features/safety/screens/sf_01_home_screen.dart';
 import '../../features/safety/screens/safety_support_screens.dart';
+import '../../features/marriage/screens/marriage_family_screens.dart';
+import '../../features/family/screens/family_guest_screens.dart';
 import '../../features/marriage/screens/marriage_profile_screens.dart';
 import '../../features/safety/screens/safety_report_screens.dart';
 import '../../features/settings/screens/st_12_payment_screen.dart';
@@ -1001,6 +1003,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/marriage/mr-04',
             builder: (context, _) => marriageFamilySetup(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-05',
+            builder: (context, _) => marriagePreferences(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-06',
+            builder: (context, _) => marriageHelperInvite(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-07',
+            builder: (context, _) => marriageSuggestions(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-08',
+            builder: (context, _) => marriageShortlist(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-09',
+            builder: (context, _) => marriageFamilyCall(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-10',
+            builder: (context, _) => marriageChaperone(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-11',
+            builder: (context, _) => marriageTimedReveal(context),
+          ),
+          GoRoute(
+            path: '/family/fg-01',
+            builder: (context, _) => familyGuestInvite(context),
+          ),
+          GoRoute(
+            path: '/family/fg-02',
+            builder: (context, _) => familyIntroduction(context),
+          ),
+          GoRoute(
+            path: '/family/fg-03',
+            builder: (context, _) => familyChaperoneView(context),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -71,7 +72,7 @@ class _Ch05ChaperoneScreenState extends State<Ch05ChaperoneScreen> {
       ),
       footer: AppButton(
         'Chaperone view',
-        onPressed: () => showChatNotice(context, 'Chaperone view', status),
+        onPressed: () => context.push('/family/fg-03'),
       ),
     );
   }
