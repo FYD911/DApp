@@ -40,7 +40,7 @@ class Ds01DiscoverScreen extends ConsumerWidget {
                   option,
                   selected: zone == option,
                   onPressed: option == 'Communities'
-                      ? () => context.push('/discover/ds-11')
+                      ? () => context.push('/communities/cm-01')
                       : () => session.setZone(option),
                 ),
             ],

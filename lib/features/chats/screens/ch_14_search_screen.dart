@@ -6,7 +6,6 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/contacts_data.dart';
 import '../../../data/repositories/mock_repository.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_session.dart';
 import '../chat_widgets.dart';
 
@@ -46,7 +45,7 @@ class _Ch14SearchScreenState extends ConsumerState<Ch14SearchScreen> {
               .contains(_query.text.trim().toLowerCase()),
     );
 
-    return DiscoverPage(
+    return ChatPage(
       title: 'Match search',
       body: Column(
         spacing: 14,

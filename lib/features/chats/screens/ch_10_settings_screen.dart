@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_session.dart';
 import '../chat_widgets.dart';
 
@@ -24,7 +23,7 @@ class Ch10SettingsScreen extends ConsumerWidget {
     final preferences = ref.watch(chatPreferencesProvider)[id] ?? const {};
     final muted = ref.watch(mutedChatsProvider).contains(id);
     final theme = ref.watch(chatThemesProvider)[id] ?? 'Rose';
-    return DiscoverPage(
+    return ChatPage(
       title: 'Conversation settings',
       body: Column(
         spacing: 14,
@@ -70,32 +69,12 @@ class Ch10SettingsScreen extends ConsumerWidget {
               DesignRow(
                 title: 'Chat theme',
                 subtitle: theme,
-                onTap: () async {
-                  final next = await showDialog<String>(
-                    context: context,
-                    builder: (context) => SimpleDialog(
-                      title: const Text('Chat theme'),
-                      children: [
-                        for (final name in ['Rose', 'Plum'])
-                          SimpleDialogOption(
-                            onPressed: () => Navigator.pop(context, name),
-                            child: Text(name),
-                          ),
-                      ],
-                    ),
-                  );
-                  if (next != null && context.mounted) {
-                    ref
-                        .read(chatThemesProvider.notifier)
-                        .update((themes) => {...themes, id: next});
-                  }
-                },
+                onTap: () => context.push('/chats/ch-19?profile=$id'),
               ),
             ],
           ),
         ],
       ),
-      footerColor: AppColors.surface,
       footer: AppButton(
         'Privacy and visibility',
         onPressed: () => showChatNotice(

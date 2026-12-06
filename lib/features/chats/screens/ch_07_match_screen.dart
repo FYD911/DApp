@@ -9,6 +9,7 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
 import '../../discover/discover_widgets.dart';
+import '../chat_widgets.dart';
 import '../chat_session.dart';
 
 class Ch07MatchScreen extends ConsumerWidget {
@@ -17,14 +18,14 @@ class Ch07MatchScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(mockRepositoryProvider);
-    return DiscoverPage(
+    return ChatPage(
       title: '',
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 24, bottom: 6),
+            padding: const EdgeInsets.only(top: 24),
             child: Center(
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -116,7 +117,7 @@ class Ch07MatchScreen extends ConsumerWidget {
           AppButton(
             'Say hello',
             minHeight: 52,
-            leading: const Icon(Icons.chat_bubble_outline, size: 20),
+            leading: const DesignIcon('chat-bubble-white', 20),
             onPressed: () => openChatThread(context, 'person-0'),
           ),
           AppButton(

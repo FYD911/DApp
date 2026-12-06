@@ -31,13 +31,16 @@ class MainTabShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final showNav = MainTab.values.any((tab) => tab.path == location);
+    final isPushedChat = !showNav && location.startsWith('/chats/');
     return Scaffold(
       body: DesignBackdrop(
         child: SafeArea(
-          bottom: !showNav,
+          bottom: !showNav && !isPushedChat,
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 500),
+              constraints: BoxConstraints(
+                maxWidth: isPushedChat ? double.infinity : 500,
+              ),
               child: child,
             ),
           ),
@@ -109,8 +112,9 @@ class _TabButton extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: color,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 11,
+                  fontVariations: const [FontVariation('wght', 500)],
                   letterSpacing: 0,
                   height: 1.2,
                 ),
@@ -138,7 +142,7 @@ class DiscoverPage extends StatelessWidget {
     required this.title,
     required this.body,
     this.footer,
-    this.footerColor,
+    this.footerBand = false,
     this.topLevel = false,
     this.headerTopPadding = 24,
     this.hasHeroIcon = false,
@@ -150,7 +154,7 @@ class DiscoverPage extends StatelessWidget {
   final String title;
   final Widget body;
   final Widget? footer;
-  final Color? footerColor;
+  final bool footerBand;
   final bool topLevel;
   final double headerTopPadding;
   final bool hasHeroIcon;
@@ -161,25 +165,29 @@ class DiscoverPage extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      DesignTopBar(
-        title: title,
-        topPadding: headerTopPadding,
-        leading: topLevel ? const TabRootLogo() : leading,
-        trailing: trailing,
-        onBack: topLevel
-            ? null
-            : () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  final path = GoRouterState.of(context).uri.path;
-                  context.go(switch (path.split('/').elementAtOrNull(1)) {
-                    'likes' => MainTab.likes.path,
-                    'chats' => MainTab.chats.path,
-                    _ => discoverHome,
-                  });
-                }
-              },
+      _PageWidth(
+        child: DesignTopBar(
+          title: title,
+          topPadding: headerTopPadding,
+          leading: topLevel ? const TabRootLogo() : leading,
+          trailing: trailing,
+          onBack: topLevel
+              ? null
+              : () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    final path = GoRouterState.of(context).uri.path;
+                    context.go(switch (path.split('/').elementAtOrNull(1)) {
+                      'likes' => MainTab.likes.path,
+                      'chats' => MainTab.chats.path,
+                      'communities' when path != '/communities/cm-01' =>
+                        '/communities/cm-01',
+                      _ => discoverHome,
+                    });
+                  }
+                },
+        ),
       ),
       Expanded(
         child: DesignEntry(
@@ -190,17 +198,58 @@ class DiscoverPage extends StatelessWidget {
               18,
               20,
             ),
-            child: body,
+            child: _PageWidth(maxWidth: 464, child: body),
           ),
         ),
       ),
       if (footer != null)
-        Container(
-          color: footerColor,
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-          child: footer!,
-        ),
+        if (footerBand)
+          ColoredBox(
+            color: AppColors.dark,
+            child: Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom,
+              ),
+              child: _PageWidth(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 78),
+                  child: Align(
+                    heightFactor: 1,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 9,
+                      ),
+                      child: footer!,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+            child: footer!,
+          ),
     ],
+  );
+}
+
+class _PageWidth extends StatelessWidget {
+  const _PageWidth({required this.child, this.maxWidth = 500});
+
+  final Widget child;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    heightFactor: 1,
+    alignment: Alignment.topCenter,
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: SizedBox(width: double.infinity, child: child),
+    ),
   );
 }
 
@@ -211,6 +260,8 @@ class ProfilePhoto extends StatelessWidget {
     this.radius = 24,
     this.overlay,
     this.cropPortrait = false,
+    this.background,
+    this.portraitOpacity = .38,
     super.key,
   });
 
@@ -219,6 +270,8 @@ class ProfilePhoto extends StatelessWidget {
   final double radius;
   final Widget? overlay;
   final bool cropPortrait;
+  final Gradient? background;
+  final double portraitOpacity;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -233,30 +286,32 @@ class ProfilePhoto extends StatelessWidget {
             image: true,
             label: 'Sample portrait of ${profile.person.name}',
             child: DecoratedBox(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.rich,
-                    AppColors.surfaceStrong,
-                    AppColors.deepPurple,
-                  ],
-                  stops: [0, .45, 1],
-                ),
+              decoration: BoxDecoration(
+                gradient:
+                    background ??
+                    const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.rich,
+                        AppColors.surfaceStrong,
+                        AppColors.deepPurple,
+                      ],
+                      stops: [0, .45, 1],
+                    ),
               ),
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: FractionallySizedBox(
                   widthFactor: .7,
                   child: cropPortrait
-                      ? const OverflowBox(
+                      ? OverflowBox(
                           maxHeight: double.infinity,
                           minHeight: 0,
                           alignment: Alignment.bottomCenter,
-                          child: _SamplePortrait(),
+                          child: _SamplePortrait(portraitOpacity),
                         )
-                      : const _SamplePortrait(),
+                      : _SamplePortrait(portraitOpacity),
                 ),
               ),
             ),
@@ -269,13 +324,15 @@ class ProfilePhoto extends StatelessWidget {
 }
 
 class _SamplePortrait extends StatelessWidget {
-  const _SamplePortrait();
+  const _SamplePortrait(this.opacity);
+
+  final double opacity;
 
   @override
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: 200 / 240,
     child: Opacity(
-      opacity: .38,
+      opacity: opacity,
       child: SvgPicture.asset(
         'assets/icons/photo-avatar.svg',
         fit: BoxFit.contain,

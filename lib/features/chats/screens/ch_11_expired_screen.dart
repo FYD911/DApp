@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_session.dart';
 import '../chat_widgets.dart';
 
@@ -27,7 +26,7 @@ class Ch11ExpiredScreen extends ConsumerWidget {
       }
     }
 
-    return DiscoverPage(
+    return ChatPage(
       title: 'Expired match',
       body: Column(
         spacing: 14,
@@ -48,7 +47,7 @@ class Ch11ExpiredScreen extends ConsumerWidget {
               DesignRow(
                 title: 'Ask Ava to reopen',
                 subtitle: 'She decides',
-                leading: const ChatActionIcon(Icons.chat_bubble_outline),
+                leading: const ChatActionIcon.asset('chat-send-accent'),
                 onTap: () async {
                   if (await confirmChatAction(
                         context,
@@ -68,7 +67,7 @@ class Ch11ExpiredScreen extends ConsumerWidget {
               DesignRow(
                 title: extended ? 'Open chat' : 'Extend for 24 hours',
                 subtitle: extended ? '' : '1 free each day',
-                leading: const ChatActionIcon(Icons.schedule),
+                leading: const ChatActionIcon.asset('discover-today'),
                 onTap: extend,
               ),
             ],

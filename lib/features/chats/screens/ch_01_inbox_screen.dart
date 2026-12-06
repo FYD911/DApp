@@ -103,11 +103,11 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
               DesignPill(
                 'Reply queue',
                 selected: _view == _InboxView.queue,
-                onPressed: () => setState(() => _view = _InboxView.queue),
+                onPressed: () => context.push('/chats/ch-21'),
               ),
               DesignPill(
                 'Unmatched',
-                onPressed: () => context.push('/likes/lk-04'),
+                onPressed: () => context.push('/chats/ch-17'),
               ),
             ],
           ),
@@ -150,34 +150,40 @@ class _Ch01InboxScreenState extends ConsumerState<Ch01InboxScreen> {
               ],
             ),
           ),
-          const Text(
-            'Messages',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0,
-              color: AppColors.muted,
-            ),
-          ),
           Column(
-            spacing: 8,
+            spacing: 10,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final entry in filtered)
-                GestureDetector(
-                  onLongPress: () => _toggleArchive(entry.key),
-                  child: DesignRow(
-                    title: repo.discoverProfile(entry.key).nameAndAge,
-                    verticalPadding: 8.5,
-                    subtitle: entry.value.$1,
-                    leading: ChatInitial(
-                      repo.discoverProfile(entry.key).person.name,
-                    ),
-                    trailing: DesignCopy(entry.value.$2, size: 13),
-                    onTap: () => openChatThread(context, entry.key),
-                  ),
+              const Text(
+                'Messages',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0,
+                  color: AppColors.muted,
                 ),
-              if (filtered.isEmpty)
-                const DesignCopy('No conversations to show.'),
+              ),
+              Column(
+                spacing: 8,
+                children: [
+                  for (final entry in filtered)
+                    GestureDetector(
+                      onLongPress: () => _toggleArchive(entry.key),
+                      child: DesignRow(
+                        title: repo.discoverProfile(entry.key).nameAndAge,
+                        minHeight: 66,
+                        subtitle: entry.value.$1,
+                        leading: ChatInitial(
+                          repo.discoverProfile(entry.key).person.name,
+                        ),
+                        trailing: DesignCopy(entry.value.$2, size: 13),
+                        onTap: () => openChatThread(context, entry.key),
+                      ),
+                    ),
+                  if (filtered.isEmpty)
+                    const DesignCopy('No conversations to show.'),
+                ],
+              ),
             ],
           ),
         ],

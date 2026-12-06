@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_widgets.dart';
 
 class Ch04GameScreen extends StatefulWidget {
@@ -22,7 +21,7 @@ class _Ch04GameScreenState extends State<Ch04GameScreen> {
   ];
 
   @override
-  Widget build(BuildContext context) => DiscoverPage(
+  Widget build(BuildContext context) => ChatPage(
     title: 'Game',
     body: Column(
       spacing: 14,

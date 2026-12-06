@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/contacts_data.dart';
@@ -21,7 +20,7 @@ class _Ch12CoachScreenState extends State<Ch12CoachScreen> {
   String _category = 'Openers';
 
   @override
-  Widget build(BuildContext context) => DiscoverPage(
+  Widget build(BuildContext context) => ChatPage(
     title: 'AI coach panel',
     body: Column(
       spacing: 14,
@@ -62,6 +61,10 @@ class _Ch12CoachScreenState extends State<Ch12CoachScreen> {
                   }
                 },
                 child: DesignPanel(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 17.5,
+                  ),
                   child: Text(
                     draft,
                     style: const TextStyle(
@@ -80,7 +83,6 @@ class _Ch12CoachScreenState extends State<Ch12CoachScreen> {
         ),
       ],
     ),
-    footerColor: AppColors.surface,
     footer: AppButton(
       'Done',
       onPressed: () {

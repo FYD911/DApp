@@ -6,6 +6,26 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/design_widgets.dart';
 import '../discover/discover_widgets.dart';
 
+class ChatPage extends DiscoverPage {
+  const ChatPage({
+    required super.title,
+    required super.body,
+    required Widget super.footer,
+    super.key,
+  }) : super(footerBand: true);
+}
+
+const chatPalette = <String, Color>{
+  'Rose': AppColors.pink,
+  'Orchid': AppColors.purple,
+  'Berry': AppColors.rich,
+  'Plum': AppColors.deepPurple,
+  'Mulberry': AppColors.maroon,
+  'Midnight': AppColors.dark,
+  'Hot pink': AppColors.hot,
+  'Wine': AppColors.wine,
+};
+
 class ChatInitial extends StatelessWidget {
   const ChatInitial(
     this.name, {
@@ -34,10 +54,9 @@ class ChatInitial extends StatelessWidget {
             'Ava' ||
             'Zara' ||
             'Liam' ||
-            'Mia' ||
             'Ethan' => const [AppColors.hot, AppColors.rich],
             'Omar' || 'Sofia' => const [AppColors.purple, AppColors.maroon],
-            'Noah' => const [AppColors.rich, AppColors.maroon],
+            'Noah' || 'Mia' => const [AppColors.rich, AppColors.maroon],
             _ => const [AppColors.deepPurple, AppColors.wine],
           },
     ),
@@ -119,12 +138,14 @@ class ChatBubble extends StatelessWidget {
     this.mine = false,
     this.image,
     this.viewOnce = false,
+    this.outgoingColor,
     super.key,
   });
   final String text;
   final bool mine;
   final Uint8List? image;
   final bool viewOnce;
+  final Color? outgoingColor;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -134,8 +155,10 @@ class ChatBubble extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: constraints.maxWidth * .78),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: mine ? null : AppColors.surface,
-          gradient: mine ? AppColors.actionGradient : null,
+          color: mine ? outgoingColor : AppColors.surface,
+          gradient: mine && outgoingColor == null
+              ? AppColors.actionGradient
+              : null,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(18),
             topRight: const Radius.circular(18),
@@ -178,8 +201,10 @@ class ChatBubble extends StatelessWidget {
 }
 
 class ChatActionIcon extends StatelessWidget {
-  const ChatActionIcon(this.icon, {super.key});
-  final IconData icon;
+  const ChatActionIcon(this.icon, {super.key}) : asset = null;
+  const ChatActionIcon.asset(this.asset, {super.key}) : icon = null;
+  final IconData? icon;
+  final String? asset;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -189,7 +214,9 @@ class ChatActionIcon extends StatelessWidget {
       color: AppColors.surfaceStrong,
       borderRadius: BorderRadius.circular(12),
     ),
-    child: Icon(icon, color: AppColors.hot, size: 20),
+    child: asset != null
+        ? Center(child: DesignIcon(asset!, 20))
+        : Icon(icon, color: AppColors.hot, size: 20),
   );
 }
 

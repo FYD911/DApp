@@ -11,7 +11,7 @@ class Ch09GroupCallScreen extends StatelessWidget {
   const Ch09GroupCallScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => DiscoverPage(
+  Widget build(BuildContext context) => ChatPage(
     title: 'Group call',
     body: Column(
       spacing: 14,
@@ -50,7 +50,6 @@ class Ch09GroupCallScreen extends StatelessWidget {
         const DesignCopy('4 of 8 joined · 12:40', size: 13),
       ],
     ),
-    footerColor: AppColors.surface,
     footer: AppButton('Done', onPressed: () => context.go(MainTab.chats.path)),
   );
 }

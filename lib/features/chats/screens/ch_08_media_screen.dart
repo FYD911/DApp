@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
@@ -26,10 +25,10 @@ class _Ch08MediaScreenState extends ConsumerState<Ch08MediaScreen> {
   @override
   Widget build(BuildContext context) {
     final image = widget.image;
-    return DiscoverPage(
+    return ChatPage(
       title: 'Media preview',
       body: Column(
-        spacing: 14,
+        spacing: 12,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (image == null)
@@ -37,12 +36,12 @@ class _Ch08MediaScreenState extends ConsumerState<Ch08MediaScreen> {
               profile: ref
                   .watch(mockRepositoryProvider)
                   .discoverProfile('person-4'),
-              height: 440,
+              height: 436,
             )
           else
             ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: Image.memory(image, height: 440, fit: BoxFit.cover),
+              child: Image.memory(image, height: 436, fit: BoxFit.cover),
             ),
           Column(
             spacing: 8,
@@ -70,7 +69,6 @@ class _Ch08MediaScreenState extends ConsumerState<Ch08MediaScreen> {
           ),
         ],
       ),
-      footerColor: AppColors.surface,
       footer: AppButton(
         'Message options',
         onPressed: () => showModalBottomSheet<void>(

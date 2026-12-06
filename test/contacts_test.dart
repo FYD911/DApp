@@ -58,6 +58,18 @@ void main() {
         '/chats/ch-13': 'Protective warning',
         '/chats/ch-14': 'Match search',
         '/chats/ch-15': 'Archived chats',
+        '/chats/ch-16': 'Team inbox',
+        '/chats/ch-17': 'Unmatched',
+        '/chats/ch-18': 'Chat export',
+        '/chats/ch-19': 'Chat theme',
+        '/chats/ch-20': 'New group chat',
+        '/chats/ch-21': 'Reply queue',
+        '/communities/cm-01': 'Communities home',
+        '/communities/cm-02': 'Group page',
+        '/communities/cm-03': 'Post or story composer',
+        '/communities/cm-04': 'Stories viewer',
+        '/communities/cm-05': 'Group chat',
+        '/communities/cm-06': 'Voice room',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -66,7 +78,7 @@ void main() {
         final nav = tester
             .widget<Scaffold>(find.byType(Scaffold))
             .bottomNavigationBar;
-        if (entry.key.endsWith('-01')) {
+        if (entry.key == '/likes/lk-01' || entry.key == '/chats/ch-01') {
           expect(nav, isNotNull);
           expect(tester.getTopLeft(find.byWidget(nav!)).dy, 764);
           expect(find.bySemanticsLabel('Back'), findsNothing);
@@ -78,6 +90,19 @@ void main() {
         } else {
           expect(nav, isNull);
           expect(find.byTooltip('Back'), findsOneWidget);
+          final footerBand = find.byWidgetPredicate(
+            (widget) => widget is ColoredBox && widget.color == AppColors.dark,
+          );
+          if (entry.key.startsWith('/chats/')) {
+            expect(footerBand, findsOneWidget);
+            expect(tester.getSize(footerBand).width, 390);
+            expect(tester.getBottomLeft(footerBand).dy, 844);
+            if (entry.key == '/chats/ch-03') {
+              expect(tester.getTopLeft(footerBand).dy, 766);
+            }
+          } else {
+            expect(footerBand, findsNothing);
+          }
         }
         expect(find.text('Opens pop-ups (prototype note)'), findsNothing);
         expect(
@@ -144,8 +169,24 @@ void main() {
       expect(find.text('Sofia, 25'), findsOneWidget);
       await tester.tap(find.text('Reply queue'));
       await tester.pumpAndSettle();
-      expect(find.text('Chats'), findsWidgets);
-      expect(find.text('You: See you at the market!'), findsNothing);
+      expect(find.text('Reply queue: 6 of 8'), findsOneWidget);
+      expect(find.text('Ava, 27'), findsNothing);
+
+      router.go('/chats/ch-20');
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Weekend hikes');
+      await tester.tap(find.text('Group chat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Weekend hikes · 3 members'), findsOneWidget);
+
+      router.go('/communities/cm-01');
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'books');
+      await tester.pumpAndSettle();
+      expect(find.text('Melbourne Hikers'), findsNothing);
+      await tester.tap(find.text('Inner North Book Club'));
+      await tester.pumpAndSettle();
+      expect(find.text('380 members · Host: Noah'), findsOneWidget);
 
       for (final path in [
         '/discover/ds-09',

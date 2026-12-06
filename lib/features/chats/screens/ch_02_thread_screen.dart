@@ -177,14 +177,17 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: ListView(
+          shrinkWrap: true,
           children: [
             for (final (label, route) in [
               ('Match options', '/chats/ch-06?profile=$id'),
               ('Conversation settings', '/chats/ch-10?profile=$id'),
               ('Chaperone', '/chats/ch-05'),
               ('Group call', '/chats/ch-09'),
+              ('Chat export', '/chats/ch-18'),
+              ('New group chat', '/chats/ch-20'),
+              ('Team inbox', '/chats/ch-16'),
             ])
               ListTile(
                 title: Text(label),
@@ -205,12 +208,16 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
     final initial = repo.contactMessages[id] ?? const [];
     final sent = ref.watch(localMessagesProvider)[id] ?? const [];
     final open = ref.watch(openToMeetingProvider).contains(id);
+    final theme = ref.watch(chatThemesProvider)[id];
+    final outgoingColor = theme == null || theme == 'Rose'
+        ? null
+        : chatPalette[theme];
     const openerIdeas = [
       'What’s the best thing you ate this week?',
       'Which Melbourne market should I try next?',
     ];
 
-    return DiscoverPage(
+    return ChatPage(
       title: 'Chat',
       body: Column(
         spacing: 14,
@@ -233,6 +240,7 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
                     ChatBubble(
                       text: message.text,
                       mine: message.fromCurrentUser,
+                      outgoingColor: outgoingColor,
                     ),
                   for (final message in sent)
                     ChatBubble(
@@ -240,6 +248,7 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
                       mine: true,
                       image: message.image,
                       viewOnce: message.viewOnce,
+                      outgoingColor: outgoingColor,
                     ),
                 ],
               ),

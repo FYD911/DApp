@@ -22,7 +22,7 @@ class Ch13WarningScreen extends ConsumerWidget {
         .discoverProfile(profileId)
         .person
         .id;
-    return DiscoverPage(
+    return ChatPage(
       title: 'Protective warning',
       body: Column(
         spacing: 14,
@@ -34,6 +34,7 @@ class Ch13WarningScreen extends ConsumerWidget {
             subtitle: 'It asks for money or moves you to another app.',
           ),
           const DesignPanel(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
             child: Text(
               r'"Can you send me $200 for a ticket to see you?"',
               style: TextStyle(fontSize: 15, height: 1.5, letterSpacing: 0),

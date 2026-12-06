@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
@@ -45,7 +44,7 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
       ),
       (
         muted ? 'Unmute' : 'Mute',
-        Icons.notifications_off_outlined,
+        Icons.notifications_none,
         () {
           ref
               .read(mutedChatsProvider.notifier)
@@ -54,8 +53,8 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
               );
         },
       ),
-      ('Unmatch', Icons.heart_broken_outlined, () => remove('Unmatch')),
-      ('Block', Icons.block, () => remove('Block')),
+      ('Unmatch', Icons.close, () => remove('Unmatch')),
+      ('Block', Icons.lock_outline, () => remove('Block')),
       (
         'Report',
         Icons.flag_outlined,
@@ -63,7 +62,7 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
       ),
     ];
 
-    return DiscoverPage(
+    return ChatPage(
       title: 'Match options',
       body: Column(
         spacing: 14,
@@ -99,13 +98,13 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
                   title: label,
                   subtitle: '',
                   leading: ChatActionIcon(icon),
+                  minHeight: 62,
                   onTap: action,
                 ),
             ],
           ),
         ],
       ),
-      footerColor: AppColors.surface,
       footer: AppButton('Unmatch confirm', onPressed: () => remove('Unmatch')),
     );
   }

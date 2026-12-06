@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_widgets.dart';
 
 class Ch05ChaperoneScreen extends StatefulWidget {
@@ -22,7 +20,7 @@ class _Ch05ChaperoneScreenState extends State<Ch05ChaperoneScreen> {
     final status = name == null
         ? 'Chaperone is off.'
         : 'Chaperone on: $name can read this chat until 20 Dec.';
-    return DiscoverPage(
+    return ChatPage(
       title: 'Chaperone',
       body: Column(
         spacing: 14,
@@ -71,7 +69,6 @@ class _Ch05ChaperoneScreenState extends State<Ch05ChaperoneScreen> {
           ),
         ],
       ),
-      footerColor: AppColors.surface,
       footer: AppButton(
         'Chaperone view',
         onPressed: () => showChatNotice(context, 'Chaperone view', status),

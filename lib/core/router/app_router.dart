@@ -28,6 +28,18 @@ import '../../features/chats/screens/ch_12_coach_screen.dart';
 import '../../features/chats/screens/ch_13_warning_screen.dart';
 import '../../features/chats/screens/ch_14_search_screen.dart';
 import '../../features/chats/screens/ch_15_archive_screen.dart';
+import '../../features/chats/screens/ch_16_team_inbox_screen.dart';
+import '../../features/chats/screens/ch_17_unmatched_screen.dart';
+import '../../features/chats/screens/ch_18_export_screen.dart';
+import '../../features/chats/screens/ch_19_theme_screen.dart';
+import '../../features/chats/screens/ch_20_new_group_screen.dart';
+import '../../features/chats/screens/ch_21_reply_queue_screen.dart';
+import '../../features/communities/screens/cm_01_home_screen.dart';
+import '../../features/communities/screens/cm_02_group_screen.dart';
+import '../../features/communities/screens/cm_03_composer_screen.dart';
+import '../../features/communities/screens/cm_04_stories_screen.dart';
+import '../../features/communities/screens/cm_05_group_chat_screen.dart';
+import '../../features/communities/screens/cm_06_voice_screen.dart';
 import '../../features/discover/discover_widgets.dart';
 import '../../features/discover/main_tab_page.dart';
 import '../../features/discover/screens/ds_01_discover_screen.dart';
@@ -401,6 +413,59 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/chats/ch-15',
             builder: (_, _) => const Ch15ArchiveScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-16',
+            builder: (_, _) => const Ch16TeamInboxScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-17',
+            builder: (_, _) => const Ch17UnmatchedScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-18',
+            builder: (_, _) => const Ch18ExportScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-19',
+            builder: (_, state) => Ch19ThemeScreen(
+              profileId: state.uri.queryParameters['profile'],
+            ),
+          ),
+          GoRoute(
+            path: '/chats/ch-20',
+            builder: (_, _) => const Ch20NewGroupScreen(),
+          ),
+          GoRoute(
+            path: '/chats/ch-21',
+            builder: (_, _) => const Ch21ReplyQueueScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-01',
+            builder: (_, _) => const Cm01HomeScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-02',
+            builder: (_, state) => Cm02GroupScreen(
+              group:
+                  int.tryParse(state.uri.queryParameters['group'] ?? '') ?? 0,
+            ),
+          ),
+          GoRoute(
+            path: '/communities/cm-03',
+            builder: (_, _) => const Cm03ComposerScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-04',
+            builder: (_, _) => const Cm04StoriesScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-05',
+            builder: (_, _) => const Cm05GroupChatScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-06',
+            builder: (_, _) => const Cm06VoiceScreen(),
           ),
           for (final tab in [MainTab.coaching, MainTab.plans, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

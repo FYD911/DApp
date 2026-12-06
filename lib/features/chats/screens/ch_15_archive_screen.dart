@@ -7,7 +7,6 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/contacts_data.dart';
 import '../../../data/repositories/mock_repository.dart';
-import '../../discover/discover_widgets.dart';
 import '../chat_session.dart';
 import '../chat_widgets.dart';
 
@@ -23,7 +22,7 @@ class Ch15ArchiveScreen extends ConsumerWidget {
     };
     final removed = ref.watch(removedChatsProvider);
     final visible = archived.where((id) => !removed.contains(id));
-    return DiscoverPage(
+    return ChatPage(
       title: 'Archived chats',
       body: Column(
         spacing: 14,
@@ -60,7 +59,7 @@ class Ch15ArchiveScreen extends ConsumerWidget {
       ),
       footer: AppButton(
         'Reply queue',
-        onPressed: () => context.go('${MainTab.chats.path}?queue=1'),
+        onPressed: () => context.push('/chats/ch-21'),
       ),
     );
   }

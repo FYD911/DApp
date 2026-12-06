@@ -551,22 +551,33 @@ class DesignPanel extends StatelessWidget {
 }
 
 class DesignPill extends StatelessWidget {
-  const DesignPill(this.label, {this.onPressed, this.selected, super.key});
+  const DesignPill(
+    this.label, {
+    this.onPressed,
+    this.selected,
+    this.accentSelection = true,
+    super.key,
+  });
   final String label;
   final VoidCallback? onPressed;
   final bool? selected;
+  final bool accentSelection;
 
   @override
   Widget build(BuildContext context) => Semantics(
     selected: selected,
     button: onPressed != null,
     child: Material(
-      color: AppColors.surface,
+      color: selected == true && !accentSelection
+          ? AppColors.dark
+          : AppColors.surface,
       shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: Ink(
         decoration: ShapeDecoration(
-          gradient: selected == true ? AppColors.actionGradient : null,
+          gradient: selected == true && accentSelection
+              ? AppColors.actionGradient
+              : null,
           shape: const StadiumBorder(),
         ),
         child: InkWell(

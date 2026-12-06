@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/repositories/mock_repository.dart';
 import '../../discover/discover_widgets.dart';
+import '../chat_widgets.dart';
 
 class Ch03CallScreen extends ConsumerStatefulWidget {
   const Ch03CallScreen({this.profileId, super.key});
@@ -53,7 +54,7 @@ class _Ch03CallScreenState extends ConsumerState<Ch03CallScreen> {
         .name;
     final minutes = (_elapsed ~/ 60).toString().padLeft(2, '0');
     final seconds = (_elapsed % 60).toString().padLeft(2, '0');
-    return DiscoverPage(
+    return ChatPage(
       title: 'Call',
       body: Padding(
         padding: const EdgeInsets.only(top: 40),
@@ -151,7 +152,7 @@ class _CallButton extends StatelessWidget {
       gradient: end ? AppColors.actionGradient : null,
       color: end
           ? null
-          : (active ? AppColors.surfaceStrong : AppColors.surface),
+          : (active ? const Color(0x40ffffff) : const Color(0x2effffff)),
     ),
     child: IconButton(
       tooltip: label,

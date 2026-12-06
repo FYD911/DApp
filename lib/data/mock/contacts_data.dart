@@ -87,3 +87,14 @@ const demoCoachIdeas = {
     'The last message suggested coffee this weekend.',
   ],
 };
+
+const demoUnmatchedChats = {
+  'person-3': 'Unmatched 4 days ago',
+  'ethan': 'Unmatched 2 weeks ago',
+};
+
+const demoReplyQueue = [
+  ('person-0', 'Waiting 2 days', 'Reply'),
+  ('person-5', 'Waiting 4 days', 'Reply'),
+  ('person-6', 'Waiting 6 days', 'End'),
+];

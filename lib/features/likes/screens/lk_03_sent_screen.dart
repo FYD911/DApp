@@ -73,8 +73,8 @@ class Lk03SentScreen extends ConsumerWidget {
                     return DesignRow(
                       title: profile.nameAndAge,
                       subtitle: entry.value.$1,
-                      minHeight: entry.key == 'person-5' ? 80 : 64,
-                      verticalPadding: 8,
+                      minHeight: entry.key == 'person-5' ? 75 : 64,
+                      verticalPadding: entry.key == 'person-5' ? 6 : 8,
                       leading: DiscoverInitial(profile.person.name[0]),
                       trailing: DesignCopy(
                         state.roseRecipient == entry.key
