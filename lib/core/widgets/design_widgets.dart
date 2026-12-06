@@ -298,7 +298,7 @@ class DesignRow extends StatelessWidget {
         constraints: BoxConstraints(minHeight: minHeight),
         padding: EdgeInsets.symmetric(
           horizontal: 14,
-          vertical: verticalPadding,
+          vertical: subtitle.isEmpty ? verticalPadding : verticalPadding - .5,
         ),
         child: Row(
           spacing: 12,
@@ -320,8 +320,14 @@ class DesignRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTheme.cardTitle),
-                  if (subtitle.isNotEmpty) DesignCopy(subtitle, size: 13),
+                  Text(
+                    title,
+                    style: subtitle.isEmpty
+                        ? AppTheme.cardTitle
+                        : AppTheme.cardTitle.copyWith(height: 1.4),
+                  ),
+                  if (subtitle.isNotEmpty)
+                    DesignCopy(subtitle, size: 13, height: 1.5),
                 ],
               ),
             ),
@@ -556,27 +562,34 @@ class DesignPill extends StatelessWidget {
     this.onPressed,
     this.selected,
     this.accentSelection = true,
+    this.primary = false,
+    this.transparent = false,
     super.key,
   });
   final String label;
   final VoidCallback? onPressed;
   final bool? selected;
   final bool accentSelection;
+  final bool primary;
+  final bool transparent;
 
   @override
   Widget build(BuildContext context) => Semantics(
     selected: selected,
     button: onPressed != null,
     child: Material(
-      color: AppColors.surface,
+      color: transparent
+          ? Colors.transparent
+          : selected == true && !accentSelection
+          ? const Color(0xff1d0a17)
+          : AppColors.surface,
       shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: Ink(
         decoration: ShapeDecoration(
-          gradient: selected == true && accentSelection
+          gradient: primary || (selected == true && accentSelection)
               ? AppColors.actionGradient
               : null,
-          color: selected == true && !accentSelection ? AppColors.dark : null,
           shape: const StadiumBorder(),
         ),
         child: InkWell(
@@ -665,7 +678,9 @@ class DesignSwitch extends StatelessWidget {
     required this.enabled,
     this.locked = false,
     this.greyOff = false,
+    this.darkOnKnob = false,
   });
+  final bool darkOnKnob;
   final bool greyOff;
   final bool locked;
   final bool enabled;
@@ -695,6 +710,8 @@ class DesignSwitch extends StatelessWidget {
         radius: 10,
         backgroundColor: locked || (greyOff && !enabled)
             ? const Color(0xff998992)
+            : enabled && darkOnKnob
+            ? AppColors.wine
             : AppColors.text,
       ),
     ),
@@ -707,16 +724,20 @@ class DesignProgress extends StatelessWidget {
     this.detail,
     this.fraction, {
     this.labelHeight,
+    this.labelSize = 13,
+    this.headerGap = 6,
     super.key,
   });
   final String label;
   final String detail;
   final double fraction;
   final double? labelHeight;
+  final double labelSize;
+  final double headerGap;
 
   @override
   Widget build(BuildContext context) => Column(
-    spacing: 6,
+    spacing: headerGap,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Row(
@@ -730,7 +751,7 @@ class DesignProgress extends StatelessWidget {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: labelSize,
                   height: labelHeight,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0,

@@ -13,7 +13,7 @@ class St10DiscoveryScreen extends StatelessWidget {
       children: [
         const DesignHeading('Discovery'),
         const ScreenColumn(
-          gap: 8,
+          gap: 10,
           children: [
             SettingsToggle('Mutual Pick', initial: true),
             SettingsToggle('Slow Mode', subtitle: '3 a day', initial: false),

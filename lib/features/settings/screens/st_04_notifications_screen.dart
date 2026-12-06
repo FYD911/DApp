@@ -13,22 +13,25 @@ class St04NotificationsScreen extends StatelessWidget {
       children: [
         const DesignHeading('Notifications'),
         const ScreenColumn(
-          gap: 8,
+          gap: 10,
           children: [
-            SettingsToggle('New matches', initial: true),
+            SettingsToggle('New matches', darkOnKnob: true, initial: true),
             SettingsToggle(
               'Messages',
+              darkOnKnob: true,
               initial: true,
               preference: 'notification.messages',
             ),
             SettingsToggle(
               'Likes',
+              darkOnKnob: true,
               initial: true,
               preference: 'notification.likes',
             ),
-            SettingsToggle('Daily digest', initial: false),
+            SettingsToggle('Daily digest', darkOnKnob: true, initial: false),
             SettingsToggle(
               'Email',
+              darkOnKnob: true,
               initial: false,
               preference: 'notification.email',
             ),

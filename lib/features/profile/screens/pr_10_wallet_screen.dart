@@ -15,6 +15,7 @@ class Pr10WalletScreen extends ConsumerWidget {
     final credits = ref.watch(profileCreditsProvider);
     final auto = ref.watch(profileAutoTopUpProvider);
     return ProfilePage(
+      stackedFooter: true,
       title: 'Wallet',
       body: ScreenColumn(
         children: [

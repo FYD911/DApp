@@ -32,7 +32,11 @@ class St09ContactExclusionScreen extends ConsumerWidget {
         ScreenColumn(
           gap: 8,
           children: [
-            const SettingsToggle('Hide from my contacts', initial: false),
+            const SettingsToggle(
+              'Hide from my contacts',
+              darkOnKnob: true,
+              initial: false,
+            ),
             DesignRow(
               title: 'Block a phone number',
               subtitle: '',

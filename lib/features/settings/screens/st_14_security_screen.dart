@@ -13,7 +13,7 @@ class St14SecurityScreen extends StatelessWidget {
       children: [
         const DesignHeading('Login and security'),
         const ScreenColumn(
-          gap: 8,
+          gap: 10,
           children: [
             SettingsDemoRow(
               'Passkeys',

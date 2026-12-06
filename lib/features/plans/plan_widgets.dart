@@ -13,6 +13,7 @@ class PlansPage extends DiscoverPage {
     super.footer,
     super.topLevel,
     super.headerTopPadding,
+    super.stackedFooter,
     super.footerBand = true,
     super.key,
   }) : super(footerLift: 2);
@@ -172,11 +173,13 @@ class PlanChoices extends StatelessWidget {
     this.options, {
     required this.selected,
     required this.onSelect,
+    this.primaryChoice,
     super.key,
   });
   final List<String> options;
   final Set<String> selected;
   final ValueChanged<String> onSelect;
+  final String? primaryChoice;
 
   @override
   Widget build(BuildContext context) => Wrap(
@@ -188,6 +191,7 @@ class PlanChoices extends StatelessWidget {
           item,
           selected: selected.contains(item),
           accentSelection: false,
+          primary: item == primaryChoice,
           onPressed: () => onSelect(item),
         ),
     ],

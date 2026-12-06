@@ -78,13 +78,16 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
               ),
           ],
         ),
-        PlanChoices(
-          const ['Morning', 'Afternoon', 'Evening'],
-          selected: _dayParts,
-          onSelect: (value) => _toggle(_dayParts, value),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: PlanChoices(
+            const ['Morning', 'Afternoon', 'Evening'],
+            selected: _dayParts,
+            onSelect: (value) => _toggle(_dayParts, value),
+          ),
         ),
         ScreenColumn(
-          gap: 8,
+          gap: 14,
           children: [
             const DesignSectionLabel('Areas'),
             PlanChoices(
@@ -95,7 +98,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
           ],
         ),
         ScreenColumn(
-          gap: 8,
+          gap: 14,
           children: [
             const DesignSectionLabel('Date type'),
             PlanChoices(

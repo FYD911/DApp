@@ -52,6 +52,7 @@ class _Pl26SquadDiscoveryScreenState
           ),
           PlanChoices(
             const ['Pass', 'Like', 'Super like'],
+            primaryChoice: 'Like',
             selected: {if (_action != null) _action!},
             onSelect: (value) => setState(() => _action = value),
           ),

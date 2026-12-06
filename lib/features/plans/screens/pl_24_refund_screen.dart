@@ -26,12 +26,13 @@ class _Pl24RefundScreenState extends ConsumerState<Pl24RefundScreen> {
           subtitle: r'Thu 12 Dec · A$[PRICE]',
         ),
         const DesignNotice(
-          'device-done',
+          'plan-check',
           'More than 24 hours before: refunded automatically.',
         ),
         const PlanTimeline(
           steps: [('Requested', 'Today'), ('Refund on its way', '3 to 5 days')],
           completed: 1,
+          stepPadding: 8,
         ),
       ],
     ),

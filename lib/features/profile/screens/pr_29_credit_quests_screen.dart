@@ -17,7 +17,7 @@ class Pr29CreditQuestsScreen extends ConsumerWidget {
         children: [
           const DesignHeading('Credit quests'),
           ScreenColumn(
-            gap: 8,
+            gap: 10,
             children: [
               DesignRow(
                 title: 'Add a voice story',

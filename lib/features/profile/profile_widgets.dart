@@ -14,6 +14,7 @@ class ProfilePage extends DiscoverPage {
     super.footer,
     super.topLevel,
     super.headerTopPadding,
+    super.stackedFooter,
     super.footerBand,
     super.footerLift = 2,
     super.key,

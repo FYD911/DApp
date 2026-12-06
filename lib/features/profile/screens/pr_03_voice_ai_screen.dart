@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
@@ -15,7 +14,6 @@ class Pr03VoiceAiScreen extends ConsumerStatefulWidget {
 }
 
 class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
-  bool _playing = false;
   @override
   Widget build(BuildContext context) {
     final hasVoice = ref.watch(profileVoiceProvider);
@@ -25,31 +23,22 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
         children: [
           const DesignHeading('Voice and AI'),
           if (hasVoice)
-            DesignPanel(
+            const DesignPanel(
+              strong: true,
               child: Row(
-                spacing: 12,
+                spacing: 10,
                 children: [
-                  IconButton(
-                    tooltip: _playing
-                        ? 'Pause demo preview'
-                        : 'Play demo preview',
-                    icon: Icon(
-                      _playing
-                          ? Icons.pause_circle_outline
-                          : Icons.play_circle_outline,
-                      color: AppColors.hot,
-                    ),
-                    onPressed: () => setState(() => _playing = !_playing),
-                  ),
-                  const Expanded(
-                    child: ScreenColumn(
-                      gap: 2,
-                      children: [
-                        Text('My voice intro'),
-                        DesignCopy('0:28', size: 13),
-                      ],
+                  DesignIcon('voice-microphone-pink', 20),
+                  Expanded(
+                    child: Text(
+                      'My voice intro',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0,
+                      ),
                     ),
                   ),
+                  DesignCopy('0:28', size: 13),
                 ],
               ),
             ),
@@ -59,7 +48,6 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
               DesignRow(
                 title: hasVoice ? 'Record again' : 'Record voice intro',
                 subtitle: '',
-                icon: 'voice-microphone',
                 onTap: () async {
                   if (await confirmChatAction(
                         context,
@@ -69,7 +57,6 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
                       ) &&
                       mounted) {
                     ref.read(profileVoiceProvider.notifier).state = true;
-                    setState(() => _playing = false);
                   }
                 },
               ),
@@ -105,7 +92,6 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
                         ) &&
                         mounted) {
                       ref.read(profileVoiceProvider.notifier).state = false;
-                      setState(() => _playing = false);
                     }
                   },
                 ),

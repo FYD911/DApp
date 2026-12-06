@@ -22,7 +22,7 @@ class _Pl27SquadInviteScreenState extends State<Pl27SquadInviteScreen> {
     body: ScreenColumn(
       children: [
         ChatHero(
-          icon: 'communities',
+          icon: 'recovery-phone',
           title: _joined ? 'Joined Brunch club' : 'Join Brunch club?',
           subtitle: 'Mia invited you to her squad of 4.',
         ),

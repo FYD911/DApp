@@ -71,6 +71,7 @@ class ChatToggle extends StatelessWidget {
     required this.onChanged,
     this.subtitle = '',
     this.greyOff = false,
+    this.darkOnKnob = false,
     this.verticalPadding = 10,
     this.minHeight = 56,
     super.key,
@@ -80,6 +81,7 @@ class ChatToggle extends StatelessWidget {
   final String subtitle;
   final bool value;
   final bool greyOff;
+  final bool darkOnKnob;
   final double verticalPadding;
   final double minHeight;
   final ValueChanged<bool> onChanged;
@@ -90,7 +92,11 @@ class ChatToggle extends StatelessWidget {
     child: DesignRow(
       title: label,
       subtitle: subtitle,
-      trailing: DesignSwitch(enabled: value, greyOff: greyOff),
+      trailing: DesignSwitch(
+        enabled: value,
+        greyOff: greyOff,
+        darkOnKnob: darkOnKnob,
+      ),
       verticalPadding: verticalPadding,
       minHeight: minHeight,
       onTap: () => onChanged(!value),

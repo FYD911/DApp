@@ -37,6 +37,8 @@ class MainTabShell extends StatelessWidget {
             location.startsWith('/communities/') ||
             location.startsWith('/plans/') ||
             location == '/profile/pr-27' ||
+            location == '/profile/pr-10' ||
+            location == '/profile/pr-16' ||
             location == '/settings/st-02' ||
             location == '/settings/st-03');
     return Scaffold(
@@ -160,6 +162,7 @@ class DiscoverPage extends StatelessWidget {
     this.footer,
     this.footerBand = false,
     this.footerLift = 0,
+    this.stackedFooter = false,
     this.topLevel = false,
     this.headerTopPadding = 24,
     this.hasHeroIcon = false,
@@ -173,6 +176,7 @@ class DiscoverPage extends StatelessWidget {
   final Widget? footer;
   final bool footerBand;
   final double footerLift;
+  final bool stackedFooter;
   final bool topLevel;
   final double headerTopPadding;
   final bool hasHeroIcon;
@@ -226,7 +230,7 @@ class DiscoverPage extends StatelessWidget {
         ),
       ),
       if (footer != null)
-        if (footerBand)
+        if (footerBand || stackedFooter)
           ColoredBox(
             color: AppColors.dark,
             child: Padding(
@@ -239,12 +243,14 @@ class DiscoverPage extends StatelessWidget {
                   child: Align(
                     heightFactor: 1,
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        9 - footerLift,
-                        20,
-                        9 + footerLift,
-                      ),
+                      padding: stackedFooter
+                          ? const EdgeInsets.fromLTRB(20, 12, 20, 22)
+                          : EdgeInsets.fromLTRB(
+                              20,
+                              9 - footerLift,
+                              20,
+                              9 + footerLift,
+                            ),
                       child: footer!,
                     ),
                   ),

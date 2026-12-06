@@ -35,6 +35,7 @@ class _Pr24VideoPromptsScreenState
             children: [
               DesignPill(
                 _trim ?? 'Trim',
+                primary: true,
                 onPressed: () async {
                   final length = await pickProfileValue(
                     context,

@@ -196,6 +196,8 @@ void main() {
           if (entry.key.startsWith('/chats/') ||
               entry.key.startsWith('/communities/') ||
               entry.key == '/profile/pr-27' ||
+              entry.key == '/profile/pr-10' ||
+              entry.key == '/profile/pr-16' ||
               entry.key == '/settings/st-02' ||
               entry.key == '/settings/st-03' ||
               (entry.key.startsWith('/plans/') &&

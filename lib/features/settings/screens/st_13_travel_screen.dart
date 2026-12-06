@@ -19,7 +19,7 @@ class St13TravelScreen extends ConsumerWidget {
         children: [
           const DesignHeading('Travel'),
           ScreenColumn(
-            gap: 8,
+            gap: 10,
             children: [
               DesignRow(
                 title: 'Browse in $selected',

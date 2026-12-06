@@ -19,7 +19,7 @@ class St18AppLockScreen extends ConsumerWidget {
           title: 'App lock',
           subtitle: 'Ask for Face ID when the app opens.',
         ),
-        SettingsToggle('Lock with Face ID', initial: true),
+        SettingsToggle('Lock with Face ID', darkOnKnob: true, initial: true),
       ],
     ),
     footer: AppButton(

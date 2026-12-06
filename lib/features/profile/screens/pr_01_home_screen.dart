@@ -12,7 +12,7 @@ class Pr01HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => ProfilePage(
     title: 'Profile',
     topLevel: true,
-    headerTopPadding: 14,
+    headerTopPadding: 17,
     body: ScreenColumn(
       children: [
         const Row(
@@ -27,7 +27,7 @@ class Pr01HomeScreen extends StatelessWidget {
                   Row(
                     spacing: 6,
                     children: [
-                      DesignIcon('space-verified', 16),
+                      DesignIcon('plan-check', 14),
                       Text(
                         'Verified',
                         style: TextStyle(
@@ -45,10 +45,10 @@ class Pr01HomeScreen extends StatelessWidget {
         ),
         const DesignPanel(
           strong: true,
-          child: DesignProgress('Profile strength', '82%', .82),
+          child: DesignProgress('Profile strength', '82%', .82, labelSize: 18),
         ),
         ScreenColumn(
-          gap: 8,
+          gap: 10,
           children: [
             for (final (title, detail, route) in const [
               ('Edit Dating card', 'Photos, prompts, bio', '/profile/pr-02'),

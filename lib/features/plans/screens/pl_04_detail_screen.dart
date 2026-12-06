@@ -15,6 +15,7 @@ class Pl04DetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final time = planTimes[ref.watch(proposedTimeProvider)];
     return PlansPage(
+      stackedFooter: true,
       title: 'Plan detail',
       body: ScreenColumn(
         children: [
@@ -32,6 +33,7 @@ class Pl04DetailScreen extends ConsumerWidget {
             gap: 8,
             children: [
               DesignRow(
+                minHeight: 70,
                 verticalPadding: 8,
                 title: time.$1,
                 subtitle: 'Added to calendar',
@@ -43,6 +45,7 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
+                minHeight: 70,
                 verticalPadding: 8,
                 title: time.$2,
                 subtitle: time.$4,
@@ -50,6 +53,7 @@ class Pl04DetailScreen extends ConsumerWidget {
                 onTap: () => showChatNotice(context, time.$2, time.$4),
               ),
               DesignRow(
+                minHeight: 70,
                 verticalPadding: 8,
                 title: 'Reminders',
                 subtitle: '24 h and 2 h before',
@@ -61,6 +65,7 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
+                minHeight: 70,
                 verticalPadding: 8,
                 title: 'Share my date',
                 subtitle: 'With Mum',

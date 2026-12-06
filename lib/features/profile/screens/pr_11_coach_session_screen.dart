@@ -40,6 +40,7 @@ class _Pr11CoachSessionScreenState
                         DesignPill(
                           answer,
                           selected: _feedback[tip] == answer,
+                          primary: answer == 'Accept',
                           onPressed: () =>
                               setState(() => _feedback[tip] = answer),
                         ),

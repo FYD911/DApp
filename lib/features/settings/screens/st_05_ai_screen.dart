@@ -15,9 +15,14 @@ class St05AiScreen extends StatelessWidget {
         const ScreenColumn(
           gap: 8,
           children: [
-            SettingsToggle('AI help in profile', initial: true),
+            SettingsToggle(
+              'AI help in profile',
+              darkOnKnob: true,
+              initial: true,
+            ),
             SettingsToggle(
               'AI coach in chats',
+              darkOnKnob: true,
               subtitle: 'Only when you open it',
               initial: true,
             ),

@@ -8,13 +8,14 @@ class St02PrivacyScreen extends StatelessWidget {
   const St02PrivacyScreen({super.key});
   @override
   Widget build(BuildContext context) => SettingsPage(
+    stackedFooter: true,
     title: "Privacy and visibility",
     footerBand: true,
     body: ScreenColumn(
       children: [
         const DesignHeading('Privacy'),
         const ScreenColumn(
-          gap: 8,
+          gap: 10,
           children: [
             SettingsChoice('Who can message me', 'Verified people', [
               'Verified people',

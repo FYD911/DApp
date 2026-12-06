@@ -24,6 +24,7 @@ class _Pr16SharingScreenState extends State<Pr16SharingScreen> {
 
   @override
   Widget build(BuildContext context) => ProfilePage(
+    stackedFooter: true,
     title: "Profile link and sharing",
     body: ScreenColumn(
       children: [

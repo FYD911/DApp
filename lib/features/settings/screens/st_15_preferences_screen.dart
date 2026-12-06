@@ -16,9 +16,24 @@ class St15PreferencesScreen extends StatelessWidget {
           gap: 8,
           children: [
             SettingsChoice('Theme', 'System', ['System', 'Dark', 'Light']),
-            SettingsToggle('Autoplay videos', initial: false, greyOff: true),
-            SettingsToggle('Data saver', initial: false, greyOff: true),
-            SettingsToggle('Haptics', initial: true, greyOff: true),
+            SettingsToggle(
+              'Autoplay videos',
+              darkOnKnob: true,
+              initial: false,
+              greyOff: true,
+            ),
+            SettingsToggle(
+              'Data saver',
+              darkOnKnob: true,
+              initial: false,
+              greyOff: true,
+            ),
+            SettingsToggle(
+              'Haptics',
+              darkOnKnob: true,
+              initial: true,
+              greyOff: true,
+            ),
             SettingsChoice('Units', 'cm, km', ['cm, km', 'ft, mi']),
           ],
         ),

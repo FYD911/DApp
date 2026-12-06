@@ -39,13 +39,14 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
   Widget build(BuildContext context) {
     final zones = ref.watch(settingsZonesProvider);
     return SettingsPage(
+      stackedFooter: true,
       title: 'Zones',
       footerBand: true,
       body: ScreenColumn(
         children: [
           const DesignHeading('Zones'),
           ScreenColumn(
-            gap: 8,
+            gap: 10,
             children: [
               for (final entry in zones.entries)
                 DesignRow(

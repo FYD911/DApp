@@ -39,8 +39,12 @@ class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
                 borderRadius: BorderRadius.circular(20),
                 onTap: () => context.push(route),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 92),
+                  constraints: const BoxConstraints(minHeight: 83),
                   child: DesignPanel(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 13,
+                    ),
                     child: ScreenColumn(
                       gap: 10,
                       children: [

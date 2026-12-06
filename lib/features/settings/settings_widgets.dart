@@ -15,6 +15,7 @@ class SettingsPage extends DiscoverPage {
     required super.title,
     required super.body,
     super.footer,
+    super.stackedFooter,
     super.footerBand,
     super.footerLift = 2,
     super.key,
@@ -40,6 +41,7 @@ class SettingsToggle extends ConsumerWidget {
     this.subtitle = '',
     this.preference,
     this.greyOff = false,
+    this.darkOnKnob = false,
     super.key,
   });
 
@@ -47,6 +49,7 @@ class SettingsToggle extends ConsumerWidget {
   final String? preference;
   final bool initial;
   final bool greyOff;
+  final bool darkOnKnob;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,6 +58,7 @@ class SettingsToggle extends ConsumerWidget {
       label,
       subtitle: subtitle,
       greyOff: greyOff,
+      darkOnKnob: darkOnKnob,
       value: ref.watch(settingsToggleProvider)[key] ?? initial,
       onChanged: (value) => ref
           .read(settingsToggleProvider.notifier)

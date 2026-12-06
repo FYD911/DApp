@@ -57,7 +57,7 @@ class _Pr02ZoneEditorScreenState extends ConsumerState<Pr02ZoneEditorScreen> {
             ],
           ),
           ScreenColumn(
-            gap: 8,
+            gap: 10,
             children: [
               for (final (label, fallback) in const [
                 ('About me', 'Weekend market regular…'),

@@ -20,7 +20,7 @@ class Pr13IdentityScreen extends ConsumerWidget {
         children: [
           const DesignHeading('Identity'),
           ScreenColumn(
-            gap: 8,
+            gap: 10,
             children: [
               const ProfileEditableRow(
                 'Gender',

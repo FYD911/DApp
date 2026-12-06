@@ -24,6 +24,7 @@ class Pl18SquadScreen extends StatelessWidget {
               DesignRow(
                 title: '$name, $age',
                 subtitle: status,
+                minHeight: 68,
                 leading: CommunityInitial(name),
               ),
           ],

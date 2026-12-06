@@ -52,7 +52,7 @@ class _Cm11PostDetailScreenState extends State<Cm11PostDetailScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(left: 13),
+              padding: EdgeInsets.only(left: 24),
               child: DesignPanel(
                 child: ScreenColumn(
                   gap: 4,

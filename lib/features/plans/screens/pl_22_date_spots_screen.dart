@@ -46,7 +46,7 @@ class _Pl22DateSpotsScreenState extends State<Pl22DateSpotsScreen> {
               DesignRow(
                 title: place,
                 subtitle: detail,
-                icon: 'discover-distance',
+                icon: 'plan-pin',
                 onTap: () => setState(() => _venue = place),
                 trailing: _venue == place
                     ? const Icon(Icons.check, color: AppColors.hot, size: 18)

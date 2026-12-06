@@ -28,7 +28,11 @@ class St17MutualFriendsScreen extends StatelessWidget {
             ),
           ],
         ),
-        const SettingsToggle('Use my contacts for this', initial: true),
+        const SettingsToggle(
+          'Use my contacts for this',
+          darkOnKnob: true,
+          initial: true,
+        ),
       ],
     ),
     footer: AppButton('Done', onPressed: () => context.go('/profile/pr-01')),
