@@ -1,8 +1,8 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../safety/safety_flow_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 
 Widget marriageProfile(BuildContext context) => FlowForm(
@@ -35,15 +35,9 @@ Widget marriagePhotoPrivacy(BuildContext context) => FlowForm(
     band: true,
     action: 'Photo reveal request received',
     onAction: () async {
-      if (await confirmChatAction(
-            context,
-            'Photo reveal request received',
-            'Preview a timed reveal for you and Ali.',
-            'Continue',
-          ) &&
-          context.mounted) {
+      final result = await openDesignSheet(context, 20);
+      if (context.mounted && result?.confirmed == true)
         context.push('/marriage/mr-11');
-      }
     },
     children: [
       const DesignHeading('Who can see my photos'),
@@ -64,15 +58,9 @@ Widget marriageNextStep(BuildContext context) => FlowForm(
     band: true,
     action: 'Next-step request received',
     onAction: () async {
-      if (await confirmChatAction(
-            context,
-            'Next-step request received',
-            'Preview the family introduction options for this demo.',
-            'Continue',
-          ) &&
-          context.mounted) {
+      final result = await openDesignSheet(context, 18);
+      if (context.mounted && result?.confirmed == true)
         context.push('/marriage/mr-04');
-      }
     },
     children: [
       const DesignHeading('Next step with Ali'),

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -72,7 +73,11 @@ class _Ch05ChaperoneScreenState extends State<Ch05ChaperoneScreen> {
       ),
       footer: AppButton(
         'Chaperone view',
-        onPressed: () => context.push('/family/fg-03'),
+        onPressed: () async {
+          final result = await openDesignSheet(context, 19);
+          if (mounted && result?.confirmed == true)
+            context.push('/family/fg-03');
+        },
       ),
     );
   }

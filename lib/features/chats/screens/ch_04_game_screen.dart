@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -92,14 +93,10 @@ class _Ch04GameScreenState extends State<Ch04GameScreen> {
     footer: AppButton(
       'Game invite',
       onPressed: () async {
-        final invited = await confirmChatAction(
-          context,
-          'Game invite',
-          'Invite Ava to another round?',
-          'Send invite',
-        );
-        if (invited && context.mounted)
-          showChatNotice(context, 'Game invite', 'Invite sent to Ava.');
+        final result = await openDesignSheet(context, 12);
+        if (result?.confirmed == true && context.mounted) {
+          showChatNotice(context, 'Game invite', 'Invite accepted.');
+        }
       },
     ),
   );

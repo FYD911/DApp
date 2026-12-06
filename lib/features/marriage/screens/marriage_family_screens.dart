@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -209,15 +210,9 @@ Widget marriageChaperone(BuildContext context) => FlowForm(
     band: true,
     action: 'Chaperone request received',
     onAction: () async {
-      if (await confirmChatAction(
-            context,
-            'Chaperone request received',
-            'Open the read-only preview. Ali must agree before guest access starts.',
-            'Open preview',
-          ) &&
-          context.mounted) {
+      final result = await openDesignSheet(context, 19);
+      if (context.mounted && result?.confirmed == true)
         context.push('/family/fg-03');
-      }
     },
     children: [
       const DesignHeading('Chaperone'),

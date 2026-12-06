@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -34,7 +35,7 @@ class Pl04DetailScreen extends ConsumerWidget {
             children: [
               DesignRow(
                 minHeight: 62,
-                title: time.$1,
+                title: ref.watch(rescheduledSlotProvider) ?? time.$1,
                 subtitle: 'Added to calendar',
                 icon: 'birth-calendar',
                 onTap: () => showChatNotice(
@@ -81,7 +82,24 @@ class Pl04DetailScreen extends ConsumerWidget {
             minHeight: 52,
             primary: false,
             outlined: true,
-            onPressed: () => context.push('/plans/pl-02'),
+            onPressed: () async {
+              final result = await openDesignSheet(context, 15);
+              if (!context.mounted || result == null) return;
+              if (result.action == 1) {
+                final cancellation = await openDesignSheet(context, 14);
+                if (context.mounted && cancellation?.confirmed == true) {
+                  context.push('/plans/pl-05');
+                }
+              } else if (result.confirmed) {
+                ref.read(rescheduledSlotProvider.notifier).state =
+                    result.choice;
+                showChatNotice(
+                  context,
+                  'New time sent',
+                  'Ava can confirm the new time in this demo.',
+                );
+              }
+            },
           ),
         ],
       ),

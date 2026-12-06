@@ -122,24 +122,12 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
   }
 
   Future<void> _meeting(String id, bool open) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(open ? 'Clear open to meeting?' : 'Open to meeting?'),
-        content: const Text('Save your preference for this demo conversation.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Confirm'),
-          ),
-        ],
-      ),
+    final result = await openDesignSheet(
+      context,
+      13,
+      title: open ? 'Clear open to meeting?' : null,
     );
-    if (mounted && confirmed == true) {
+    if (mounted && result?.confirmed == true) {
       ref
           .read(openToMeetingProvider.notifier)
           .update(

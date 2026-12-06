@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -25,7 +26,11 @@ class Pl11ReservationScreen extends StatelessWidget {
           title: 'Higher Ground, Melbourne',
           subtitle: 'Sat 7 Dec, 11:00 · table for 2',
           minHeight: 64,
-          onTap: () => context.push('/plans/pl-22'),
+          onTap: () async {
+            final result = await openDesignSheet(context, 16);
+            if (context.mounted && result?.confirmed == true)
+              context.push('/venue/vp-01');
+          },
         ),
       ],
     ),

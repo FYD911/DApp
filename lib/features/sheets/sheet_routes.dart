@@ -1,3 +1,4 @@
+import 'sheet_batch_2.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,7 +9,7 @@ import 'sheet_batch_1.dart';
 import 'sheet_navigation.dart';
 import 'sheet_spec.dart';
 
-const _sheets = <int, SheetSpec>{...sheetBatch1};
+const _sheets = <int, SheetSpec>{...sheetBatch1, ...sheetBatch2};
 
 List<GoRoute> designSheetRoutes() => [
   for (final entry in _sheets.entries)

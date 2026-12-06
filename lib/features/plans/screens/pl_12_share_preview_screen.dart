@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -36,7 +37,14 @@ class Pl12SharePreviewScreen extends ConsumerWidget {
           const DesignCopy('Mum does not see your chats or profile.', size: 13),
         ],
       ),
-      footer: AppButton('Done', onPressed: () => context.go(plansHome)),
+      footer: AppButton(
+        'Done',
+        onPressed: () async {
+          final result = await openDesignSheet(context, 17);
+          if (context.mounted && result?.confirmed == true)
+            context.go(plansHome);
+        },
+      ),
     );
   }
 }

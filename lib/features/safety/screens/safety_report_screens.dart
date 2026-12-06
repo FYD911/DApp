@@ -134,7 +134,11 @@ Widget safetyContacts(BuildContext context) => FlowForm(
     title: 'Trusted contacts',
     band: true,
     action: 'Trusted contact picker',
-    onAction: () => context.push('/plans/pl-12'),
+    onAction: () async {
+      final result = await openDesignSheet(context, 17);
+      if (context.mounted && result?.confirmed == true)
+        context.push('/plans/pl-12');
+    },
     children: [
       const DesignHeading('Trusted contacts'),
       flowRows([

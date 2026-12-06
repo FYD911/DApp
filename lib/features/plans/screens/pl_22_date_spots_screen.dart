@@ -1,8 +1,9 @@
+import 'package:go_router/go_router.dart';
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../plan_widgets.dart';
 
 class Pl22DateSpotsScreen extends StatefulWidget {
@@ -58,12 +59,18 @@ class _Pl22DateSpotsScreenState extends State<Pl22DateSpotsScreen> {
     ),
     footer: AppButton(
       'Venue info card',
-      onPressed: () {
+      onPressed: () async {
         final selected = _places[_kind]!.firstWhere(
           (place) => place.$1 == _venue,
           orElse: () => _places[_kind]!.first,
         );
-        showChatNotice(context, selected.$1, selected.$2);
+        final result = await openDesignSheet(
+          context,
+          16,
+          title: selected.$1 == 'Higher Ground' ? null : selected.$1,
+          detail: selected.$1 == 'Higher Ground' ? null : selected.$2,
+        );
+        if (mounted && result?.confirmed == true) context.push('/plans/pl-11');
       },
     ),
   );
