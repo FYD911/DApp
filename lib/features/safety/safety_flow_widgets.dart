@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -20,6 +21,7 @@ class SafetyFlowPage extends DiscoverPage {
          footer: AppButton(action, onPressed: onAction),
          footerBand: band,
          footerBandColor: AppColors.surface,
+         footerBandPadding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
        );
 }
 
@@ -82,9 +84,12 @@ class FlowFormState extends State<FlowForm> {
         height: multiline ? 110 : 52,
         child: TextFormField(
           initialValue: initial,
-          expands: multiline,
+          expands: true,
           minLines: null,
-          maxLines: multiline ? null : 1,
+          maxLines: null,
+          inputFormatters: multiline
+              ? null
+              : [FilteringTextInputFormatter.singleLineFormatter],
           textInputAction: multiline
               ? TextInputAction.newline
               : TextInputAction.done,
@@ -96,18 +101,24 @@ class FlowFormState extends State<FlowForm> {
             fontSize: 16,
             height: 21 / 16,
             fontWeight: FontWeight.w600,
+            color: AppColors.text,
           ),
           decoration: InputDecoration(
             hintText: hint,
+            hintStyle: const TextStyle(
+              fontSize: 16,
+              height: 21 / 16,
+              fontWeight: FontWeight.w600,
+              color: Color(0xffc69ab6),
+            ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: const BorderSide(color: AppColors.outline),
             ),
             isDense: true,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
+            contentPadding: multiline
+                ? const EdgeInsets.fromLTRB(16, 15, 16, 12)
+                : const EdgeInsets.symmetric(horizontal: 16),
           ),
           onChanged: (value) => _text[label] = value,
           onFieldSubmitted: onSubmitted,

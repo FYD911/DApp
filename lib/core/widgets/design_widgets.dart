@@ -557,18 +557,20 @@ class DesignPanel extends StatelessWidget {
     required this.child,
     this.strong = false,
     this.padding = const EdgeInsets.all(16),
+    this.bordered = true,
     super.key,
   });
   final Widget child;
   final bool strong;
   final EdgeInsetsGeometry padding;
+  final bool bordered;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
       color: strong ? AppColors.surfaceStrong : AppColors.surface,
-      border: Border.all(color: AppColors.outline),
+      border: bordered ? Border.all(color: AppColors.outline) : null,
       borderRadius: BorderRadius.circular(20),
     ),
     child: child,

@@ -7,6 +7,7 @@ import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
 import '../../discover/discover_widgets.dart';
 import '../../profile/profile_session.dart';
+import '../../helper/screens/helper_screens.dart';
 import '../../safety/safety_flow_widgets.dart';
 
 Widget marriagePreferences(BuildContext context) => FlowForm(
@@ -53,7 +54,7 @@ Widget marriageHelperInvite(BuildContext context) => FlowForm(
             'Continue',
           ) &&
           context.mounted) {
-        context.push('/marriage/mr-07');
+        context.push('/helper/hp-01');
       }
     },
     children: [
@@ -78,10 +79,8 @@ Widget marriageSuggestions(BuildContext context) => Consumer(
       children: [
         const DesignHeading('Suggestions from Mum'),
         flowRows([
-          for (final (label, suggestion) in const [
-            ('About me', 'Add that you volunteer at the mosque on weekends.'),
-            ('Family', 'Mention your two younger sisters.'),
-          ])
+          for (final MapEntry(key: label, value: suggestion)
+              in ref.watch(helperSuggestionsProvider).entries)
             DesignPanel(
               child: ScreenColumn(
                 gap: 10,
@@ -252,9 +251,10 @@ Widget marriageTimedReveal(BuildContext context) => FlowForm(
             Expanded(
               child: DesignPanel(
                 strong: true,
+                bordered: false,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 13,
+                  horizontal: 10,
+                  vertical: 14,
                 ),
                 child: ScreenColumn(
                   gap: 0,

@@ -1,3 +1,5 @@
+import '../../features/coaching/screens/coaching_week_screens.dart';
+import '../../features/helper/screens/helper_screens.dart';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,7 +138,6 @@ import '../../features/communities/screens/cm_04_stories_screen.dart';
 import '../../features/communities/screens/cm_05_group_chat_screen.dart';
 import '../../features/communities/screens/cm_06_voice_screen.dart';
 import '../../features/discover/discover_widgets.dart';
-import '../../features/discover/main_tab_page.dart';
 import '../../features/discover/screens/ds_01_discover_screen.dart';
 import '../../features/discover/screens/ds_02_mutual_pick_screen.dart';
 import '../../features/discover/screens/ds_03_swipe_screen.dart';
@@ -1044,8 +1045,47 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/family/fg-03',
             builder: (context, _) => familyChaperoneView(context),
           ),
-          for (final tab in [MainTab.coaching])
-            GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
+          GoRoute(path: '/coaching', redirect: (_, _) => coachingHome),
+          GoRoute(
+            path: '/helper/hp-01',
+            builder: (context, _) => helperInvite(context),
+          ),
+          GoRoute(
+            path: '/helper/hp-02',
+            builder: (context, _) => helperEdits(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-01',
+            builder: (context, _) => coachingHub(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-02',
+            builder: (context, _) => coachingRoadmap(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-03',
+            builder: (context, _) => const CoachingValues(),
+          ),
+          GoRoute(
+            path: '/coaching/co-04',
+            builder: (context, _) => coachingQuiz(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-05',
+            builder: (context, _) => coachingReflection(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-06',
+            builder: (context, _) => coachingSkillDeck(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-07',
+            builder: (context, _) => coachingTasks(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-08',
+            builder: (context, _) => coachingPrompts(context),
+          ),
         ],
       ),
       GoRoute(

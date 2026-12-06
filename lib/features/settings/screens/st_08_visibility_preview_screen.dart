@@ -51,21 +51,22 @@ class _St08VisibilityPreviewScreenState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 4,
+                  spacing: 0,
                   children: [
                     const Text(
                       'Zara, 29',
                       style: TextStyle(
-                        fontSize: 30,
+                        fontSize: 26,
+                        height: 33 / 26,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0,
                       ),
                     ),
-                    DesignCopy(
+                    Text(
                       blurred
                           ? 'Photos blurred · first name only'
                           : 'Profile visible',
-                      size: 13,
+                      style: const TextStyle(fontSize: 13, height: 16 / 13),
                     ),
                   ],
                 ),

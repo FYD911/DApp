@@ -12,7 +12,7 @@ enum MainTab {
   discover('Discover', discoverHome, Icons.explore_outlined),
   likes('Likes', '/likes/lk-01', Icons.favorite_border_rounded),
   chats('Chats', '/chats/ch-01', Icons.chat_bubble_outline_rounded),
-  coaching('Coaching', '/coaching', Icons.book_outlined),
+  coaching('Coaching', '/coaching/co-01', Icons.book_outlined),
   plans('Plans', '/plans/pl-01', Icons.calendar_today_outlined),
   profile('Profile', '/profile/pr-01', Icons.person_outline_rounded);
 
@@ -162,6 +162,7 @@ class DiscoverPage extends StatelessWidget {
     this.footer,
     this.footerBand = false,
     this.footerBandColor = AppColors.dark,
+    this.footerBandPadding,
     this.footerLift = 0,
     this.stackedFooter = false,
     this.topLevel = false,
@@ -179,6 +180,7 @@ class DiscoverPage extends StatelessWidget {
   final Widget? footer;
   final bool footerBand;
   final Color footerBandColor;
+  final EdgeInsets? footerBandPadding;
   final double footerLift;
   final bool stackedFooter;
   final bool topLevel;
@@ -216,6 +218,7 @@ class DiscoverPage extends StatelessWidget {
                       'settings' when path != '/settings/st-01' =>
                         '/settings/st-01',
                       'settings' => MainTab.profile.path,
+                      'coaching' => MainTab.coaching.path,
                       'marriage' || 'family' => MainTab.profile.path,
                       'communities' when path != '/communities/cm-01' =>
                         '/communities/cm-01',
@@ -252,14 +255,16 @@ class DiscoverPage extends StatelessWidget {
                   child: Align(
                     heightFactor: 1,
                     child: Padding(
-                      padding: stackedFooter
-                          ? const EdgeInsets.fromLTRB(20, 12, 20, 16)
-                          : EdgeInsets.fromLTRB(
-                              20,
-                              9 - footerLift,
-                              20,
-                              9 + footerLift,
-                            ),
+                      padding:
+                          footerBandPadding ??
+                          (stackedFooter
+                              ? _standardFooterPadding
+                              : EdgeInsets.fromLTRB(
+                                  20,
+                                  9 - footerLift,
+                                  20,
+                                  9 + footerLift,
+                                )),
                       child: footer!,
                     ),
                   ),
@@ -268,13 +273,12 @@ class DiscoverPage extends StatelessWidget {
             ),
           )
         else
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-            child: footer!,
-          ),
+          Padding(padding: _standardFooterPadding, child: footer!),
     ],
   );
 }
+
+const _standardFooterPadding = EdgeInsets.fromLTRB(20, 12, 20, 16);
 
 class _PageWidth extends StatelessWidget {
   const _PageWidth({required this.child, this.maxWidth = 500});
