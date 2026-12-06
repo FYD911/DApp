@@ -1,3 +1,6 @@
+import '../../features/host/screens/host_operations_screens.dart';
+import '../../features/venue/screens/venue_partner_screen.dart';
+import '../../features/notifications/screens/notification_screen.dart';
 import '../../features/coaching/screens/coaching_insight_screens.dart';
 import '../../features/host/screens/host_event_screens.dart';
 import '../../features/coaching/screens/coaching_week_screens.dart';
@@ -1086,6 +1089,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/host/ht-03',
             builder: (context, _) => hostCheckIn(context),
+          ),
+          GoRoute(
+            path: '/host/ht-04',
+            builder: (context, _) => hostModeration(context),
+          ),
+          GoRoute(
+            path: '/host/ht-05',
+            builder: (context, _) => hostVoiceRoom(context),
+          ),
+          GoRoute(
+            path: '/host/ht-06',
+            builder: (context, _) => hostEventChanges(context),
+          ),
+          GoRoute(
+            path: '/host/ht-07',
+            builder: (context, _) => hostPayouts(context),
+          ),
+          GoRoute(
+            path: '/host/ht-08',
+            builder: (context, _) => hostGroupSetup(context),
+          ),
+          GoRoute(
+            path: '/host/ht-09',
+            builder: (context, _) => hostOrganisation(context),
+          ),
+          GoRoute(
+            path: '/host/ht-10',
+            builder: (context, _) => hostRefunds(context),
+          ),
+          GoRoute(
+            path: '/venue/vp-01',
+            builder: (context, _) => const VenuePartnerScreen(updates: false),
+          ),
+          GoRoute(
+            path: '/venue/vp-02',
+            builder: (context, _) => const VenuePartnerScreen(updates: true),
+          ),
+          GoRoute(
+            path: '/notifications/nt-01',
+            builder: (context, _) => notificationCentre(context),
           ),
           GoRoute(path: '/coaching', redirect: (_, _) => coachingHome),
           GoRoute(

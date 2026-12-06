@@ -209,6 +209,16 @@ void main() {
         '/host/ht-01': 'Host dashboard',
         '/host/ht-02': 'Create or edit event',
         '/host/ht-03': 'Check-in and rounds',
+        '/host/ht-04': 'Group moderation',
+        '/host/ht-05': 'Voice room controls',
+        '/host/ht-06': 'Event changes',
+        '/host/ht-07': 'Payouts',
+        '/host/ht-08': 'Group setup and members',
+        '/host/ht-09': 'Organisation profile',
+        '/host/ht-10': 'Refund requests',
+        '/venue/vp-01': 'Reservation requests',
+        '/venue/vp-02': 'Venue updates',
+        '/notifications/nt-01': 'Notifications',
         '/family/fg-03': 'Chaperone view',
       };
       for (final entry in routes.entries) {

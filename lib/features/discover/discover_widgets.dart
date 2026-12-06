@@ -48,7 +48,9 @@ class MainTabShell extends StatelessWidget {
           child: Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: hasFullWidthFooter ? double.infinity : 500,
+                maxWidth: hasFullWidthFooter || location.startsWith('/venue/')
+                    ? double.infinity
+                    : 500,
               ),
               child: child,
             ),
@@ -219,6 +221,10 @@ class DiscoverPage extends StatelessWidget {
                         '/settings/st-01',
                       'settings' => MainTab.profile.path,
                       'coaching' => MainTab.coaching.path,
+                      'host' when path != '/host/ht-01' => '/host/ht-01',
+                      'host' => '/profile/pr-08',
+                      'helper' => '/marriage/mr-06',
+                      'notifications' => '/settings/st-04',
                       'marriage' || 'family' => MainTab.profile.path,
                       'communities' when path != '/communities/cm-01' =>
                         '/communities/cm-01',

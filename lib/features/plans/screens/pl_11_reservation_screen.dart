@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../plan_widgets.dart';
 
 class Pl11ReservationScreen extends StatelessWidget {
@@ -32,11 +31,7 @@ class Pl11ReservationScreen extends StatelessWidget {
     ),
     footer: AppButton(
       'Reservation requests',
-      onPressed: () => showChatNotice(
-        context,
-        'Reservation requests',
-        'Higher Ground is holding a table for two while the venue confirms.',
-      ),
+      onPressed: () => context.push('/venue/vp-01'),
     ),
   );
 }

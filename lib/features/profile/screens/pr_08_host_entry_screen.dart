@@ -28,11 +28,7 @@ class Pr08HostEntryScreen extends StatelessWidget {
             DesignRow(
               title: 'Go to host dashboard',
               subtitle: 'If approved',
-              onTap: () => showChatNotice(
-                context,
-                'Host dashboard',
-                'Your application needs approval before hosting.',
-              ),
+              onTap: () => context.push('/host/ht-01'),
             ),
           ],
         ),
@@ -40,11 +36,7 @@ class Pr08HostEntryScreen extends StatelessWidget {
     ),
     footer: AppButton(
       'Host dashboard',
-      onPressed: () => showChatNotice(
-        context,
-        'Host dashboard',
-        'Your application needs approval before hosting.',
-      ),
+      onPressed: () => context.push('/host/ht-01'),
     ),
   );
 }

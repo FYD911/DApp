@@ -47,7 +47,7 @@ class St04NotificationsScreen extends StatelessWidget {
     ),
     footer: AppButton(
       "Notification centre",
-      onPressed: () => context.push('/chats/ch-16'),
+      onPressed: () => context.push('/notifications/nt-01'),
     ),
   );
 }
