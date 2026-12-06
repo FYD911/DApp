@@ -70,6 +70,16 @@ void main() {
         '/communities/cm-04': 'Stories viewer',
         '/communities/cm-05': 'Group chat',
         '/communities/cm-06': 'Voice room',
+        '/communities/cm-07': 'Poll results',
+        '/communities/cm-08': 'Host application',
+        '/communities/cm-09': 'Join requests',
+        '/communities/cm-10': 'Feed',
+        '/communities/cm-11': 'Post detail and comments',
+        '/communities/cm-12': 'Video feed',
+        '/communities/cm-13': 'Custom feed builder',
+        '/communities/cm-14': 'Topic page',
+        '/communities/cm-15': 'Followers and requests',
+        '/communities/cm-16': 'Saved posts and my posts',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -93,7 +103,8 @@ void main() {
           final footerBand = find.byWidgetPredicate(
             (widget) => widget is ColoredBox && widget.color == AppColors.dark,
           );
-          if (entry.key.startsWith('/chats/')) {
+          if (entry.key.startsWith('/chats/') ||
+              entry.key.startsWith('/communities/')) {
             expect(footerBand, findsOneWidget);
             expect(tester.getSize(footerBand).width, 390);
             expect(tester.getBottomLeft(footerBand).dy, 844);

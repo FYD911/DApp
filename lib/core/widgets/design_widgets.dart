@@ -710,20 +710,23 @@ class DesignProgress extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: label.isEmpty
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.spaceBetween,
         spacing: 8,
         children: [
-          Flexible(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                height: labelHeight,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0,
+          if (label.isNotEmpty)
+            Flexible(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: labelHeight,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0,
+                ),
               ),
             ),
-          ),
           Flexible(
             child: Text(
               detail,
@@ -880,5 +883,18 @@ class DesignStatusHero extends StatelessWidget {
         ],
       ),
     ],
+  );
+}
+
+class ScreenColumn extends StatelessWidget {
+  const ScreenColumn({required this.children, this.gap = 14, super.key});
+  final List<Widget> children;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: gap,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: children,
   );
 }

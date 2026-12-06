@@ -11,6 +11,7 @@ class ChatPage extends DiscoverPage {
     required super.title,
     required super.body,
     required Widget super.footer,
+    super.footerLift = 2,
     super.key,
   }) : super(footerBand: true);
 }

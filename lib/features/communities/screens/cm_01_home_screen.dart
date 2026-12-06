@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/community_data.dart';
-import '../../discover/discover_widgets.dart';
+import '../community_widgets.dart';
 
 class Cm01HomeScreen extends StatefulWidget {
   const Cm01HomeScreen({super.key});
@@ -25,7 +25,7 @@ class _Cm01HomeScreenState extends State<Cm01HomeScreen> {
   void _openGroup(int index) => context.push('/communities/cm-02?group=$index');
 
   @override
-  Widget build(BuildContext context) => DiscoverPage(
+  Widget build(BuildContext context) => CommunityPage(
     title: 'Communities home',
     body: Column(
       spacing: 14,

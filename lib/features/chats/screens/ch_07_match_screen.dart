@@ -19,6 +19,7 @@ class Ch07MatchScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(mockRepositoryProvider);
     return ChatPage(
+      footerLift: 5,
       title: '',
       body: Column(
         spacing: 14,

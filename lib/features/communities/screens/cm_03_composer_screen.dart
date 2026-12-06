@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../discover/discover_widgets.dart';
+import '../community_widgets.dart';
 
 class Cm03ComposerScreen extends StatefulWidget {
   const Cm03ComposerScreen({super.key});
@@ -59,7 +59,7 @@ class _Cm03ComposerScreenState extends State<Cm03ComposerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => DiscoverPage(
+  Widget build(BuildContext context) => CommunityPage(
     title: 'Post or story composer',
     body: Column(
       spacing: 14,
@@ -82,7 +82,12 @@ class _Cm03ComposerScreenState extends State<Cm03ComposerScreen> {
           hint: '',
           controller: _text,
           lines: 4,
-          fixedHeight: 109,
+          fixedHeight: 103,
+          textStyle: const TextStyle(
+            fontSize: 16,
+            height: 1.25,
+            letterSpacing: 0,
+          ),
         ),
         Column(
           spacing: 8,

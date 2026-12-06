@@ -46,6 +46,7 @@ class Ch21ReplyQueueScreen extends ConsumerWidget {
                   '',
                   'Signals 0.8 raises your limit to 10',
                   (4 + entries.length) / 8,
+                  labelHeight: 1.2,
                 ),
               ],
             ),

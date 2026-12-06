@@ -55,6 +55,7 @@ class _Ch03CallScreenState extends ConsumerState<Ch03CallScreen> {
     final minutes = (_elapsed ~/ 60).toString().padLeft(2, '0');
     final seconds = (_elapsed % 60).toString().padLeft(2, '0');
     return ChatPage(
+      footerLift: 6,
       title: 'Call',
       body: Padding(
         padding: const EdgeInsets.only(top: 40),

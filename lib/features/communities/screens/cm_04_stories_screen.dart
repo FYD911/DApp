@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
-import '../../../core/widgets/design_widgets.dart';
 import '../../../data/repositories/mock_repository.dart';
 import '../../discover/discover_widgets.dart';
+import '../community_widgets.dart';
 
 class Cm04StoriesScreen extends ConsumerStatefulWidget {
   const Cm04StoriesScreen({super.key});
@@ -21,7 +22,7 @@ class _Cm04StoriesScreenState extends ConsumerState<Cm04StoriesScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = ref.watch(mockRepositoryProvider);
-    return DiscoverPage(
+    return CommunityPage(
       title: 'Stories viewer',
       body: GestureDetector(
         onTapUp: (details) {
@@ -75,25 +76,7 @@ class _Cm04StoriesScreenState extends ConsumerState<Cm04StoriesScreen> {
       ),
       footer: AppButton(
         'Poll results',
-        onPressed: () => showModalBottomSheet<void>(
-          context: context,
-          showDragHandle: true,
-          builder: (_) => const SafeArea(
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 14,
-                children: [
-                  DesignHeading('Poll results', size: 24),
-                  DesignProgress('Saturday', '75%', .75),
-                  DesignProgress('Sunday', '25%', .25),
-                ],
-              ),
-            ),
-          ),
-        ),
+        onPressed: () => context.push('/communities/cm-07'),
       ),
     );
   }

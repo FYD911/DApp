@@ -17,17 +17,22 @@ class Ch18ExportScreen extends StatelessWidget {
       spacing: 14,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ChatHero(
-          icon: 'chat-send-accent',
-          title: 'Export this chat',
-          subtitle:
-              'You both must ask. We email a link that works for 24 hours.',
-        ),
-        Column(
+        ScreenColumn(
+          gap: 10,
           children: [
-            _ExportStep(1, 'You asked', detail: 'Today 11:02'),
-            _ExportStep(2, 'Ava asks too', detail: 'Waiting'),
-            _ExportStep(3, 'Email link sent'),
+            ChatHero(
+              icon: 'chat-send-accent',
+              title: 'Export this chat',
+              subtitle:
+                  'You both must ask. We email a link that works for 24 hours.',
+            ),
+            Column(
+              children: [
+                _ExportStep(1, 'You asked', detail: 'Today 11:02'),
+                _ExportStep(2, 'Ava asks too', detail: 'Waiting'),
+                _ExportStep(3, 'Email link sent'),
+              ],
+            ),
           ],
         ),
         DesignCopy('Deleted messages are left out.', size: 13),

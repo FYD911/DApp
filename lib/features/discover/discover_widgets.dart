@@ -31,15 +31,19 @@ class MainTabShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final showNav = MainTab.values.any((tab) => tab.path == location);
-    final isPushedChat = !showNav && location.startsWith('/chats/');
+    final hasFullWidthFooter =
+        !showNav &&
+        (location.startsWith('/chats/') ||
+            location.startsWith('/communities/') ||
+            location.startsWith('/plans/'));
     return Scaffold(
       body: DesignBackdrop(
         child: SafeArea(
-          bottom: !showNav && !isPushedChat,
+          bottom: !showNav && !hasFullWidthFooter,
           child: Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: isPushedChat ? double.infinity : 500,
+                maxWidth: hasFullWidthFooter ? double.infinity : 500,
               ),
               child: child,
             ),
@@ -106,7 +110,16 @@ class _TabButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 3,
             children: [
-              Icon(tab.icon, color: color, size: 22),
+              if (tab == MainTab.chats)
+                SvgPicture.asset(
+                  'assets/icons/space-coffee.svg',
+                  width: 22,
+                  height: 22,
+                  colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                  excludeFromSemantics: true,
+                )
+              else
+                Icon(tab.icon, color: color, size: 22),
               Text(
                 tab.label,
                 textAlign: TextAlign.center,
@@ -143,6 +156,7 @@ class DiscoverPage extends StatelessWidget {
     required this.body,
     this.footer,
     this.footerBand = false,
+    this.footerLift = 0,
     this.topLevel = false,
     this.headerTopPadding = 24,
     this.hasHeroIcon = false,
@@ -155,6 +169,7 @@ class DiscoverPage extends StatelessWidget {
   final Widget body;
   final Widget? footer;
   final bool footerBand;
+  final double footerLift;
   final bool topLevel;
   final double headerTopPadding;
   final bool hasHeroIcon;
@@ -216,9 +231,11 @@ class DiscoverPage extends StatelessWidget {
                   child: Align(
                     heightFactor: 1,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 9,
+                      padding: EdgeInsets.fromLTRB(
+                        20,
+                        9 - footerLift,
+                        20,
+                        9 + footerLift,
                       ),
                       child: footer!,
                     ),

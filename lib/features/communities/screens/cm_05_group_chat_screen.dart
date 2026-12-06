@@ -7,6 +7,7 @@ import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/community_data.dart';
 import '../../chats/chat_widgets.dart';
 import '../../discover/discover_widgets.dart';
+import '../community_widgets.dart';
 import '../community_session.dart';
 
 class Cm05GroupChatScreen extends ConsumerWidget {
@@ -15,14 +16,14 @@ class Cm05GroupChatScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final group = ref.watch(communityChatProvider);
-    return DiscoverPage(
+    return CommunityPage(
       title: 'Group chat',
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DesignNotice(
-            'communities',
+            'recovery-phone',
             '${group.name} · ${group.memberCount} members',
           ),
           Column(

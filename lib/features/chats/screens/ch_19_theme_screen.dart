@@ -49,8 +49,10 @@ class Ch19ThemeScreen extends ConsumerWidget {
                           side: BorderSide(
                             color: selected == entry.key
                                 ? AppColors.text
+                                : entry.value == AppColors.dark
+                                ? AppColors.outline
                                 : Colors.transparent,
-                            width: 3,
+                            width: selected == entry.key ? 3 : 1,
                           ),
                         ),
                         clipBehavior: Clip.antiAlias,
@@ -58,7 +60,11 @@ class Ch19ThemeScreen extends ConsumerWidget {
                           onTap: () => ref
                               .read(chatThemesProvider.notifier)
                               .update((themes) => {...themes, id: entry.key}),
-                          child: const SizedBox(height: 70),
+                          child: SizedBox(
+                            height: chatPalette.keys.take(4).contains(entry.key)
+                                ? 70
+                                : 66,
+                          ),
                         ),
                       ),
                     ),

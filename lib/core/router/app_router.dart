@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/communities/screens/cm_07_poll_results_screen.dart';
+import '../../features/communities/screens/cm_08_host_application_screen.dart';
+import '../../features/communities/screens/cm_09_join_requests_screen.dart';
+import '../../features/communities/screens/cm_10_feed_screen.dart';
+import '../../features/communities/screens/cm_11_post_detail_screen.dart';
+import '../../features/communities/screens/cm_12_video_feed_screen.dart';
+import '../../features/communities/screens/cm_13_feed_builder_screen.dart';
+import '../../features/communities/screens/cm_14_topic_screen.dart';
+import '../../features/communities/screens/cm_15_followers_screen.dart';
+import '../../features/communities/screens/cm_16_saved_posts_screen.dart';
 import '../../features/likes/screens/lk_01_likes_screen.dart';
 import '../../features/likes/screens/lk_02_detail_screen.dart';
 import '../../features/likes/screens/lk_03_sent_screen.dart';
@@ -466,6 +476,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/communities/cm-06',
             builder: (_, _) => const Cm06VoiceScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-07',
+            builder: (_, _) => const Cm07PollResultsScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-08',
+            builder: (_, _) => const Cm08HostApplicationScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-09',
+            builder: (_, _) => const Cm09JoinRequestsScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-10',
+            builder: (_, _) => const Cm10FeedScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-11',
+            builder: (_, _) => const Cm11PostDetailScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-12',
+            builder: (_, _) => const Cm12VideoFeedScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-13',
+            builder: (_, _) => const Cm13FeedBuilderScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-14',
+            builder: (_, _) => const Cm14TopicScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-15',
+            builder: (_, _) => const Cm15FollowersScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-16',
+            builder: (_, _) => const Cm16SavedPostsScreen(),
           ),
           for (final tab in [MainTab.coaching, MainTab.plans, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

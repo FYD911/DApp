@@ -6,7 +6,7 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/community_data.dart';
 import '../../chats/chat_widgets.dart';
-import '../../discover/discover_widgets.dart';
+import '../community_widgets.dart';
 
 class Cm02GroupScreen extends StatefulWidget {
   const Cm02GroupScreen({this.group = 0, super.key});
@@ -26,7 +26,7 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
   Widget build(BuildContext context) {
     final (name, members, host, _, _) =
         communityGroups[widget.group.clamp(0, communityGroups.length - 1)];
-    return DiscoverPage(
+    return CommunityPage(
       title: 'Group page',
       body: Column(
         spacing: 14,
@@ -66,6 +66,21 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
             'Events' => Column(
               spacing: 8,
               children: [
+                DesignRow(
+                  title: 'Community feed',
+                  subtitle: '',
+                  onTap: () => context.push('/communities/cm-10'),
+                ),
+                DesignRow(
+                  title: 'Apply to host',
+                  subtitle: '',
+                  onTap: () => context.push('/communities/cm-08'),
+                ),
+                DesignRow(
+                  title: 'Join requests',
+                  subtitle: '',
+                  onTap: () => context.push('/communities/cm-09'),
+                ),
                 DesignRow(
                   title: 'Sunday hikers',
                   subtitle: 'Group chat',
@@ -143,28 +158,6 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
                             DesignCopy('8', size: 13),
                           ],
                         ),
-                      ),
-                      const Spacer(),
-                      PopupMenuButton<String>(
-                        tooltip: 'Group actions',
-                        onSelected: (route) => context.push(route),
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(
-                            value: '/communities/cm-03',
-                            child: Text('Create a post'),
-                          ),
-                          PopupMenuItem(
-                            value: '/communities/cm-04',
-                            child: Text('View stories'),
-                          ),
-                          PopupMenuItem(
-                            value: '/chats/ch-20',
-                            child: Text('New group chat'),
-                          ),
-                        ],
-                        constraints: const BoxConstraints(minWidth: 140),
-                        padding: EdgeInsets.zero,
-                        iconSize: 18,
                       ),
                     ],
                   ),
