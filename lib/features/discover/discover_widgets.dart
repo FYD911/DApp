@@ -13,7 +13,7 @@ enum MainTab {
   likes('Likes', '/likes/lk-01', Icons.favorite_border_rounded),
   chats('Chats', '/chats/ch-01', Icons.chat_bubble_outline_rounded),
   coaching('Coaching', '/coaching', Icons.book_outlined),
-  plans('Plans', '/plans', Icons.calendar_today_outlined),
+  plans('Plans', '/plans/pl-01', Icons.calendar_today_outlined),
   profile('Profile', '/profile', Icons.person_outline_rounded);
 
   const MainTab(this.label, this.path, this.icon);
@@ -196,6 +196,7 @@ class DiscoverPage extends StatelessWidget {
                     context.go(switch (path.split('/').elementAtOrNull(1)) {
                       'likes' => MainTab.likes.path,
                       'chats' => MainTab.chats.path,
+                      'plans' => MainTab.plans.path,
                       'communities' when path != '/communities/cm-01' =>
                         '/communities/cm-01',
                       _ => discoverHome,

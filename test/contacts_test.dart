@@ -80,6 +80,16 @@ void main() {
         '/communities/cm-14': 'Topic page',
         '/communities/cm-15': 'Followers and requests',
         '/communities/cm-16': 'Saved posts and my posts',
+        '/communities/cm-17': 'Feed settings',
+        '/communities/cm-18': 'Feed activity',
+        '/plans/pl-01': 'Plans & Events',
+        '/plans/pl-02': 'Availability',
+        '/plans/pl-03': 'Proposal',
+        '/plans/pl-04': 'Plan detail',
+        '/plans/pl-05': 'Post-date check-in',
+        '/plans/pl-06': 'Events',
+        '/plans/pl-07': 'Event booking',
+        '/plans/pl-08': 'Group activity',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -88,12 +98,21 @@ void main() {
         final nav = tester
             .widget<Scaffold>(find.byType(Scaffold))
             .bottomNavigationBar;
-        if (entry.key == '/likes/lk-01' || entry.key == '/chats/ch-01') {
+        if (entry.key == '/likes/lk-01' ||
+            entry.key == '/chats/ch-01' ||
+            entry.key == '/plans/pl-01') {
           expect(nav, isNotNull);
           expect(tester.getTopLeft(find.byWidget(nav!)).dy, 764);
           expect(find.bySemanticsLabel('Back'), findsNothing);
           expect(
-            tester.widget<Text>(find.text(entry.value).last).style?.color,
+            tester
+                .widget<Text>(
+                  find
+                      .text(entry.key == '/plans/pl-01' ? 'Plans' : entry.value)
+                      .last,
+                )
+                .style
+                ?.color,
             AppColors.hot,
           );
           expect(find.byTooltip('Back'), findsNothing);
@@ -104,7 +123,9 @@ void main() {
             (widget) => widget is ColoredBox && widget.color == AppColors.dark,
           );
           if (entry.key.startsWith('/chats/') ||
-              entry.key.startsWith('/communities/')) {
+              entry.key.startsWith('/communities/') ||
+              (entry.key.startsWith('/plans/') &&
+                  entry.key != '/plans/pl-08')) {
             expect(footerBand, findsOneWidget);
             expect(tester.getSize(footerBand).width, 390);
             expect(tester.getBottomLeft(footerBand).dy, 844);

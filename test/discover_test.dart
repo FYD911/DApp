@@ -41,7 +41,7 @@ void main() {
       'Likes': '/likes/lk-01',
       'Chats': '/chats/ch-01',
       'Coaching': '/coaching',
-      'Plans': '/plans',
+      'Plans': '/plans/pl-01',
       'Profile': '/profile',
       'Discover': '/discover/ds-01',
     };

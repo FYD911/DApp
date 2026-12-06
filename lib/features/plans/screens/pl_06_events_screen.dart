@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/widgets/app_widgets.dart';
+import '../../../core/widgets/design_widgets.dart';
+import '../plan_widgets.dart';
+import '../../../data/mock/plans_data.dart';
+
+class Pl06EventsScreen extends StatefulWidget {
+  const Pl06EventsScreen({super.key});
+  @override
+  State<Pl06EventsScreen> createState() => _Pl06EventsScreenState();
+}
+
+class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
+  bool _calendar = false;
+
+  @override
+  Widget build(BuildContext context) => PlansPage(
+    title: "Events",
+    body: ScreenColumn(
+      children: [
+        PlanChoices(
+          const ['List', 'Calendar'],
+          selected: {_calendar ? 'Calendar' : 'List'},
+          onSelect: (value) => setState(() => _calendar = value == 'Calendar'),
+        ),
+        ScreenColumn(
+          gap: 8,
+          children: [
+            for (final (title, detail, route, icon)
+                in (_calendar
+                    ? [
+                        nearbyPlanEvents[1],
+                        nearbyPlanEvents[0],
+                        nearbyPlanEvents[2],
+                      ]
+                    : nearbyPlanEvents))
+              DesignRow(
+                title: title,
+                subtitle:
+                    detail +
+                    (route.endsWith('07')
+                        ? ' · A\$[PRICE]'
+                        : route.endsWith('09')
+                        ? ' · Free'
+                        : ''),
+                icon: icon,
+                onTap: () => context.push(route),
+              ),
+          ],
+        ),
+      ],
+    ),
+    footer: AppButton(
+      "Event booking",
+      onPressed: () => context.push('/plans/pl-07'),
+    ),
+  );
+}

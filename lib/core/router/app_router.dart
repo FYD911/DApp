@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/plans/screens/pl_01_home_screen.dart';
+import '../../features/plans/screens/pl_02_availability_screen.dart';
+import '../../features/plans/screens/pl_03_proposal_screen.dart';
+import '../../features/plans/screens/pl_04_detail_screen.dart';
+import '../../features/plans/screens/pl_05_check_in_screen.dart';
+import '../../features/plans/screens/pl_06_events_screen.dart';
+import '../../features/plans/screens/pl_07_booking_screen.dart';
+import '../../features/plans/screens/pl_08_group_activity_screen.dart';
+import '../../features/communities/screens/cm_17_feed_settings_screen.dart';
+import '../../features/communities/screens/cm_18_activity_screen.dart';
 import '../../features/communities/screens/cm_07_poll_results_screen.dart';
 import '../../features/communities/screens/cm_08_host_application_screen.dart';
 import '../../features/communities/screens/cm_09_join_requests_screen.dart';
@@ -517,7 +527,48 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/communities/cm-16',
             builder: (_, _) => const Cm16SavedPostsScreen(),
           ),
-          for (final tab in [MainTab.coaching, MainTab.plans, MainTab.profile])
+          GoRoute(
+            path: '/communities/cm-17',
+            builder: (_, _) => const Cm17FeedSettingsScreen(),
+          ),
+          GoRoute(
+            path: '/communities/cm-18',
+            builder: (_, _) => const Cm18ActivityScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-01',
+            builder: (_, _) => const Pl01HomeScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-02',
+            builder: (_, _) => const Pl02AvailabilityScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-03',
+            builder: (_, _) => const Pl03ProposalScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-04',
+            builder: (_, _) => const Pl04DetailScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-05',
+            builder: (_, _) => const Pl05CheckInScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-06',
+            builder: (_, _) => const Pl06EventsScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-07',
+            builder: (_, _) => const Pl07BookingScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-08',
+            builder: (_, _) => const Pl08GroupActivityScreen(),
+          ),
+          GoRoute(path: '/plans', redirect: (_, _) => MainTab.plans.path),
+          for (final tab in [MainTab.coaching, MainTab.profile])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
         ],
       ),
