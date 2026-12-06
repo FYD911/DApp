@@ -49,7 +49,7 @@ class AppButton extends StatelessWidget {
               : AppColors.hot,
           minimumSize: Size(double.infinity, minHeight ?? (primary ? 50 : 52)),
           padding: leftAligned
-              ? const EdgeInsets.symmetric(horizontal: 20, vertical: 6)
+              ? const EdgeInsets.symmetric(horizontal: 21, vertical: 4)
               : null,
           alignment: leftAligned ? Alignment.centerLeft : Alignment.center,
           visualDensity: primary || minHeight != null
@@ -59,7 +59,7 @@ class AppButton extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w700,
             fontSize: 16,
-            height: leftAligned ? 1.2 : null,
+            height: leftAligned ? 21 / 16 : null,
             letterSpacing: 0,
           ),
         ),

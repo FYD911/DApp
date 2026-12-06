@@ -13,7 +13,7 @@ class St04NotificationsScreen extends StatelessWidget {
       children: [
         const DesignHeading('Notifications'),
         const ScreenColumn(
-          gap: 10,
+          gap: 8,
           children: [
             SettingsToggle('New matches', darkOnKnob: true, initial: true),
             SettingsToggle(

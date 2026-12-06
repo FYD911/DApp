@@ -365,15 +365,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Local report for this test'), findsOneWidget);
 
-      for (final path in [
-        '/discover/ds-09',
-        '/discover/ds-25',
-        '/discover/ds-26',
+      for (final (path, designHeight) in [
+        ('/discover/ds-09', 110),
+        ('/discover/ds-25', 109),
+        ('/discover/ds-26', 109),
       ]) {
         router.go(path);
         await tester.pumpAndSettle();
         final field = find.byType(TextField);
-        expect(tester.getSize(field).height, 109);
+        expect(tester.getSize(field).height, designHeight);
         final style = tester.widget<TextField>(field).style!;
         expect(style.fontWeight, FontWeight.w600);
         expect(style.color, AppColors.text);

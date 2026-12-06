@@ -75,7 +75,7 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
             onPressed: () => context.push('/profile/pr-02?zone=Marriage'),
           ),
           AppButton(
-            'Pick a new admin before leaving a group',
+            'Pick a new admin before leaving a\ngroup',
             primary: false,
             outlined: true,
             minHeight: 52,

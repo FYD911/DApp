@@ -83,6 +83,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
           child: PlanChoices(
             const ['Morning', 'Afternoon', 'Evening'],
             selected: _dayParts,
+            fill: AppColors.maroon,
             onSelect: (value) => _toggle(_dayParts, value),
           ),
         ),
@@ -93,6 +94,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
             PlanChoices(
               const ['South Melbourne', 'Fitzroy', 'CBD'],
               selected: _areas,
+              fill: AppColors.maroon,
               onSelect: (value) => _toggle(_areas, value),
             ),
           ],
@@ -104,6 +106,7 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
             PlanChoices(
               const ['Coffee', 'Walk', 'Dinner'],
               selected: _types,
+              fill: AppColors.maroon,
               onSelect: (value) => _toggle(_types, value),
             ),
           ],

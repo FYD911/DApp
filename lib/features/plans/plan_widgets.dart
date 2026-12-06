@@ -174,12 +174,14 @@ class PlanChoices extends StatelessWidget {
     required this.selected,
     required this.onSelect,
     this.primaryChoice,
+    this.fill = AppColors.surface,
     super.key,
   });
   final List<String> options;
   final Set<String> selected;
   final ValueChanged<String> onSelect;
   final String? primaryChoice;
+  final Color fill;
 
   @override
   Widget build(BuildContext context) => Wrap(
@@ -191,6 +193,7 @@ class PlanChoices extends StatelessWidget {
           item,
           selected: selected.contains(item),
           accentSelection: false,
+          fill: fill,
           primary: item == primaryChoice,
           onPressed: () => onSelect(item),
         ),

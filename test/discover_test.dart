@@ -156,10 +156,10 @@ void main() {
 
     router.go('/discover/ds-09');
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(TextFormField)).height, closeTo(109, 2));
+    expect(tester.getSize(find.byType(TextFormField)).height, 110);
     expect(
       tester.widget<TextField>(find.byType(TextField)).style?.fontSize,
-      17,
+      16,
     );
     await tester.tap(find.text('Priority interest confirm'));
     await tester.pumpAndSettle();

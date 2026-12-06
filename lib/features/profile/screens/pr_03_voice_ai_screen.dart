@@ -28,17 +28,19 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
               child: Row(
                 spacing: 10,
                 children: [
-                  DesignIcon('voice-microphone-pink', 20),
+                  DesignIcon('voice-microphone-pink', 22),
                   Expanded(
                     child: Text(
                       'My voice intro',
                       style: TextStyle(
-                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        height: 21 / 16,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                       ),
                     ),
                   ),
-                  DesignCopy('0:28', size: 13),
+                  DesignCopy('0:28', size: 16, height: 21 / 16),
                 ],
               ),
             ),

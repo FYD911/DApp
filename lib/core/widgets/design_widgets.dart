@@ -159,6 +159,7 @@ class DesignTopBar extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: titleFontSize,
+                  height: 1.2,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
@@ -308,8 +309,8 @@ class DesignRow extends StatelessWidget {
       child: Container(
         constraints: BoxConstraints(minHeight: minHeight),
         padding: EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: subtitle.isEmpty ? verticalPadding : verticalPadding - .5,
+          horizontal: subtitle.isEmpty ? 14 : 15,
+          vertical: subtitle.isEmpty ? verticalPadding : verticalPadding + 1,
         ),
         child: Row(
           spacing: 12,
@@ -330,15 +331,16 @@ class DesignRow extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: subtitle.isEmpty ? 0 : 2,
                 children: [
                   Text(
                     title,
                     style: subtitle.isEmpty
                         ? AppTheme.cardTitle
-                        : AppTheme.cardTitle.copyWith(height: 1.4),
+                        : AppTheme.cardTitle.copyWith(height: 19 / 15),
                   ),
                   if (subtitle.isNotEmpty)
-                    DesignCopy(subtitle, size: 13, height: 1.5),
+                    DesignCopy(subtitle, size: 13, height: 16 / 13),
                 ],
               ),
             ),
@@ -368,6 +370,7 @@ class DesignField extends StatelessWidget {
     this.verticalPadding = 14,
     this.constraints,
     this.fixedHeight,
+    this.contentPadding,
     super.key,
   });
   final String label;
@@ -383,6 +386,7 @@ class DesignField extends StatelessWidget {
   final double verticalPadding;
   final BoxConstraints? constraints;
   final double? fixedHeight;
+  final EdgeInsetsGeometry? contentPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -434,10 +438,12 @@ class DesignField extends StatelessWidget {
                   ),
                 ),
                 errorText: error,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: verticalPadding,
-                ),
+                contentPadding:
+                    contentPadding ??
+                    EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: verticalPadding,
+                    ),
               ),
             ),
           ),
@@ -575,6 +581,7 @@ class DesignPill extends StatelessWidget {
     this.accentSelection = true,
     this.primary = false,
     this.transparent = false,
+    this.fill = AppColors.surface,
     super.key,
   });
   final String label;
@@ -583,6 +590,7 @@ class DesignPill extends StatelessWidget {
   final bool accentSelection;
   final bool primary;
   final bool transparent;
+  final Color fill;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -592,8 +600,8 @@ class DesignPill extends StatelessWidget {
       color: transparent
           ? Colors.transparent
           : selected == true && !accentSelection
-          ? const Color(0xff1d0a17)
-          : AppColors.surface,
+          ? AppColors.dark
+          : fill,
       shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: Ink(
@@ -736,6 +744,8 @@ class DesignProgress extends StatelessWidget {
     this.fraction, {
     this.labelHeight,
     this.labelSize = 13,
+    this.detailSize = 13,
+    this.labelWeight = FontWeight.w600,
     this.headerGap = 6,
     this.solidBar = false,
     super.key,
@@ -745,6 +755,8 @@ class DesignProgress extends StatelessWidget {
   final double fraction;
   final double? labelHeight;
   final double labelSize;
+  final double detailSize;
+  final FontWeight labelWeight;
   final double headerGap;
   final bool solidBar;
 
@@ -766,7 +778,7 @@ class DesignProgress extends StatelessWidget {
                 style: TextStyle(
                   fontSize: labelSize,
                   height: labelHeight,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: labelWeight,
                   letterSpacing: 0,
                 ),
               ),
@@ -776,10 +788,10 @@ class DesignProgress extends StatelessWidget {
               detail,
               textAlign: TextAlign.end,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: detailSize,
                 height: labelHeight,
                 color: AppColors.hot,
-                fontWeight: FontWeight.w600,
+                fontWeight: labelWeight,
                 letterSpacing: 0,
               ),
             ),

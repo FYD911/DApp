@@ -8,7 +8,7 @@ class St01HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => SettingsPage(
     title: 'Settings',
     body: ScreenColumn(
-      gap: 10,
+      gap: 8,
       children: [
         for (final (label, detail, number) in const [
           ('Privacy and visibility', 'Who can like, incognito', 2),

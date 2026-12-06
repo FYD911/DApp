@@ -15,7 +15,7 @@ class St02PrivacyScreen extends StatelessWidget {
       children: [
         const DesignHeading('Privacy'),
         const ScreenColumn(
-          gap: 10,
+          gap: 8,
           children: [
             SettingsChoice('Who can message me', 'Verified people', [
               'Verified people',

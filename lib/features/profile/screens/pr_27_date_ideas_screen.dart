@@ -40,20 +40,20 @@ class _Pr27DateIdeasScreenState extends State<Pr27DateIdeasScreen> {
                   }
                 }),
               ),
-          ],
-        ),
-        DesignRow(
-          title: 'Add an idea',
-          subtitle: '',
-          onTap: () async {
-            final idea = await editDesignText(
-              context,
+            DesignRow(
               title: 'Add an idea',
-              initialValue: '',
-            );
-            if (mounted && idea != null && idea.isNotEmpty)
-              setState(() => _ideas.putIfAbsent(idea, () => 0));
-          },
+              subtitle: '',
+              onTap: () async {
+                final idea = await editDesignText(
+                  context,
+                  title: 'Add an idea',
+                  initialValue: '',
+                );
+                if (mounted && idea != null && idea.isNotEmpty)
+                  setState(() => _ideas.putIfAbsent(idea, () => 0));
+              },
+            ),
+          ],
         ),
       ],
     ),

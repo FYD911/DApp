@@ -507,12 +507,23 @@ class ProfileSwipeCard extends StatelessWidget {
           Positioned(
             left: 18,
             right: 18,
-            bottom: lowerDetails ? 74 : 86,
+            bottom: lowerDetails ? 84 : 86,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 4,
+              spacing: lowerDetails ? 0 : 4,
               children: [
-                DesignHeading(profile.nameAndAge),
+                if (lowerDetails)
+                  Text(
+                    profile.nameAndAge,
+                    style: const TextStyle(
+                      fontSize: 28,
+                      height: 35 / 28,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0,
+                    ),
+                  )
+                else
+                  DesignHeading(profile.nameAndAge),
                 Row(
                   spacing: 6,
                   children: [
@@ -521,10 +532,35 @@ class ProfileSwipeCard extends StatelessWidget {
                       color: AppColors.text,
                       size: 15,
                     ),
-                    Flexible(child: DesignCopy(profile.location, size: 13)),
+                    Flexible(
+                      child: lowerDetails
+                          ? Text(
+                              profile.location,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                height: 16 / 13,
+                                color: AppColors.text,
+                              ),
+                            )
+                          : DesignCopy(profile.location, size: 13),
+                    ),
                   ],
                 ),
-                DesignCopy(profile.matchReason ?? profile.person.bio, size: 14),
+                if (lowerDetails) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    profile.matchReason ?? profile.person.bio,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      height: 16 / 13,
+                      color: AppColors.text,
+                    ),
+                  ),
+                ] else
+                  DesignCopy(
+                    profile.matchReason ?? profile.person.bio,
+                    size: 14,
+                  ),
               ],
             ),
           ),
@@ -534,6 +570,9 @@ class ProfileSwipeCard extends StatelessWidget {
             bottom: 16,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: lowerDetails
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
               spacing: 16,
               children: [
                 DiscoverAction(

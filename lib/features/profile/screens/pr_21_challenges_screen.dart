@@ -36,28 +36,26 @@ class _Challenge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DesignPanel(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 72),
-      child: ScreenColumn(
-        gap: 10,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0,
-              height: 1.25,
-            ),
+    child: ScreenColumn(
+      gap: 10,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0,
+            fontSize: 16,
+            height: 21 / 16,
           ),
-          DesignProgress(
-            '',
-            '$progress of 3',
-            progress / 3,
-            labelHeight: 1.2,
-            solidBar: true,
-          ),
-        ],
-      ),
+        ),
+        DesignProgress(
+          '',
+          '$progress of 3',
+          progress / 3,
+          labelHeight: 16 / 13,
+          solidBar: true,
+        ),
+      ],
     ),
   );
 }

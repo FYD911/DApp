@@ -15,40 +15,55 @@ class Pr01HomeScreen extends StatelessWidget {
     headerTopPadding: 17,
     body: ScreenColumn(
       children: [
-        const Row(
-          spacing: 14,
+        const ScreenColumn(
+          gap: 11,
           children: [
-            DiscoverInitial('Z', size: 72, fontSize: 28),
-            Expanded(
-              child: ScreenColumn(
-                gap: 4,
-                children: [
-                  DesignHeading('Zara, 29', size: 22),
-                  Row(
-                    spacing: 6,
+            Row(
+              spacing: 14,
+              children: [
+                DiscoverInitial('Z', size: 72, fontSize: 28),
+                Expanded(
+                  child: ScreenColumn(
+                    gap: 4,
                     children: [
-                      DesignIcon('plan-check', 14),
-                      Text(
-                        'Verified',
-                        style: TextStyle(
-                          color: AppColors.hot,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      DesignHeading('Zara, 29', size: 22),
+                      Row(
+                        spacing: 6,
+                        children: [
+                          DesignIcon('plan-check', 14),
+                          Text(
+                            'Verified',
+                            style: TextStyle(
+                              color: AppColors.hot,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
+                ),
+              ],
+            ),
+            DesignPanel(
+              strong: true,
+              child: DesignProgress(
+                'Profile strength',
+                '82%',
+                .82,
+                labelSize: 16,
+                detailSize: 16,
+                labelWeight: FontWeight.w700,
+                labelHeight: 21 / 16,
+                headerGap: 10,
+                solidBar: true,
               ),
             ),
           ],
         ),
-        const DesignPanel(
-          strong: true,
-          child: DesignProgress('Profile strength', '82%', .82, labelSize: 18),
-        ),
         ScreenColumn(
-          gap: 10,
+          gap: 8,
           children: [
             for (final (title, detail, route) in const [
               ('Edit Dating card', 'Photos, prompts, bio', '/profile/pr-02'),

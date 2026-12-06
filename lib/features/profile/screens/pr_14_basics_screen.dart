@@ -13,7 +13,7 @@ class Pr14BasicsScreen extends StatelessWidget {
       children: [
         const DesignHeading('Basics'),
         ScreenColumn(
-          gap: 10,
+          gap: 8,
           children: [
             for (final (label, value, visibility) in const [
               ('Height', '168 cm', 'Public'),

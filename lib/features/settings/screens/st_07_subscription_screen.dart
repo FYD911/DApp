@@ -18,13 +18,14 @@ class St07SubscriptionScreen extends ConsumerWidget {
           DesignPanel(
             strong: true,
             child: ScreenColumn(
-              gap: 8,
+              gap: 10,
               children: [
                 const Text(
                   'Plus',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    height: 21 / 16,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 0,
                   ),
                 ),
@@ -32,7 +33,7 @@ class St07SubscriptionScreen extends ConsumerWidget {
                   ending
                       ? 'Ends 3 Jan 2027'
                       : r'Renews 3 Jan 2027 · A$[PRICE]/month',
-                  size: 14,
+                  size: 13,
                 ),
               ],
             ),

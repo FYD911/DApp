@@ -42,8 +42,7 @@ class _Pr22LifestylePhotosScreenState
     final repo = ref.watch(mockRepositoryProvider);
     return ProfilePage(
       title: 'Lifestyle photos and voice stories',
-      titleFontSize: 16,
-      titleMaxWidth: 225,
+      titleMaxWidth: 240,
       body: ScreenColumn(
         children: [
           const DesignHeading('Lifestyle photos'),

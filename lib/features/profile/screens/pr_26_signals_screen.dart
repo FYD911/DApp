@@ -19,12 +19,19 @@ class Pr26SignalsScreen extends StatelessWidget {
               Text(
                 'Signals: 5 of 7',
                 style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                  height: 21 / 16,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
               ),
-              DesignProgress('', 'Badge at 6', 5 / 7, labelHeight: 1.2),
+              DesignProgress(
+                '',
+                'Badge at 6',
+                5 / 7,
+                labelHeight: 16 / 13,
+                solidBar: true,
+              ),
             ],
           ),
         ),

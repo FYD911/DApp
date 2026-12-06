@@ -27,20 +27,30 @@ class Pr06PremiumScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             onTap: () => context.push('/profile/pr-18?plan=$tier'),
             child: DesignPanel(
-              strong: tier == 'Premium',
+              strong: tier == 'Plus',
               child: ScreenColumn(
-                gap: 5,
+                gap: 10,
                 children: [
                   Row(
                     spacing: 8,
                     children: [
-                      Expanded(child: DesignHeading(tier, size: 22)),
+                      Expanded(
+                        child: Text(
+                          tier,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            height: 23 / 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                       const Text(
                         r'A$[PRICE]/mo',
                         style: TextStyle(
                           color: AppColors.hot,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                          height: 21 / 16,
                           letterSpacing: 0,
                         ),
                       ),
@@ -51,7 +61,15 @@ class Pr06PremiumScreen extends StatelessWidget {
                       spacing: 8,
                       children: [
                         const Icon(Icons.check, size: 16, color: AppColors.hot),
-                        Expanded(child: Text(feature)),
+                        Expanded(
+                          child: Text(
+                            feature,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              height: 18 / 14,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                 ],

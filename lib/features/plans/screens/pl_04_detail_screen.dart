@@ -33,8 +33,7 @@ class Pl04DetailScreen extends ConsumerWidget {
             gap: 8,
             children: [
               DesignRow(
-                minHeight: 70,
-                verticalPadding: 8,
+                minHeight: 62,
                 title: time.$1,
                 subtitle: 'Added to calendar',
                 icon: 'birth-calendar',
@@ -45,16 +44,14 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
-                minHeight: 70,
-                verticalPadding: 8,
+                minHeight: 62,
                 title: time.$2,
                 subtitle: time.$4,
                 icon: 'plan-pin',
                 onTap: () => showChatNotice(context, time.$2, time.$4),
               ),
               DesignRow(
-                minHeight: 70,
-                verticalPadding: 8,
+                minHeight: 62,
                 title: 'Reminders',
                 subtitle: '24 h and 2 h before',
                 icon: 'plan-bell',
@@ -65,8 +62,7 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
-                minHeight: 70,
-                verticalPadding: 8,
+                minHeight: 62,
                 title: 'Share my date',
                 subtitle: 'With Mum',
                 icon: 'rules-safe',

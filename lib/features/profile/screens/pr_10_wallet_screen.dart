@@ -31,21 +31,27 @@ class Pr10WalletScreen extends ConsumerWidget {
                   child: DesignPanel(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
-                      vertical: 9,
+                      vertical: 13,
                     ),
                     child: ScreenColumn(
-                      gap: 2,
+                      gap: 0,
                       children: [
                         Text(
                           '$count',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 24,
+                            height: 30 / 24,
                             color: AppColors.hot,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        DesignCopy(label, size: 13, align: TextAlign.center),
+                        DesignCopy(
+                          label,
+                          size: 12,
+                          height: 15 / 12,
+                          align: TextAlign.center,
+                        ),
                       ],
                     ),
                   ),
