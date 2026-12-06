@@ -130,6 +130,16 @@ void main() {
         '/profile/pr-19': 'Student verification',
         '/profile/pr-20': 'Year in review',
         '/profile/pr-21': 'Challenges and streaks',
+        "/profile/pr-22": "Lifestyle photos and voice stories",
+        "/profile/pr-23": "Prompt polls",
+        "/profile/pr-24": "Video prompts",
+        "/profile/pr-25": "Friend's Take",
+        "/profile/pr-26": "Signals",
+        "/profile/pr-27": "Date ideas",
+        "/profile/pr-28": "Personality explorer",
+        "/profile/pr-29": "Credit quests",
+        "/profile/pr-30": "Photo insights",
+        '/settings/st-01': 'Settings',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -165,6 +175,7 @@ void main() {
           );
           if (entry.key.startsWith('/chats/') ||
               entry.key.startsWith('/communities/') ||
+              entry.key == '/profile/pr-27' ||
               (entry.key.startsWith('/plans/') &&
                   !const [
                     '/plans/pl-08',

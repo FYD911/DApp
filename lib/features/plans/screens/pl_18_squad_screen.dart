@@ -28,11 +28,10 @@ class Pl18SquadScreen extends StatelessWidget {
               ),
           ],
         ),
-        AppButton(
-          'Plan an activity',
-          primary: false,
-          outlined: true,
-          onPressed: () => context.push('/plans/pl-08'),
+        DesignRow(
+          title: 'Plan an activity',
+          subtitle: '',
+          onTap: () => context.push('/plans/pl-08'),
         ),
       ],
     ),

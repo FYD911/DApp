@@ -53,22 +53,28 @@ class _Cm17FeedSettingsScreenState extends State<Cm17FeedSettingsScreen> {
           children: [
             for (final entry in _preferences.entries)
               ChatToggle(
+                verticalPadding: 8,
+                minHeight: 52,
+                greyOff: entry.key == 'Autoplay videos',
                 entry.key,
                 value: entry.value,
                 onChanged: (value) =>
                     setState(() => _preferences[entry.key] = value),
               ),
             DesignRow(
+              verticalPadding: 8,
               title: 'Hidden topics',
               subtitle: '${_topics.length}',
               onTap: () => _hidden('Hidden topics', _topics),
             ),
             DesignRow(
+              verticalPadding: 8,
               title: 'Hidden people',
               subtitle: '${_people.length}',
               onTap: () => _hidden('Hidden people', _people),
             ),
             DesignRow(
+              verticalPadding: 8,
               title: 'Who can see my posts',
               subtitle: _audience,
               onTap: () async {

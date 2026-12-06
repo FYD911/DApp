@@ -48,7 +48,7 @@ class _Pl09LiveRoundScreenState extends State<Pl09LiveRoundScreen> {
         DesignPanel(
           strong: true,
           child: ScreenColumn(
-            gap: 10,
+            gap: 8.5,
             children: [
               const Text(
                 'Round 2 of 4',

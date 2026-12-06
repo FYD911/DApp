@@ -27,7 +27,7 @@ class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
         ScreenColumn(
           gap: 8,
           children: [
-            for (final (title, detail, route, icon)
+            for (final (title, detail, route, _)
                 in (_calendar
                     ? [
                         nearbyPlanEvents[1],
@@ -35,17 +35,36 @@ class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
                         nearbyPlanEvents[2],
                       ]
                     : nearbyPlanEvents))
-              DesignRow(
-                title: title,
-                subtitle:
-                    detail +
-                    (route.endsWith('07')
-                        ? ' · A\$[PRICE]'
-                        : route.endsWith('09')
-                        ? ' · Free'
-                        : ''),
-                icon: icon,
+              InkWell(
+                borderRadius: BorderRadius.circular(20),
                 onTap: () => context.push(route),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 92),
+                  child: DesignPanel(
+                    child: ScreenColumn(
+                      gap: 10,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0,
+                          ),
+                        ),
+                        DesignCopy(
+                          detail +
+                              (route.endsWith('07')
+                                  ? r' · A$[PRICE]'
+                                  : route.endsWith('09')
+                                  ? ' · Free'
+                                  : ''),
+                          size: 13,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
           ],
         ),

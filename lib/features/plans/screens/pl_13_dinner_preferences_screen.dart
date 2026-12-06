@@ -54,6 +54,7 @@ class _Pl13DinnerPreferencesScreenState
         ),
         ChatToggle(
           'Step-free access',
+          greyOff: true,
           value: _stepFree,
           onChanged: (value) => setState(() => _stepFree = value),
         ),

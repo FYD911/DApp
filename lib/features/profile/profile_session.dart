@@ -17,3 +17,5 @@ final profileBadgeProvider = StateProvider<Set<String>>(
   (ref) => const {'Verified', 'Signals', 'Coaching week 4'},
 );
 final profileDateChangeProvider = StateProvider<DateTime?>((ref) => null);
+
+final profileStoryQuestProvider = StateProvider<bool>((ref) => false);

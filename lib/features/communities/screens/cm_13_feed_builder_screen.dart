@@ -52,23 +52,28 @@ class _Cm13FeedBuilderScreenState extends State<Cm13FeedBuilderScreen> {
           gap: 8,
           children: [
             DesignRow(
+              verticalPadding: 8,
               title: 'Age',
               subtitle: _age,
               onTap: () => _edit('Age', _age, (value) => _age = value),
             ),
             DesignRow(
+              verticalPadding: 8,
               title: 'Location',
               subtitle: _location,
               onTap: () =>
                   _edit('Location', _location, (value) => _location = value),
             ),
             DesignRow(
+              verticalPadding: 8,
               title: 'Interests',
               subtitle: _interests,
               onTap: () =>
                   _edit('Interests', _interests, (value) => _interests = value),
             ),
             ChatToggle(
+              verticalPadding: 8,
+              minHeight: 52,
               'Verified only',
               value: _verified,
               onChanged: (value) => setState(() => _verified = value),

@@ -35,7 +35,10 @@ class MainTabShell extends StatelessWidget {
         !showNav &&
         (location.startsWith('/chats/') ||
             location.startsWith('/communities/') ||
-            location.startsWith('/plans/'));
+            location.startsWith('/plans/') ||
+            location == '/profile/pr-27' ||
+            location == '/settings/st-02' ||
+            location == '/settings/st-03');
     return Scaffold(
       body: DesignBackdrop(
         child: SafeArea(
@@ -197,7 +200,10 @@ class DiscoverPage extends StatelessWidget {
                       'likes' => MainTab.likes.path,
                       'chats' => MainTab.chats.path,
                       'plans' => MainTab.plans.path,
-                      'profile' => MainTab.profile.path,
+                      'profile' || 'safety' => MainTab.profile.path,
+                      'settings' when path != '/settings/st-01' =>
+                        '/settings/st-01',
+                      'settings' => MainTab.profile.path,
                       'communities' when path != '/communities/cm-01' =>
                         '/communities/cm-01',
                       _ => discoverHome,

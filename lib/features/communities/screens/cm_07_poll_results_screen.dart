@@ -13,7 +13,7 @@ class Cm07PollResultsScreen extends StatelessWidget {
       children: [
         const DesignHeading('Best first date?'),
         const ScreenColumn(
-          gap: 10,
+          gap: 4,
           children: [
             DesignProgress('Coffee and a walk', '46%', .46),
             DesignProgress('Dinner', '31%', .31),

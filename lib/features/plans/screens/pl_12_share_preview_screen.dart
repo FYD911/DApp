@@ -18,17 +18,19 @@ class Pl12SharePreviewScreen extends ConsumerWidget {
       body: ScreenColumn(
         children: [
           const DesignHeading('What Mum will see'),
-          ScreenColumn(
-            gap: 8,
-            children: [
-              for (final (label, value) in [
-                ('Who', 'Ava, 27 (first name only)'),
-                ('Where', time.$2),
-                ('When', time.$1),
-                ('Check-in', 'You will confirm you are safe'),
-              ])
-                DesignRow(title: label, subtitle: value),
-            ],
+          DesignPanel(
+            child: ScreenColumn(
+              gap: 8,
+              children: [
+                for (final (label, value) in [
+                  ('Who', 'Ava, 27 (first name only)'),
+                  ('Where', time.$2),
+                  ('When', time.$1),
+                  ('Check-in', 'You will confirm you are safe'),
+                ])
+                  DesignRow(title: label, subtitle: value),
+              ],
+            ),
           ),
           const DesignCopy('Mum does not see your chats or profile.', size: 13),
         ],

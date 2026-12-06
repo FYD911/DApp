@@ -23,7 +23,7 @@ class _Pl05CheckInScreenState extends ConsumerState<Pl05CheckInScreen> {
     body: ScreenColumn(
       children: [
         const ChatHero(
-          icon: 'on-28-status',
+          icon: 'dating',
           title: 'How was it?',
           subtitle: 'Only you see this.',
         ),

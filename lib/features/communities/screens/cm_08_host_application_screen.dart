@@ -39,7 +39,7 @@ class _Cm08HostApplicationScreenState extends State<Cm08HostApplicationScreen> {
           hint: '3 years running a run club',
           controller: _experience,
         ),
-        const DesignNotice('device-check', 'Hosts need ID verification.'),
+        const DesignNotice('rules-safe', 'Hosts need ID verification.'),
       ],
     ),
     footer: AppButton(

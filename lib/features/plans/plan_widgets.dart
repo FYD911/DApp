@@ -24,12 +24,14 @@ class PlanPerson extends StatelessWidget {
     this.detail, {
     required this.initial,
     this.size = 48,
+    this.accentDetail = false,
     super.key,
   });
   final String name;
   final String detail;
   final String initial;
   final double size;
+  final bool accentDetail;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -57,7 +59,17 @@ class PlanPerson extends StatelessWidget {
                 letterSpacing: 0,
               ),
             ),
-            DesignCopy(detail, size: 13),
+            if (accentDetail)
+              Text(
+                detail,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: designPink,
+                  letterSpacing: 0,
+                ),
+              )
+            else
+              DesignCopy(detail, size: 13),
           ],
         ),
       ),
@@ -66,9 +78,15 @@ class PlanPerson extends StatelessWidget {
 }
 
 class PlanTimeline extends StatelessWidget {
-  const PlanTimeline({required this.steps, required this.completed, super.key});
+  const PlanTimeline({
+    required this.steps,
+    required this.completed,
+    this.stepPadding = 12,
+    super.key,
+  });
   final List<(String, String)> steps;
   final int completed;
+  final double stepPadding;
 
   @override
   Widget build(BuildContext context) => ScreenColumn(
@@ -125,7 +143,7 @@ class PlanTimeline extends StatelessWidget {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: EdgeInsets.only(bottom: stepPadding),
                   child: ScreenColumn(
                     gap: 2,
                     children: [

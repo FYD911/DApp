@@ -113,71 +113,18 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
                 ),
               ],
             ),
-            _ => DesignPanel(
-              child: Column(
-                spacing: 10,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    spacing: 12,
-                    children: [
-                      const ChatInitial('Noah', size: 40),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Noah',
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            DesignCopy(
-                              widget.group == 0
-                                  ? '#hiking · 2h'
-                                  : 'Group discussion · 2h',
-                              size: 12.5,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    widget.group == 0
-                        ? 'Dandenongs this Saturday, 8 am. Who is in?'
-                        : 'What should we plan for our next get-together?',
-                    style: const TextStyle(fontSize: 15, height: 1.5),
-                  ),
-                  Row(
-                    spacing: 12,
-                    children: [
-                      InkWell(
-                        onTap: () => setState(() => _liked = !_liked),
-                        child: Row(
-                          spacing: 4,
-                          children: [
-                            Icon(
-                              _liked ? Icons.favorite : Icons.favorite_border,
-                              size: 18,
-                              color: AppColors.hot,
-                            ),
-                            DesignCopy(_liked ? '25' : '24', size: 13),
-                          ],
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () => context.push('/communities/cm-05'),
-                        child: const Row(
-                          spacing: 4,
-                          children: [
-                            DesignIcon('space-coffee', 18),
-                            DesignCopy('8', size: 13),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+            _ => CommunityPostCard(
+              author: 'Noah',
+              topic: widget.group == 0
+                  ? '#hiking · 2h'
+                  : 'Group discussion · 2h',
+              message: widget.group == 0
+                  ? 'Dandenongs this Saturday, 8 am. Who is in?'
+                  : 'What should we plan for our next get-together?',
+              likes: _liked ? '25' : '24',
+              comments: '8',
+              onLike: () => setState(() => _liked = !_liked),
+              onComments: () => context.push('/communities/cm-05'),
             ),
           },
         ],

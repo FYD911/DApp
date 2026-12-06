@@ -38,7 +38,7 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
                 children: [
                   PlanPerson(
                     '${time.$3} with Ava',
-                    '${time.$1} · ${time.$2}',
+                    '${time.$1.replaceFirst(', ', ' · ')} · ${time.$2}',
                     initial: 'A',
                   ),
                   _PlanLink(
@@ -106,7 +106,7 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
                   ),
               ],
             ),
-          DesignCopy('Events near you', weight: FontWeight.w700),
+          const DesignSectionLabel('Events near you'),
           ScreenColumn(
             gap: 8,
             children: [
@@ -116,6 +116,7 @@ class _Pl01HomeScreenState extends ConsumerState<Pl01HomeScreen> {
                 DesignRow(
                   title: title,
                   subtitle: detail,
+                  verticalPadding: 8,
                   onTap: () => context.push(route),
                 ),
             ],

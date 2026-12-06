@@ -18,16 +18,21 @@ class Pl04DetailScreen extends ConsumerWidget {
       title: 'Plan detail',
       body: ScreenColumn(
         children: [
-          PlanPerson(
-            '${time.$3} with Ava',
-            'Confirmed by both',
-            initial: 'A',
-            size: 52,
+          DesignPanel(
+            strong: true,
+            child: PlanPerson(
+              '${time.$3} with Ava',
+              'Confirmed by both',
+              initial: 'A',
+              size: 52,
+              accentDetail: true,
+            ),
           ),
           ScreenColumn(
             gap: 8,
             children: [
               DesignRow(
+                verticalPadding: 8,
                 title: time.$1,
                 subtitle: 'Added to calendar',
                 icon: 'birth-calendar',
@@ -38,15 +43,17 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
+                verticalPadding: 8,
                 title: time.$2,
                 subtitle: time.$4,
-                icon: 'discover-distance',
+                icon: 'plan-pin',
                 onTap: () => showChatNotice(context, time.$2, time.$4),
               ),
               DesignRow(
+                verticalPadding: 8,
                 title: 'Reminders',
                 subtitle: '24 h and 2 h before',
-                icon: 'waitlist-calendar',
+                icon: 'plan-bell',
                 onTap: () => showChatNotice(
                   context,
                   'Reminders',
@@ -54,9 +61,10 @@ class Pl04DetailScreen extends ConsumerWidget {
                 ),
               ),
               DesignRow(
+                verticalPadding: 8,
                 title: 'Share my date',
                 subtitle: 'With Mum',
-                icon: 'recovery-phone',
+                icon: 'rules-safe',
                 onTap: () => context.push('/plans/pl-12'),
               ),
             ],

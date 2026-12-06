@@ -59,6 +59,7 @@ class CommunityPostCard extends StatelessWidget {
     required this.message,
     required this.likes,
     required this.comments,
+    this.padding = const EdgeInsets.all(16),
     this.onLike,
     this.onComments,
     super.key,
@@ -68,12 +69,14 @@ class CommunityPostCard extends StatelessWidget {
   final String topic;
   final String message;
   final String likes;
+  final EdgeInsetsGeometry padding;
   final String comments;
   final VoidCallback? onLike;
   final VoidCallback? onComments;
 
   @override
   Widget build(BuildContext context) => DesignPanel(
+    padding: padding,
     child: Column(
       spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,7 +117,7 @@ class CommunityPostCard extends StatelessWidget {
                   const Icon(
                     Icons.favorite_border,
                     size: 18,
-                    color: AppColors.hot,
+                    color: AppColors.muted,
                   ),
                   DesignCopy(likes, size: 13),
                 ],
@@ -125,7 +128,7 @@ class CommunityPostCard extends StatelessWidget {
               child: Row(
                 spacing: 4,
                 children: [
-                  const DesignIcon('space-coffee', 18),
+                  const DesignIcon('chat-bubble-muted', 18),
                   DesignCopy(comments, size: 13),
                 ],
               ),

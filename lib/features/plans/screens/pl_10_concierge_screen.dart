@@ -13,7 +13,7 @@ class Pl10ConciergeScreen extends StatelessWidget {
     body: ScreenColumn(
       children: [
         const ChatHero(
-          icon: 'recovery-phone',
+          icon: 'likes-plus',
           title: 'Concierge introduction',
           subtitle:
               'Our team hand-picks one introduction and books the first date.',

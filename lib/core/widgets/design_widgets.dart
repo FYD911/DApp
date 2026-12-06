@@ -577,11 +577,7 @@ class DesignPill extends StatelessWidget {
               ? AppColors.actionGradient
               : null,
           color: selected == true && !accentSelection ? AppColors.dark : null,
-          shape: StadiumBorder(
-            side: selected == true && !accentSelection
-                ? const BorderSide(color: AppColors.outline)
-                : BorderSide.none,
-          ),
+          shape: const StadiumBorder(),
         ),
         child: InkWell(
           onTap: onPressed,
@@ -665,7 +661,12 @@ class _DesignTextDialogState extends State<_DesignTextDialog> {
 }
 
 class DesignSwitch extends StatelessWidget {
-  const DesignSwitch({required this.enabled, this.locked = false});
+  const DesignSwitch({
+    required this.enabled,
+    this.locked = false,
+    this.greyOff = false,
+  });
+  final bool greyOff;
   final bool locked;
   final bool enabled;
 
@@ -678,7 +679,11 @@ class DesignSwitch extends StatelessWidget {
       borderRadius: BorderRadius.circular(13),
       color: locked
           ? const Color(0xff84224f)
-          : (enabled ? null : AppColors.deepPurple),
+          : (enabled
+                ? null
+                : greyOff
+                ? AppColors.outline
+                : AppColors.deepPurple),
       gradient: enabled && !locked ? AppColors.actionGradient : null,
     ),
     child: AnimatedAlign(
@@ -688,7 +693,9 @@ class DesignSwitch extends StatelessWidget {
       alignment: enabled ? Alignment.centerRight : Alignment.centerLeft,
       child: CircleAvatar(
         radius: 10,
-        backgroundColor: locked ? const Color(0xff998992) : AppColors.text,
+        backgroundColor: locked || (greyOff && !enabled)
+            ? const Color(0xff998992)
+            : AppColors.text,
       ),
     ),
   );
@@ -928,4 +935,13 @@ class DesignDashedBorder extends CustomPainter {
 
   @override
   bool shouldRepaint(DesignDashedBorder oldDelegate) => false;
+}
+
+class DesignSectionLabel extends StatelessWidget {
+  const DesignSectionLabel(this.label, {super.key});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) =>
+      DesignCopy(label, size: 14, weight: FontWeight.w600, height: 1.25);
 }

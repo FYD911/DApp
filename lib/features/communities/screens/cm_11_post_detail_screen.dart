@@ -51,59 +51,68 @@ class _Cm11PostDetailScreenState extends State<Cm11PostDetailScreen> {
                 ],
               ),
             ),
-            DesignPanel(
-              child: ScreenColumn(
-                gap: 4,
-                children: [
-                  Text('Ethan', style: TextStyle(fontWeight: FontWeight.w700)),
-                  Text('Yes, the more the merrier.'),
-                ],
+            Padding(
+              padding: EdgeInsets.only(left: 13),
+              child: DesignPanel(
+                child: ScreenColumn(
+                  gap: 4,
+                  children: [
+                    Text(
+                      'Ethan',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text('Yes, the more the merrier.'),
+                  ],
+                ),
               ),
             ),
           ],
         ),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            DesignPill(
-              'Love',
-              selected: _loved,
-              onPressed: () => setState(() => _loved = !_loved),
-            ),
-            DesignPill('Award', onPressed: _award),
-            DesignPill(
-              'Save',
-              selected: _saved,
-              onPressed: () => setState(() => _saved = !_saved),
-            ),
-            DesignPill(
-              'Share',
-              onPressed: () => showChatNotice(
-                context,
-                'Share',
-                'Community post link ready to share.',
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              DesignPill(
+                'Love',
+                selected: _loved,
+                onPressed: () => setState(() => _loved = !_loved),
               ),
-            ),
-            DesignPill(
-              'Report',
-              onPressed: () async {
-                if (await confirmChatAction(
+              DesignPill('Award', onPressed: _award),
+              DesignPill(
+                'Save',
+                selected: _saved,
+                onPressed: () => setState(() => _saved = !_saved),
+              ),
+              DesignPill(
+                'Share',
+                onPressed: () => showChatNotice(
+                  context,
+                  'Share',
+                  'Community post link ready to share.',
+                ),
+              ),
+              DesignPill(
+                'Report',
+                onPressed: () async {
+                  if (await confirmChatAction(
+                        context,
+                        'Report post',
+                        'Send this post for review?',
+                        'Report',
+                      ) &&
+                      context.mounted) {
+                    showChatNotice(
                       context,
-                      'Report post',
-                      'Send this post for review?',
-                      'Report',
-                    ) &&
-                    context.mounted) {
-                  showChatNotice(
-                    context,
-                    'Report received',
-                    'Thanks for letting us know.',
-                  );
-                }
-              },
-            ),
-          ],
+                      'Report received',
+                      'Thanks for letting us know.',
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ],
     ),

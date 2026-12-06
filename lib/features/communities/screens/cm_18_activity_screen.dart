@@ -21,6 +21,7 @@ class Cm18ActivityScreen extends StatelessWidget {
               ('Omar', 32, 'replied in a thread you joined', '3h'),
             ])
               DesignRow(
+                minHeight: 67,
                 title: '$name, $age',
                 subtitle: detail,
                 leading: CommunityInitial(name),

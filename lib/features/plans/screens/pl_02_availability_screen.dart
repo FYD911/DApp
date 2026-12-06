@@ -26,8 +26,13 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
     title: "Availability",
     body: ScreenColumn(
       children: [
-        const DesignHeading('When are you free?'),
-        const DesignCopy('Only times you both pick will show.'),
+        const ScreenColumn(
+          gap: 8,
+          children: [
+            DesignHeading('When are you free?'),
+            DesignCopy('Only times you both pick will show.'),
+          ],
+        ),
         Row(
           spacing: 8,
           children: [
@@ -45,17 +50,12 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => _toggle(_days, day),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 9),
                       decoration: BoxDecoration(
                         color: _days.contains(day) ? null : AppColors.surface,
                         gradient: _days.contains(day)
                             ? AppColors.actionGradient
                             : null,
-                        border: Border.all(
-                          color: _days.contains(day)
-                              ? AppColors.hot
-                              : AppColors.outline,
-                        ),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
@@ -82,17 +82,27 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
           selected: _dayParts,
           onSelect: (value) => _toggle(_dayParts, value),
         ),
-        const DesignCopy('Areas', weight: FontWeight.w700),
-        PlanChoices(
-          const ['South Melbourne', 'Fitzroy', 'CBD'],
-          selected: _areas,
-          onSelect: (value) => _toggle(_areas, value),
+        ScreenColumn(
+          gap: 8,
+          children: [
+            const DesignSectionLabel('Areas'),
+            PlanChoices(
+              const ['South Melbourne', 'Fitzroy', 'CBD'],
+              selected: _areas,
+              onSelect: (value) => _toggle(_areas, value),
+            ),
+          ],
         ),
-        const DesignCopy('Date type', weight: FontWeight.w700),
-        PlanChoices(
-          const ['Coffee', 'Walk', 'Dinner'],
-          selected: _types,
-          onSelect: (value) => _toggle(_types, value),
+        ScreenColumn(
+          gap: 8,
+          children: [
+            const DesignSectionLabel('Date type'),
+            PlanChoices(
+              const ['Coffee', 'Walk', 'Dinner'],
+              selected: _types,
+              onSelect: (value) => _toggle(_types, value),
+            ),
+          ],
         ),
       ],
     ),

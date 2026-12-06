@@ -59,6 +59,7 @@ class _Cm15FollowersScreenState extends State<Cm15FollowersScreen> {
         ),
         ChatToggle(
           'Approve follow requests automatically',
+          greyOff: true,
           value: _auto,
           onChanged: (value) => setState(() => _auto = value),
         ),

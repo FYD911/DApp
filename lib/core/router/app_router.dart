@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/settings/screens/st_01_home_screen.dart';
+import '../../features/profile/screens/pr_22_lifestyle_photos_screen.dart';
+import '../../features/profile/screens/pr_23_polls_screen.dart';
+import '../../features/profile/screens/pr_24_video_prompts_screen.dart';
+import '../../features/profile/screens/pr_25_friend_take_screen.dart';
+import '../../features/profile/screens/pr_26_signals_screen.dart';
+import '../../features/profile/screens/pr_27_date_ideas_screen.dart';
+import '../../features/profile/screens/pr_28_personality_explorer_screen.dart';
+import '../../features/profile/screens/pr_29_credit_quests_screen.dart';
+import '../../features/profile/screens/pr_30_photo_insights_screen.dart';
 import '../../features/profile/screens/pr_12_photo_prompts_screen.dart';
 import '../../features/profile/screens/pr_13_identity_screen.dart';
 import '../../features/profile/screens/pr_14_basics_screen.dart';
@@ -768,6 +778,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/profile/pr-21',
             builder: (_, _) => const Pr21ChallengesScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-22',
+            builder: (_, _) => const Pr22LifestylePhotosScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-23',
+            builder: (_, _) => const Pr23PollsScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-24',
+            builder: (_, _) => const Pr24VideoPromptsScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-25',
+            builder: (_, _) => const Pr25FriendTakeScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-26',
+            builder: (_, _) => const Pr26SignalsScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-27',
+            builder: (_, _) => const Pr27DateIdeasScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-28',
+            builder: (_, _) => const Pr28PersonalityExplorerScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-29',
+            builder: (_, _) => const Pr29CreditQuestsScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-30',
+            builder: (_, _) => const Pr30PhotoInsightsScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-01',
+            builder: (_, _) => const St01HomeScreen(),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

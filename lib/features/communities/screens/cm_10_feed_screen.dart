@@ -56,6 +56,7 @@ class _Cm10FeedScreenState extends State<Cm10FeedScreen> {
             ),
         ])
           CommunityPostCard(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13.5),
             author: name,
             topic: '#hiking · 2h',
             message: message,
