@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/widgets/app_widgets.dart';
+import '../../../core/widgets/design_widgets.dart';
+import '../../discover/discover_widgets.dart';
+import '../settings_widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../data/repositories/mock_repository.dart';
+import '../../profile/profile_widgets.dart';
+
+class St08VisibilityPreviewScreen extends ConsumerStatefulWidget {
+  const St08VisibilityPreviewScreen({super.key});
+  @override
+  ConsumerState<St08VisibilityPreviewScreen> createState() =>
+      _St08VisibilityPreviewScreenState();
+}
+
+class _St08VisibilityPreviewScreenState
+    extends ConsumerState<St08VisibilityPreviewScreen> {
+  String _zone = 'Marriage';
+  @override
+  Widget build(BuildContext context) {
+    final repo = ref.watch(mockRepositoryProvider);
+    final blurred = _zone == 'Marriage';
+    return SettingsPage(
+      title: 'Visibility preview',
+      body: ScreenColumn(
+        children: [
+          ProfilePicker(
+            const ['Dating', 'Marriage'],
+            selected: _zone,
+            onSelect: (value) => setState(() => _zone = value),
+          ),
+          ProfilePhoto(
+            profile: repo.discoverProfile('person-1'),
+            height: 340,
+            portraitOpacity: blurred ? .18 : .55,
+            overlay: Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
+                  children: [
+                    const DesignHeading('Zara, 29', size: 22),
+                    DesignCopy(
+                      blurred
+                          ? 'Photos blurred · first name only'
+                          : 'Profile visible',
+                      size: 13,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          DesignCopy('This is how people in $_zone see you.', size: 13),
+        ],
+      ),
+      footer: AppButton(
+        'AI settings',
+        onPressed: () => context.push('/settings/st-05'),
+      ),
+    );
+  }
+}

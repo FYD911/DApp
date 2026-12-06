@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/settings/screens/st_02_privacy_screen.dart';
+import '../../features/settings/screens/st_03_zones_screen.dart';
+import '../../features/settings/screens/st_04_notifications_screen.dart';
+import '../../features/settings/screens/st_05_ai_screen.dart';
+import '../../features/settings/screens/st_06_account_screen.dart';
+import '../../features/settings/screens/st_07_subscription_screen.dart';
+import '../../features/settings/screens/st_08_visibility_preview_screen.dart';
+import '../../features/settings/screens/st_09_contact_exclusion_screen.dart';
+import '../../features/settings/screens/st_10_discovery_screen.dart';
+import '../../features/settings/screens/st_11_data_export_screen.dart';
 import '../../features/settings/screens/st_01_home_screen.dart';
 import '../../features/profile/screens/pr_22_lifestyle_photos_screen.dart';
 import '../../features/profile/screens/pr_23_polls_screen.dart';
@@ -818,6 +828,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/settings/st-01',
             builder: (_, _) => const St01HomeScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-02',
+            builder: (_, _) => const St02PrivacyScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-03',
+            builder: (_, _) => const St03ZonesScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-04',
+            builder: (_, _) => const St04NotificationsScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-05',
+            builder: (_, _) => const St05AiScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-06',
+            builder: (_, _) => const St06AccountScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-07',
+            builder: (_, _) => const St07SubscriptionScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-08',
+            builder: (_, _) => const St08VisibilityPreviewScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-09',
+            builder: (_, _) => const St09ContactExclusionScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-10',
+            builder: (_, _) => const St10DiscoveryScreen(),
+          ),
+          GoRoute(
+            path: '/settings/st-11',
+            builder: (_, _) => const St11DataExportScreen(),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

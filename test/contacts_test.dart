@@ -140,6 +140,16 @@ void main() {
         "/profile/pr-29": "Credit quests",
         "/profile/pr-30": "Photo insights",
         '/settings/st-01': 'Settings',
+        '/settings/st-02': 'Privacy and visibility',
+        '/settings/st-03': 'Zones',
+        '/settings/st-04': 'Notifications',
+        '/settings/st-05': 'AI settings',
+        '/settings/st-06': 'Account',
+        '/settings/st-07': 'Subscription',
+        '/settings/st-08': 'Visibility preview',
+        '/settings/st-09': 'Contact exclusion',
+        '/settings/st-10': 'Discovery settings',
+        '/settings/st-11': 'Export and deletion status',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -176,6 +186,8 @@ void main() {
           if (entry.key.startsWith('/chats/') ||
               entry.key.startsWith('/communities/') ||
               entry.key == '/profile/pr-27' ||
+              entry.key == '/settings/st-02' ||
+              entry.key == '/settings/st-03' ||
               (entry.key.startsWith('/plans/') &&
                   !const [
                     '/plans/pl-08',

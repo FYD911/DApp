@@ -62,8 +62,8 @@ class Pr01HomeScreen extends StatelessWidget {
               ('Wallet', 'Credits, boosts', '/profile/pr-10'),
               ('Signals', '5 of 7 this month', ''),
               ('Photo insights', 'Which photo works best', '/profile/pr-12'),
-              ('Safety Centre', 'Tools and reports', '/chats/ch-13'),
-              ('Settings', '', ''),
+              ('Safety Centre', 'Tools and reports', '/safety/sf-01'),
+              ('Settings', '', '/settings/st-01'),
             ])
               DesignRow(
                 title: title,
@@ -71,8 +71,6 @@ class Pr01HomeScreen extends StatelessWidget {
                 onTap: () {
                   if (route.isNotEmpty) {
                     context.push(route);
-                  } else if (title == 'Settings') {
-                    showProfileSettings(context);
                   } else {
                     showChatNotice(context, title, detail);
                   }

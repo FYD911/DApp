@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/widgets/app_widgets.dart';
+import '../../../core/widgets/design_widgets.dart';
+import '../settings_widgets.dart';
+
+class St02PrivacyScreen extends StatelessWidget {
+  const St02PrivacyScreen({super.key});
+  @override
+  Widget build(BuildContext context) => SettingsPage(
+    title: "Privacy and visibility",
+    footerBand: true,
+    body: ScreenColumn(
+      children: [
+        const DesignHeading('Privacy'),
+        const ScreenColumn(
+          gap: 8,
+          children: [
+            SettingsChoice('Who can message me', 'Verified people', [
+              'Verified people',
+              'Matches',
+              'Nobody',
+            ]),
+            SettingsToggle(
+              'My Move',
+              initial: false,
+              subtitle: 'Only I message first',
+            ),
+            SettingsToggle('Incognito in Dating', initial: false),
+            SettingsToggle('Incognito in Marriage', initial: true),
+            SettingsToggle('Show online status', initial: false),
+            SettingsToggle('Hide my age', initial: false),
+            SettingsToggle('Let others recommend my profile', initial: true),
+            SettingsLink('Chat export', '', '/chats/ch-18'),
+          ],
+        ),
+      ],
+    ),
+    footer: AppButton(
+      "Visibility preview",
+      onPressed: () => context.push('/settings/st-08'),
+    ),
+  );
+}

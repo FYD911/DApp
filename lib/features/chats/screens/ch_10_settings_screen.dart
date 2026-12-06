@@ -77,11 +77,7 @@ class Ch10SettingsScreen extends ConsumerWidget {
       ),
       footer: AppButton(
         'Privacy and visibility',
-        onPressed: () => showChatNotice(
-          context,
-          'Privacy and visibility',
-          'Read receipts and online visibility are controlled by your chat settings.',
-        ),
+        onPressed: () => context.push('/settings/st-02'),
       ),
     );
   }
