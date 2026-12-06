@@ -177,6 +177,7 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
               ('Chat export', '/chats/ch-18'),
               ('New group chat', '/chats/ch-20'),
               ('Team inbox', '/chats/ch-16'),
+              ('Screenshot detected', '/sheets/sh-44'),
             ])
               ListTile(
                 title: Text(label),
@@ -186,7 +187,12 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
         ),
       ),
     );
-    if (mounted && route != null) context.push(route);
+    if (!mounted || route == null) return;
+    if (route == '/sheets/sh-44') {
+      await openDesignSheet(context, 44);
+    } else {
+      context.push(route);
+    }
   }
 
   @override

@@ -73,26 +73,13 @@ class Ds12SpaceStackScreen extends ConsumerWidget {
       footer: AppButton(
         'Join or leave a space',
         onPressed: () async {
-          final change = await showDialog<bool>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(
-                joined ? 'Leave ${space.title}?' : 'Join ${space.title}?',
-              ),
-              content: Text(space.description),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context, true),
-                  child: Text(joined ? 'Leave space' : 'Join space'),
-                ),
-              ],
-            ),
+          final change = await openDesignSheet(
+            context,
+            42,
+            title: joined ? 'Leave ${space.title}?' : 'Join ${space.title}?',
+            detail: space.description,
           );
-          if (!context.mounted || change != true) return;
+          if (!context.mounted || change?.confirmed != true) return;
           session.toggleSpace(space.id);
           showDiscoverMessage(
             context,

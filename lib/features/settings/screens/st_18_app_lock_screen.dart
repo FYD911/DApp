@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -5,7 +6,6 @@ import '../../chats/chat_widgets.dart';
 import '../settings_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../settings_session.dart';
-import '../../profile/profile_widgets.dart';
 
 class St18AppLockScreen extends ConsumerWidget {
   const St18AppLockScreen({super.key});
@@ -25,10 +25,8 @@ class St18AppLockScreen extends ConsumerWidget {
     footer: AppButton(
       'Log out: remember or forget this device',
       onPressed: () async {
-        final choice = await pickProfileValue(context, 'Log out', const [
-          'Remember this device',
-          'Forget this device',
-        ]);
+        final result = await openDesignSheet(context, 41);
+        final choice = result?.confirmed == true ? result?.choice : null;
         if (context.mounted && choice != null) {
           ref
               .read(settingsChoiceProvider.notifier)

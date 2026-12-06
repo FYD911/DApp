@@ -72,6 +72,16 @@ class Ds01DiscoverScreen extends ConsumerWidget {
             subtitle:
                 '${repo.likes.length} new likes · ${repo.unreadCount} unread · Week ${repo.coachingWeek} of coaching',
             onTap: () => context.push('/discover/ds-22'),
+            trailing: IconButton(
+              tooltip: 'In-app notification',
+              icon: const Icon(Icons.notifications_none_rounded),
+              onPressed: () async {
+                final result = await openDesignSheet(context, 47);
+                if (context.mounted && result?.confirmed == true) {
+                  context.push('/chats/ch-02');
+                }
+              },
+            ),
           ),
           if (profile != null)
             ProfileSwipeCard(

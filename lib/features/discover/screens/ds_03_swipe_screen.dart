@@ -69,7 +69,14 @@ class _Ds03SwipeScreenState extends ConsumerState<Ds03SwipeScreen> {
                 if (result!.choice == "Don't recommend again") {
                   movePast(() => session.hide(profile.person.id));
                 } else {
-                  movePast(() => session.pass(profile.person.id));
+                  session.pass(profile.person.id);
+                  final undo = await openDesignSheet(context, 49);
+                  if (!mounted) return;
+                  if (undo?.confirmed == true) {
+                    session.rewind(profile.person.id);
+                  } else if (ref.read(discoverPoolProvider).isEmpty) {
+                    context.pushReplacement('/discover/ds-06');
+                  }
                 }
               },
               onLike: () async {

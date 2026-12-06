@@ -29,6 +29,18 @@ class St01HomeScreen extends StatelessWidget {
             '/settings/st-${number.toString().padLeft(2, '0')}',
           ),
         DesignRow(
+          title: 'Report a bug',
+          subtitle: '',
+          onTap: () async {
+            final result = await openDesignSheet(context, 48);
+            if (context.mounted && result?.confirmed == true) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Demo bug report saved')),
+              );
+            }
+          },
+        ),
+        DesignRow(
           title: 'Rate the app',
           subtitle: '',
           onTap: () async {

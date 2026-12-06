@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -71,6 +72,15 @@ class _On10VoiceInterviewScreenState
     hasHeroIcon: true,
     footerBottom: 16,
     title: 'AI voice interview',
+    onBack: () async {
+      final result = await openDesignSheet(context, 45);
+      if (!mounted || result?.confirmed != true) return;
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/onboarding/on-09');
+      }
+    },
     body: Column(
       spacing: 14,
       crossAxisAlignment: CrossAxisAlignment.stretch,

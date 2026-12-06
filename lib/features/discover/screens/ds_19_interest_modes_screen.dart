@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,29 +43,7 @@ class Ds19InterestModesScreen extends ConsumerWidget {
       ),
       footer: AppButton(
         'Modes compatibility sheet',
-        onPressed: () => showModalBottomSheet<void>(
-          context: context,
-          showDragHandle: true,
-          builder: (context) => SafeArea(
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-              children: [
-                const DesignHeading('Modes compatibility', size: 24),
-                for (final (name, detail, _) in modes)
-                  ListTile(
-                    title: Text(name),
-                    subtitle: Text(detail),
-                    selected: selected == name,
-                    onTap: () {
-                      ref.read(interestModeProvider.notifier).state = name;
-                      Navigator.pop(context);
-                    },
-                  ),
-              ],
-            ),
-          ),
-        ),
+        onPressed: () => openDesignSheet(context, 46),
       ),
     );
   }

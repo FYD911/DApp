@@ -123,6 +123,7 @@ class Ds04ProfileScreen extends ConsumerWidget {
                                     result!.note.trim(),
                                   );
                               showDiscoverMessage(context, 'Liked $name');
+                              await openDesignSheet(context, 43);
                             },
                       icon: const Icon(Icons.favorite_border_rounded),
                     ),

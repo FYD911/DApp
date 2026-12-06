@@ -38,6 +38,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.bodySidePadding = 18,
     this.bodyTopPadding = 8,
     this.hasHeroIcon = false,
+    this.onBack,
     super.key,
   });
 
@@ -49,6 +50,7 @@ class OnboardingScaffold extends StatelessWidget {
   final double bodySidePadding;
   final double bodyTopPadding;
   final bool hasHeroIcon;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -63,13 +65,15 @@ class OnboardingScaffold extends StatelessWidget {
                 DesignTopBar(
                   title: title ?? '',
                   leading: leading,
-                  onBack: () {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else {
-                      context.go('/onboarding/on-01');
-                    }
-                  },
+                  onBack:
+                      onBack ??
+                      () {
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go('/onboarding/on-01');
+                        }
+                      },
                 ),
                 Expanded(
                   child: DesignEntry(

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -48,8 +49,12 @@ class Ds20ExploreMoreScreen extends ConsumerWidget {
           DesignRow(
             title: 'Why you matched',
             subtitle: 'Same values on family and faith',
-            onTap: () =>
-                context.push('/discover/ds-07?profile=${profile.person.id}'),
+            onTap: () async {
+              final result = await openDesignSheet(context, 50);
+              if (context.mounted && result?.confirmed == true) {
+                context.push('/discover/ds-07?profile=${profile.person.id}');
+              }
+            },
           ),
           const Wrap(
             spacing: 8,
