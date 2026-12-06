@@ -76,7 +76,21 @@ class _Pr03VoiceAiScreenState extends ConsumerState<Pr03VoiceAiScreen> {
               DesignRow(
                 title: 'Redo the AI interview',
                 subtitle: 'Rewrites your profile draft',
-                onTap: () => context.push('/onboarding/on-33'),
+                onTap: () async {
+                  const key = 'Dating:About me';
+                  final draft = await editDesignText(
+                    context,
+                    title: 'Redo the AI interview',
+                    initialValue:
+                        ref.read(profileTextProvider)[key] ??
+                        'Weekend market regular…',
+                  );
+                  if (mounted && draft != null) {
+                    ref
+                        .read(profileTextProvider.notifier)
+                        .update((values) => {...values, key: draft});
+                  }
+                },
               ),
               if (hasVoice)
                 DesignRow(

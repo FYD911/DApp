@@ -13,10 +13,7 @@ class Pl23PartnerTicketsScreen extends StatelessWidget {
     body: ScreenColumn(
       children: [
         const DesignHeading('More events nearby'),
-        const DesignNotice(
-          'birth-info',
-          'Sold by our partners. Opens their website.',
-        ),
+        const DesignCopy('Sold by our partners. Opens their website.'),
         ScreenColumn(
           gap: 8,
           children: [
@@ -24,12 +21,25 @@ class Pl23PartnerTicketsScreen extends StatelessWidget {
               ('Rooftop cinema', r'Fri 13 Dec · from A$[PRICE] · partner'),
               ('Comedy night', 'Sat 14 Dec · partner'),
             ])
-              DesignRow(
-                title: name,
-                subtitle: detail,
-                icon: 'birth-calendar',
+              InkWell(
+                borderRadius: BorderRadius.circular(20),
                 onTap: () =>
-                    showChatNotice(context, name, '$detail • Demo listing'),
+                    showChatNotice(context, name, '$detail · Demo listing'),
+                child: DesignPanel(
+                  child: ScreenColumn(
+                    gap: 8,
+                    children: [
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                      DesignCopy(detail, size: 13),
+                    ],
+                  ),
+                ),
               ),
           ],
         ),

@@ -21,20 +21,29 @@ class _Pl21ReferralScreenState extends State<Pl21ReferralScreen> {
       children: [
         const DesignHeading('Event referral'),
         const DesignCopy('Your friend shared this event. Claim your code.'),
-        DesignPanel(
-          strong: true,
-          child: InkWell(
-            onTap: () async {
-              await Clipboard.setData(const ClipboardData(text: 'MIA-FITZ-12'));
-              if (mounted) setState(() => _claimed = true);
-            },
-            child: const Text(
-              'MIA-FITZ-12',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0,
+        Center(
+          child: CustomPaint(
+            painter: const DesignDashedBorder(),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () async {
+                await Clipboard.setData(
+                  const ClipboardData(text: 'MIA-FITZ-12'),
+                );
+                if (mounted) setState(() => _claimed = true);
+              },
+              child: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 14, horizontal: 22),
+                child: Text(
+                  'MIA-FITZ-12',
+                  style: TextStyle(
+                    color: designPink,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3,
+                    height: 1.3,
+                  ),
+                ),
               ),
             ),
           ),

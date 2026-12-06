@@ -4,6 +4,7 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../discover/discover_widgets.dart';
 import '../plan_widgets.dart';
+import '../../chats/chat_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/repositories/mock_repository.dart';
 
@@ -40,8 +41,15 @@ class _Pl26SquadDiscoveryScreenState
                 ),
             ],
           ),
-          const DesignHeading('The Climbers', size: 22),
-          const DesignCopy('4 friends · bouldering, brunch'),
+          DesignRow(
+            title: 'The Climbers',
+            subtitle: '4 friends · bouldering, brunch',
+            onTap: () => showChatNotice(
+              context,
+              'The Climbers',
+              'Liam, Noah and friends · bouldering and brunch',
+            ),
+          ),
           PlanChoices(
             const ['Pass', 'Like', 'Super like'],
             selected: {if (_action != null) _action!},

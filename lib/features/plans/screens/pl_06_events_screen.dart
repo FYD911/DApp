@@ -54,6 +54,16 @@ class _Pl06EventsScreenState extends State<Pl06EventsScreen> {
             gap: 8,
             children: [
               DesignRow(
+                title: 'Guest check-in',
+                subtitle: '',
+                onTap: () => context.push('/plans/pl-20'),
+              ),
+              DesignRow(
+                title: 'Date spot ideas',
+                subtitle: '',
+                onTap: () => context.push('/plans/pl-22'),
+              ),
+              DesignRow(
                 title: 'Dinner preferences',
                 subtitle: '',
                 onTap: () => context.push('/plans/pl-13'),

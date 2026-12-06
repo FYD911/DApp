@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
@@ -54,11 +55,7 @@ class _Cm08HostApplicationScreenState extends State<Cm08HostApplicationScreen> {
           );
           return;
         }
-        showChatNotice(
-          context,
-          'Host dashboard entry',
-          'Your local application for $event is ready for ID verification.',
-        );
+        context.push('/profile/pr-08');
       },
     ),
   );

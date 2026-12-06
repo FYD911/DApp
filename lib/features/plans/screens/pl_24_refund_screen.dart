@@ -21,19 +21,14 @@ class _Pl24RefundScreenState extends ConsumerState<Pl24RefundScreen> {
     body: ScreenColumn(
       children: [
         const DesignHeading('Refund request'),
-        const DesignPanel(
-          child: ScreenColumn(
-            gap: 6,
-            children: [
-              Text(
-                'Singles dinner, Fitzroy',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              DesignCopy(r'Thu 12 Dec · A$[PRICE]', size: 13),
-            ],
-          ),
+        const DesignRow(
+          title: 'Singles dinner, Fitzroy',
+          subtitle: r'Thu 12 Dec · A$[PRICE]',
         ),
-        const DesignCopy('More than 24 hours before: refunded automatically.'),
+        const DesignNotice(
+          'device-done',
+          'More than 24 hours before: refunded automatically.',
+        ),
         const PlanTimeline(
           steps: [('Requested', 'Today'), ('Refund on its way', '3 to 5 days')],
           completed: 1,

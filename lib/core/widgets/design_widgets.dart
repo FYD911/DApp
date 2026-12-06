@@ -901,3 +901,31 @@ class ScreenColumn extends StatelessWidget {
     children: children,
   );
 }
+
+class DesignDashedBorder extends CustomPainter {
+  const DesignDashedBorder();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(1),
+          const Radius.circular(16),
+        ),
+      );
+    final paint = Paint()
+      ..color = AppColors.hot
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    for (final metric in outline.computeMetrics()) {
+      for (double start = 0; start < metric.length; start += 8) {
+        final end = (start + 4).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(start, end), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(DesignDashedBorder oldDelegate) => false;
+}

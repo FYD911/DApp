@@ -120,6 +120,16 @@ void main() {
         '/profile/pr-09': 'My answers',
         '/profile/pr-10': 'Wallet',
         '/profile/pr-11': 'Coach session',
+        '/profile/pr-12': 'Photo prompts',
+        '/profile/pr-13': 'Identity editor',
+        '/profile/pr-14': 'Basics and lifestyle editor',
+        '/profile/pr-15': 'Music and integrations',
+        '/profile/pr-16': 'Profile link and sharing',
+        '/profile/pr-17': 'Badges',
+        '/profile/pr-18': 'Offers and free trial',
+        '/profile/pr-19': 'Student verification',
+        '/profile/pr-20': 'Year in review',
+        '/profile/pr-21': 'Challenges and streaks',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -276,6 +286,25 @@ void main() {
         find.bySemanticsLabel('Demo ticket QR code for seat 4'),
         findsOneWidget,
       );
+
+      router.go('/profile/pr-13');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pronouns'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'they/them');
+      await tester.tap(find.text('Hidden').last);
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('they/them'), findsOneWidget);
+      expect(find.text('Hidden'), findsNWidgets(2));
+
+      router.go('/plans/pl-20');
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(0), 'Zara');
+      await tester.enterText(find.byType(TextField).at(1), 'DTM-4421');
+      await tester.tap(find.text('Event referral claim'));
+      await tester.pumpAndSettle();
+      expect(find.text('MIA-FITZ-12'), findsOneWidget);
 
       for (final path in [
         '/discover/ds-09',

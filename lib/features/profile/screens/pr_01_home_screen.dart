@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/design_widgets.dart';
+import '../../discover/discover_widgets.dart';
 import '../../chats/chat_widgets.dart';
 import '../profile_widgets.dart';
 
@@ -14,64 +16,58 @@ class Pr01HomeScreen extends StatelessWidget {
     body: ScreenColumn(
       children: [
         const Row(
-          spacing: 12,
+          spacing: 14,
           children: [
-            ChatInitial('Zara', size: 58, fontSize: 22),
+            DiscoverInitial('Z', size: 72, fontSize: 28),
             Expanded(
               child: ScreenColumn(
                 gap: 4,
                 children: [
                   DesignHeading('Zara, 29', size: 22),
-                  DesignCopy('Verified', size: 13),
+                  Row(
+                    spacing: 6,
+                    children: [
+                      DesignIcon('space-verified', 16),
+                      Text(
+                        'Verified',
+                        style: TextStyle(
+                          color: AppColors.hot,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
           ],
         ),
-        const DesignProgress('Profile strength', '82%', .82),
+        const DesignPanel(
+          strong: true,
+          child: DesignProgress('Profile strength', '82%', .82),
+        ),
         ScreenColumn(
           gap: 8,
           children: [
-            for (final (title, detail, icon, route) in const [
-              (
-                'Edit Dating card',
-                'Photos, prompts, bio',
-                'dating',
-                '/profile/pr-02',
-              ),
+            for (final (title, detail, route) in const [
+              ('Edit Dating card', 'Photos, prompts, bio', '/profile/pr-02'),
               (
                 'Marriage card',
                 'Timeline, family, faith',
-                'marriage',
                 '/profile/pr-02?zone=Marriage',
               ),
-              (
-                'Verification',
-                'Liveness done · ID optional',
-                'rules-safe',
-                '/profile/pr-05',
-              ),
-              ('Premium', 'Plus and Premium', 'likes-plus', '/profile/pr-06'),
-              ('Wallet', 'Credits, boosts', 'boost-live', '/profile/pr-10'),
-              ('Signals', '5 of 7 this month', 'discover-today', ''),
-              (
-                'Photo insights',
-                'Which photo works best',
-                'photo-add',
-                '/profile/pr-12',
-              ),
-              (
-                'Safety Centre',
-                'Tools and reports',
-                'rules-safe',
-                '/chats/ch-13',
-              ),
-              ('Settings', '', 'device-check', ''),
+              ('Verification', 'Liveness done · ID optional', '/profile/pr-05'),
+              ('Premium', 'Plus and Premium', '/profile/pr-06'),
+              ('Wallet', 'Credits, boosts', '/profile/pr-10'),
+              ('Signals', '5 of 7 this month', ''),
+              ('Photo insights', 'Which photo works best', '/profile/pr-12'),
+              ('Safety Centre', 'Tools and reports', '/chats/ch-13'),
+              ('Settings', '', ''),
             ])
               DesignRow(
                 title: title,
                 subtitle: detail,
-                icon: icon,
                 onTap: () {
                   if (route.isNotEmpty) {
                     context.push(route);

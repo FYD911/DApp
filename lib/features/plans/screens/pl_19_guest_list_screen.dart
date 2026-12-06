@@ -53,6 +53,7 @@ class _Pl19GuestListScreenState extends ConsumerState<Pl19GuestListScreen> {
                         child: ProfilePhoto(
                           profile: repo.discoverProfile(id),
                           height: 150,
+                          portraitOpacity: .55,
                           radius: 18,
                           overlay: Align(
                             alignment: Alignment.bottomLeft,
@@ -103,19 +104,26 @@ class _Count extends StatelessWidget {
   const _Count(this.number, this.label);
   final String number, label;
   @override
-  Widget build(BuildContext context) => DesignPanel(
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+    decoration: BoxDecoration(
+      color: AppColors.surfaceStrong,
+      borderRadius: BorderRadius.circular(18),
+    ),
     child: ScreenColumn(
-      gap: 2,
+      gap: 0,
       children: [
         Text(
           number,
+          textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: 24,
+            height: 1.1,
             color: AppColors.hot,
           ),
         ),
-        DesignCopy(label, size: 13),
+        DesignCopy(label, size: 12, align: TextAlign.center, height: 1.25),
       ],
     ),
   );
