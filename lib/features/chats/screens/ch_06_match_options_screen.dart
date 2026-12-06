@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,14 +25,12 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
     final muted = ref.watch(mutedChatsProvider).contains(id);
 
     Future<void> remove(String action) async {
-      if (!await confirmChatAction(
-            context,
-            '$action $name?',
-            'This conversation will be removed from your inbox.',
-            action,
-          ) ||
-          !context.mounted)
-        return;
+      final result = await openDesignSheet(
+        context,
+        action == 'Block' ? 7 : 8,
+        title: '$action $name?',
+      );
+      if (!context.mounted || result?.confirmed != true) return;
       ref.read(removedChatsProvider.notifier).update((ids) => {...ids, id});
       context.go(MainTab.chats.path);
     }
@@ -45,7 +44,15 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
       (
         muted ? 'Unmute' : 'Mute',
         Icons.notifications_none,
-        () {
+        () async {
+          if (!muted) {
+            final result = await openDesignSheet(
+              context,
+              9,
+              title: 'Mute $name',
+            );
+            if (!context.mounted || result?.confirmed != true) return;
+          }
           ref
               .read(mutedChatsProvider.notifier)
               .update(

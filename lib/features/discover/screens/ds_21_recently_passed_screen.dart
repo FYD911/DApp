@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,24 +18,13 @@ class Ds21RecentlyPassedScreen extends ConsumerWidget {
     WidgetRef ref,
     DiscoverProfile profile,
   ) async {
-    final undo = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Rewind confirm'),
-        content: Text('Bring ${profile.person.name} back to your suggestions?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Undo pass'),
-          ),
-        ],
-      ),
+    final result = await openDesignSheet(
+      context,
+      5,
+      title: 'Bring ${profile.person.name} back?',
+      person: profile.nameAndAge,
     );
-    if (!context.mounted || undo != true) return;
+    if (!context.mounted || result?.confirmed != true) return;
     final id = profile.person.id;
     ref.read(discoverProvider.notifier).rewind(id);
     ref

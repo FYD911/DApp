@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,9 +40,29 @@ class Ds01DiscoverScreen extends ConsumerWidget {
                 DesignPill(
                   option,
                   selected: zone == option,
-                  onPressed: option == 'Communities'
-                      ? () => context.push('/communities/cm-01')
-                      : () => session.setZone(option),
+                  onPressed: () async {
+                    final result = await openDesignSheet(
+                      context,
+                      1,
+                      choice: option == 'Marriage'
+                          ? 'Serious & Marriage'
+                          : option,
+                    );
+                    if (!context.mounted) return;
+                    if (result?.action == 1) {
+                      context.push('/settings/st-03');
+                    } else if (result?.confirmed == true &&
+                        result?.choice != null) {
+                      final choice = result!.choice!;
+                      if (choice == 'Communities') {
+                        context.push('/communities/cm-01');
+                      } else {
+                        session.setZone(
+                          choice == 'Serious & Marriage' ? 'Marriage' : choice,
+                        );
+                      }
+                    }
+                  },
                 ),
             ],
           ),
@@ -56,9 +77,19 @@ class Ds01DiscoverScreen extends ConsumerWidget {
             ProfileSwipeCard(
               profile: profile,
               height: 440,
-              onPass: () => session.pass(profile.person.id),
-              onLike: () {
-                session.like(profile.person.id);
+              onPass: () async {
+                final result = await openDesignSheet(context, 4);
+                if (!context.mounted || result?.confirmed != true) return;
+                if (result!.choice == "Don't recommend again") {
+                  session.hide(profile.person.id);
+                } else {
+                  session.pass(profile.person.id);
+                }
+              },
+              onLike: () async {
+                final result = await openDesignSheet(context, 2);
+                if (!context.mounted || result?.confirmed != true) return;
+                session.likeWithNote(profile.person.id, result!.note.trim());
                 showDiscoverMessage(context, 'Liked ${profile.person.name}');
               },
             )

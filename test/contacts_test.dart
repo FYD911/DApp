@@ -420,7 +420,7 @@ void main() {
       );
       await tester.tap(find.widgetWithText(TextButton, 'Block confirm'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(TextButton, 'Block and report'));
+      await tester.tap(find.widgetWithText(TextButton, 'Block'));
       await tester.pumpAndSettle();
       router.go('/safety/sf-04');
       await tester.pumpAndSettle();

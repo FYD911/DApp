@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,13 +16,8 @@ Widget safetyReport(BuildContext context) => Consumer(
       action: 'Block confirm',
       onAction: () async {
         final note = form.value('Tell us more');
-        final blocked = await confirmChatAction(
-          context,
-          'Block and report?',
-          'Save this report and block the connection in the demo?',
-          'Block and report',
-        );
-        if (blocked && context.mounted) {
+        final result = await openDesignSheet(context, 7);
+        if (result?.confirmed == true && context.mounted) {
           ref
               .read(safetyReportsProvider.notifier)
               .update(

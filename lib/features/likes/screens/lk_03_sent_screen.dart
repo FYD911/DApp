@@ -1,6 +1,6 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -40,7 +40,13 @@ class Lk03SentScreen extends ConsumerWidget {
           .update((entries) => Set.unmodifiable({...entries, id}));
       showDiscoverMessage(context, 'Like withdrawn');
     } else {
-      context.push('/discover/ds-09?profile=$id');
+      final result = await openDesignSheet(context, 3);
+      if (context.mounted && result?.confirmed == true) {
+        final sent = ref
+            .read(discoverProvider.notifier)
+            .sendRose(id, result!.note);
+        if (sent) showDiscoverMessage(context, 'Rose sent');
+      }
     }
   }
 

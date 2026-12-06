@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,24 +28,8 @@ class _Ds09PriorityScreenState extends ConsumerState<Ds09PriorityScreen> {
   }
 
   Future<void> _confirm(DiscoverProfile profile) async {
-    final send = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Priority interest confirm'),
-        content: Text('Send your free Rose to ${profile.person.name}?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Send a Rose'),
-          ),
-        ],
-      ),
-    );
-    if (!mounted || send != true) return;
+    final result = await openDesignSheet(context, 3);
+    if (!mounted || result?.confirmed != true) return;
     final sent = ref
         .read(discoverProvider.notifier)
         .sendRose(profile.person.id, _note.text.trim());

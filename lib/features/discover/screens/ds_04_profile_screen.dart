@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -111,10 +112,16 @@ class Ds04ProfileScreen extends ConsumerWidget {
                       ),
                       onPressed: liked
                           ? null
-                          : () {
+                          : () async {
+                              final result = await openDesignSheet(context, 2);
+                              if (!context.mounted || result?.confirmed != true)
+                                return;
                               ref
                                   .read(discoverProvider.notifier)
-                                  .like(profile.person.id);
+                                  .likeWithNote(
+                                    profile.person.id,
+                                    result!.note.trim(),
+                                  );
                               showDiscoverMessage(context, 'Liked $name');
                             },
                       icon: const Icon(Icons.favorite_border_rounded),

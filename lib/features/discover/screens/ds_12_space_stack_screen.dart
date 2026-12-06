@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -45,9 +46,19 @@ class Ds12SpaceStackScreen extends ConsumerWidget {
               height: 470,
               swipeEnabled: true,
               lowerDetails: true,
-              onPass: () => session.pass(profile.person.id),
-              onLike: () {
-                session.like(profile.person.id);
+              onPass: () async {
+                final result = await openDesignSheet(context, 4);
+                if (!context.mounted || result?.confirmed != true) return;
+                if (result!.choice == "Don't recommend again") {
+                  session.hide(profile.person.id);
+                } else {
+                  session.pass(profile.person.id);
+                }
+              },
+              onLike: () async {
+                final result = await openDesignSheet(context, 2);
+                if (!context.mounted || result?.confirmed != true) return;
+                session.likeWithNote(profile.person.id, result!.note.trim());
                 showDiscoverMessage(context, 'Liked ${profile.person.name}');
               },
             )

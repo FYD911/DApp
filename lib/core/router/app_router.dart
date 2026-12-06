@@ -1,3 +1,4 @@
+import '../../features/sheets/sheet_routes.dart';
 import '../../features/host/screens/host_operations_screens.dart';
 import '../../features/venue/screens/venue_partner_screen.dart';
 import '../../features/notifications/screens/notification_screen.dart';
@@ -217,6 +218,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     routes: [
       GoRoute(path: '/', builder: (_, _) => const SplashPage()),
+      ...designSheetRoutes(),
       for (final entry in onboardingScreens.entries)
         GoRoute(
           path: onboardingPath(entry.key),

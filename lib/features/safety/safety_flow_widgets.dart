@@ -97,10 +97,10 @@ class FlowFormState extends State<FlowForm> {
           textAlignVertical: multiline
               ? TextAlignVertical.top
               : TextAlignVertical.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             height: 21 / 16,
-            fontWeight: FontWeight.w600,
+            fontWeight: multiline ? FontWeight.w500 : FontWeight.w600,
             color: AppColors.text,
           ),
           decoration: InputDecoration(
@@ -117,7 +117,7 @@ class FlowFormState extends State<FlowForm> {
             ),
             isDense: true,
             contentPadding: multiline
-                ? const EdgeInsets.fromLTRB(16, 15, 16, 12)
+                ? const EdgeInsets.fromLTRB(16, 17, 16, 12)
                 : const EdgeInsets.symmetric(horizontal: 16),
           ),
           onChanged: (value) => _text[label] = value,

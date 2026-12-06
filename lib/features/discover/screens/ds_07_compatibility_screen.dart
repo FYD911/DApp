@@ -1,6 +1,6 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -18,48 +18,16 @@ class Ds07CompatibilityScreen extends ConsumerWidget {
     WidgetRef ref,
     DiscoverProfile profile,
   ) async {
-    var note = ref.read(discoverProvider).notes[profile.person.id] ?? '';
-    final action = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Like with a note'),
-        content: TextFormField(
-          initialValue: note,
-          onChanged: (value) => note = value,
-          maxLength: 200,
-          maxLines: 3,
-          decoration: const InputDecoration(labelText: 'Add a note'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, 'rose'),
-            child: const Text('Send a Rose'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, 'like'),
-            child: const Text('Send like'),
-          ),
-        ],
-      ),
+    final result = await openDesignSheet(
+      context,
+      2,
+      note: ref.read(discoverProvider).notes[profile.person.id],
     );
-    if (!context.mounted || action == null) return;
-    if (action == 'rose') {
-      context.push(
-        Uri(
-          path: '/discover/ds-09',
-          queryParameters: {'profile': profile.person.id},
-        ).toString(),
-      );
-    } else {
-      ref
-          .read(discoverProvider.notifier)
-          .likeWithNote(profile.person.id, note.trim());
-      showDiscoverMessage(context, 'Liked ${profile.person.name}');
-    }
+    if (!context.mounted || result?.confirmed != true) return;
+    ref
+        .read(discoverProvider.notifier)
+        .likeWithNote(profile.person.id, result!.note.trim());
+    showDiscoverMessage(context, 'Liked ${profile.person.name}');
   }
 
   @override

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,10 +58,25 @@ class _Ds03SwipeScreenState extends ConsumerState<Ds03SwipeScreen> {
               height: 560,
               swipeEnabled: true,
               lowerDetails: true,
-              onPass: () => movePast(() => session.pass(profile.person.id)),
-              onLike: () {
+              onPass: () async {
+                final result = await openDesignSheet(context, 4);
+                if (!mounted || result?.confirmed != true) return;
+                if (result!.choice == "Don't recommend again") {
+                  movePast(() => session.hide(profile.person.id));
+                } else {
+                  movePast(() => session.pass(profile.person.id));
+                }
+              },
+              onLike: () async {
+                final result = await openDesignSheet(context, 2);
+                if (!mounted || result?.confirmed != true) return;
+                movePast(
+                  () => session.likeWithNote(
+                    profile.person.id,
+                    result!.note.trim(),
+                  ),
+                );
                 showDiscoverMessage(context, 'Liked ${profile.person.name}');
-                movePast(() => session.like(profile.person.id));
               },
             )
           else
@@ -91,27 +107,14 @@ class _Ds03SwipeScreenState extends ConsumerState<Ds03SwipeScreen> {
           : AppButton(
               "Hide or don't recommend",
               onPressed: () async {
-                final hide = await showDialog<bool>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text('Hide ${profile.person.name}?'),
-                    content: const Text(
-                      'This profile will be removed from your suggestions.',
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Cancel'),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context, true),
-                        child: const Text('Hide profile'),
-                      ),
-                    ],
-                  ),
-                );
-                if (mounted && hide == true)
-                  movePast(() => session.hide(profile.person.id));
+                final result = await openDesignSheet(context, 4);
+                if (mounted && result?.confirmed == true) {
+                  movePast(
+                    () => result!.choice == 'Hide for now'
+                        ? session.pass(profile.person.id)
+                        : session.hide(profile.person.id),
+                  );
+                }
               },
             ),
     );

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -243,12 +244,32 @@ class _Ch02ThreadScreenState extends ConsumerState<Ch02ThreadScreen> {
                       outgoingColor: outgoingColor,
                     ),
                   for (final message in sent)
-                    ChatBubble(
-                      text: message.text,
-                      mine: true,
-                      image: message.image,
-                      viewOnce: message.viewOnce,
-                      outgoingColor: outgoingColor,
+                    GestureDetector(
+                      onLongPress: () async {
+                        final result = await openDesignSheet(
+                          context,
+                          10,
+                          title: message.image == null
+                              ? 'Remove this message?'
+                              : null,
+                        );
+                        if (!mounted || result?.confirmed != true) return;
+                        ref
+                            .read(localMessagesProvider.notifier)
+                            .update(
+                              (messages) => {
+                                ...messages,
+                                id: [...?messages[id]]..remove(message),
+                              },
+                            );
+                      },
+                      child: ChatBubble(
+                        text: message.text,
+                        mine: true,
+                        image: message.image,
+                        viewOnce: message.viewOnce,
+                        outgoingColor: outgoingColor,
+                      ),
                     ),
                 ],
               ),

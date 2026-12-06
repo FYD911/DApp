@@ -13,7 +13,7 @@ const coachingHome = '/coaching/co-01';
 Widget coachingHub(BuildContext context) => DiscoverPage(
   title: 'Coaching',
   topLevel: true,
-  headerTopPadding: 14,
+  headerTopPadding: 17,
   body: ScreenColumn(
     children: [
       DesignPanel(
@@ -150,7 +150,7 @@ class CoachingValues extends StatefulWidget {
 }
 
 class _CoachingValuesState extends State<CoachingValues> {
-  final _selected = {'Honesty', 'Family', 'Faith'};
+  final _selected = {'Honesty'};
 
   @override
   Widget build(BuildContext context) => SafetyFlowPage(
@@ -185,6 +185,7 @@ class _CoachingValuesState extends State<CoachingValues> {
             DesignPill(
               value,
               selected: _selected.contains(value),
+              accentSelection: false,
               onPressed: () {
                 setState(() {
                   if (!_selected.remove(value) && _selected.length < 3)

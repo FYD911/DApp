@@ -863,16 +863,21 @@ class DesignRadioCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
           child: Row(
             spacing: 12,
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
                   children: [
-                    Text(label, style: AppTheme.cardTitle),
-                    if (detail != null) DesignCopy(detail!, size: 13),
+                    Text(
+                      label,
+                      style: AppTheme.cardTitle.copyWith(height: 19 / 15),
+                    ),
+                    if (detail != null)
+                      DesignCopy(detail!, size: 13, height: 16 / 13),
                   ],
                 ),
               ),

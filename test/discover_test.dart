@@ -163,7 +163,7 @@ void main() {
     );
     await tester.tap(find.text('Priority interest confirm'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Send a Rose'));
+    await tester.tap(find.widgetWithText(TextButton, 'Send priority like'));
     await tester.pumpAndSettle();
     expect(container.read(discoverProvider).roseRecipient, 'person-2');
     expect(find.text('You’ve used your free Rose this week.'), findsOneWidget);
@@ -185,6 +185,8 @@ void main() {
     final likeButton = find.byTooltip('Like');
     await tester.ensureVisible(likeButton);
     await tester.tap(likeButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Send like'));
     await tester.pumpAndSettle();
     expect(container.read(discoverProvider).liked, contains('person-1'));
     expect(find.text('Zara, 29'), findsNothing);
@@ -226,7 +228,7 @@ void main() {
     expect(find.text('Liam, 31'), findsOneWidget);
     await tester.tap(find.text('Undo').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Undo pass'));
+    await tester.tap(find.text('Rewind'));
     await tester.pumpAndSettle();
     expect(find.text('Liam, 31'), findsNothing);
 

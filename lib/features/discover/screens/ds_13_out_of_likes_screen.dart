@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -40,21 +41,10 @@ class _Ds13OutOfLikesScreenState extends State<Ds13OutOfLikesScreen> {
     super.dispose();
   }
 
-  void _showPlus() => showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: const Text('Get Plus'),
-      content: const Text(
-        'Plus includes unlimited likes. Purchases are unavailable in this demo.',
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Close'),
-        ),
-      ],
-    ),
-  );
+  Future<void> _showPlus() async {
+    final result = await openDesignSheet(context, 6);
+    if (mounted && result?.confirmed == true) context.push('/profile/pr-06');
+  }
 
   @override
   Widget build(BuildContext context) {
