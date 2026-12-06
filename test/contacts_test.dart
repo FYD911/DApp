@@ -110,6 +110,16 @@ void main() {
         '/plans/pl-26': 'Squad discover deck',
         '/plans/pl-27': 'Squad invite landing',
         '/profile/pr-01': 'Profile',
+        '/profile/pr-02': 'Edit zone card',
+        '/profile/pr-03': 'Voice intro and AI rebuild',
+        '/profile/pr-04': 'Personality and deep test',
+        '/profile/pr-05': 'Verification',
+        '/profile/pr-06': 'Premium',
+        '/profile/pr-07': 'Coach booking',
+        '/profile/pr-08': 'Host dashboard entry',
+        '/profile/pr-09': 'My answers',
+        '/profile/pr-10': 'Wallet',
+        '/profile/pr-11': 'Coach session',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);

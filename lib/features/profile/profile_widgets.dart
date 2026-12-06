@@ -49,6 +49,10 @@ Future<void> showProfileSettings(BuildContext context) =>
           shrinkWrap: true,
           children: [
             for (final (label, route) in const [
+              ('Voice and AI', '/profile/pr-03'),
+              ('Personality test', '/profile/pr-04'),
+              ('Coach booking', '/profile/pr-07'),
+              ('Host dashboard entry', '/profile/pr-08'),
               ('Identity', '/profile/pr-13'),
               ('Profile sharing', '/profile/pr-16'),
               ('Preferences', '/profile/pr-14'),
@@ -65,3 +69,48 @@ Future<void> showProfileSettings(BuildContext context) =>
         ),
       ),
     );
+
+class ProfilePicker extends StatelessWidget {
+  const ProfilePicker(
+    this.values, {
+    required this.selected,
+    required this.onSelect,
+    super.key,
+  });
+
+  final List<String> values;
+  final String selected;
+  final ValueChanged<String> onSelect;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final value in values)
+        DesignPill(
+          value,
+          selected: value == selected,
+          onPressed: () => onSelect(value),
+        ),
+    ],
+  );
+}
+
+Future<String?> pickProfileValue(
+  BuildContext context,
+  String title,
+  Iterable<String> values,
+) => showDialog<String>(
+  context: context,
+  builder: (dialog) => SimpleDialog(
+    title: Text(title),
+    children: [
+      for (final value in values)
+        SimpleDialogOption(
+          onPressed: () => Navigator.pop(dialog, value),
+          child: Text(value),
+        ),
+    ],
+  ),
+);

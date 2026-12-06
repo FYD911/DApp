@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/profile/screens/pr_02_zone_editor_screen.dart';
+import '../../features/profile/screens/pr_03_voice_ai_screen.dart';
+import '../../features/profile/screens/pr_04_personality_screen.dart';
+import '../../features/profile/screens/pr_05_verification_screen.dart';
+import '../../features/profile/screens/pr_06_premium_screen.dart';
+import '../../features/profile/screens/pr_07_coach_booking_screen.dart';
+import '../../features/profile/screens/pr_08_host_entry_screen.dart';
+import '../../features/profile/screens/pr_09_answers_screen.dart';
+import '../../features/profile/screens/pr_10_wallet_screen.dart';
+import '../../features/profile/screens/pr_11_coach_session_screen.dart';
 import '../../features/profile/screens/pr_01_home_screen.dart';
 import '../../features/plans/screens/pl_19_guest_list_screen.dart';
 import '../../features/plans/screens/pl_20_guest_check_in_screen.dart';
@@ -668,6 +678,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/profile/pr-01',
             builder: (_, _) => const Pr01HomeScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-02',
+            builder: (_, _) => const Pr02ZoneEditorScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-03',
+            builder: (_, _) => const Pr03VoiceAiScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-04',
+            builder: (_, _) => const Pr04PersonalityScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-05',
+            builder: (_, _) => const Pr05VerificationScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-06',
+            builder: (_, _) => const Pr06PremiumScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-07',
+            builder: (_, _) => const Pr07CoachBookingScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-08',
+            builder: (_, _) => const Pr08HostEntryScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-09',
+            builder: (_, _) => const Pr09AnswersScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-10',
+            builder: (_, _) => const Pr10WalletScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-11',
+            builder: (_, _) => const Pr11CoachSessionScreen(),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
