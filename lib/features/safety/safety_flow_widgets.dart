@@ -96,6 +96,10 @@ class FlowFormState extends State<FlowForm> {
           ),
           decoration: InputDecoration(
             hintText: hint,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: AppColors.outline),
+            ),
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
@@ -283,4 +287,20 @@ class FlowCallout extends StatelessWidget {
       ],
     ),
   );
+}
+
+class FlowStatusHero extends DesignStatusHero {
+  const FlowStatusHero({
+    required super.icon,
+    required super.title,
+    required super.detail,
+    super.key,
+  }) : super(
+         badgeTopMargin: 0,
+         badgeGradient: const LinearGradient(
+           begin: Alignment(-.58, -1),
+           end: Alignment(.58, 1),
+           colors: [AppColors.rich, AppColors.wine],
+         ),
+       );
 }

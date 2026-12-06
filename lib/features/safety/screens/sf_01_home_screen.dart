@@ -2,16 +2,14 @@ import 'package:flutter/material.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../safety_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../likes/likes_session.dart';
 import '../../settings/settings_widgets.dart';
 
 final safetyReportsProvider = StateProvider<List<String>>((ref) => const []);
 
-class Sf01HomeScreen extends ConsumerWidget {
+class Sf01HomeScreen extends StatelessWidget {
   const Sf01HomeScreen({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final hidden = ref.watch(hiddenWordsProvider);
+  Widget build(BuildContext context) {
     return SafetyPage(
       title: 'Safety Centre',
       body: ScreenColumn(
@@ -49,24 +47,8 @@ class Sf01HomeScreen extends ConsumerWidget {
                 '/safety/sf-05',
               ),
               const SettingsLink('Safety quiz', '', '/safety/sf-11'),
-              const SettingsLink('Emergency partner', '', '/plans/pl-12'),
-              DesignRow(
-                title: 'Hidden words',
-                subtitle: '',
-                onTap: () async {
-                  final words = await editDesignText(
-                    context,
-                    title: 'Hidden words',
-                    initialValue: hidden.join(', '),
-                  );
-                  if (context.mounted && words != null) {
-                    ref.read(hiddenWordsProvider.notifier).state = [
-                      for (final word in words.split(','))
-                        if (word.trim().isNotEmpty) word.trim(),
-                    ];
-                  }
-                },
-              ),
+              const SettingsLink('Emergency partner', '', '/safety/sf-12'),
+              const SettingsLink('Hidden words', '', '/safety/sf-15'),
               const SettingsLink('Help and support', '', '/safety/sf-08'),
             ],
           ),

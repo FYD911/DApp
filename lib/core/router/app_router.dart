@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
 import '../../features/safety/screens/sf_01_home_screen.dart';
+import '../../features/safety/screens/safety_support_screens.dart';
+import '../../features/marriage/screens/marriage_profile_screens.dart';
 import '../../features/safety/screens/safety_report_screens.dart';
 import '../../features/settings/screens/st_12_payment_screen.dart';
 import '../../features/settings/screens/st_13_travel_screen.dart';
@@ -959,6 +961,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/safety/sf-11',
             builder: (context, _) => safetyQuiz(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-12',
+            builder: (context, _) => safetyEmergencyPartner(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-13',
+            builder: (context, _) => safetyTravelerAlert(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-14',
+            builder: (context, _) => safetyPolicyWarning(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-15',
+            builder: (context, _) => safetyHiddenWords(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-16',
+            builder: (context, _) => safetyRemovedContent(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-17',
+            builder: (context, _) => safetySupportChat(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-01',
+            builder: (context, _) => marriageProfile(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-02',
+            builder: (context, _) => marriagePhotoPrivacy(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-03',
+            builder: (context, _) => marriageNextStep(context),
+          ),
+          GoRoute(
+            path: '/marriage/mr-04',
+            builder: (context, _) => marriageFamilySetup(context),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

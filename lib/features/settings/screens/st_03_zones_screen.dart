@@ -72,7 +72,7 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
           AppButton(
             'Marriage profile',
 
-            onPressed: () => context.push('/profile/pr-02?zone=Marriage'),
+            onPressed: () => context.push('/marriage/mr-01'),
           ),
           AppButton(
             'Pick a new admin before leaving a\ngroup',

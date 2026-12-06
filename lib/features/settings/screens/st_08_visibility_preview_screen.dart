@@ -1,3 +1,4 @@
+import '../../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -35,6 +36,12 @@ class _St08VisibilityPreviewScreenState
           ProfilePhoto(
             profile: repo.discoverProfile('person-1'),
             height: 340,
+            background: const LinearGradient(
+              begin: Alignment(-.45, -1),
+              end: Alignment(.45, 1),
+              colors: [AppColors.maroon, AppColors.rich, AppColors.purple],
+              stops: [0, .52, 1],
+            ),
             portraitOpacity: .55,
             portraitColor: const Color(0xfff1e9e4),
             overlay: Align(

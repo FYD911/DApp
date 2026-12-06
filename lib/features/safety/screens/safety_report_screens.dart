@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
 import '../../communities/community_widgets.dart';
@@ -156,8 +155,8 @@ Widget safetyReverification(BuildContext context) => SafetyFlowPage(
   action: 'Show: Account suspended',
   onAction: () => context.push('/safety/sf-07'),
   children: const [
-    DesignStatusHero(
-      icon: 'selfie-camera',
+    FlowStatusHero(
+      icon: 'safety-camera',
       title: 'Please check again',
       detail:
           'Your photos changed a lot. Take a quick selfie to keep your badge.',
@@ -170,8 +169,8 @@ Widget safetyAccountLimits(BuildContext context) => SafetyFlowPage(
   action: 'Done',
   onAction: () => context.go('/profile/pr-01'),
   children: [
-    const DesignStatusHero(
-      icon: 'passkey',
+    const FlowStatusHero(
+      icon: 'flow-lock',
       title: 'Your account is limited',
       detail: 'You can not send likes for 7 days because of 3 reports.',
     ),
@@ -226,10 +225,7 @@ Widget safetyClosedConnection(BuildContext context) => SafetyFlowPage(
       title: 'Aisha, 26',
       subtitle: 'Unmatched 4 days ago',
       leading: const CommunityInitial('Aisha'),
-      trailing: const Text(
-        'Report',
-        style: TextStyle(fontSize: 13, color: AppColors.hot),
-      ),
+      trailing: const DesignCopy('Report', size: 13, height: 16 / 13),
       onTap: () => context.push('/safety/sf-02'),
     ),
   ],

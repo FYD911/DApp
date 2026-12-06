@@ -85,28 +85,37 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
               ),
           ],
         ),
-        PlanChoices(
-          const ['Morning', 'Afternoon', 'Evening'],
-          selected: _dayParts,
-          fill: AppColors.maroon,
-          onSelect: (value) => _toggle(_dayParts, value),
-        ),
         ScreenColumn(
-          gap: 14,
+          gap: 0,
           children: [
-            const DesignSectionLabel('Areas'),
+            PlanChoices(
+              const ['Morning', 'Afternoon', 'Evening'],
+              selected: _dayParts,
+              fill: AppColors.maroon,
+              onSelect: (value) => _toggle(_dayParts, value),
+            ),
+            const SizedBox(height: 11),
+            const DesignCopy(
+              'Areas',
+              size: 13,
+              height: 16 / 13,
+              weight: FontWeight.w700,
+            ),
+            const SizedBox(height: 23),
             PlanChoices(
               const ['South Melbourne', 'Fitzroy', 'CBD'],
               selected: _areas,
               fill: AppColors.maroon,
               onSelect: (value) => _toggle(_areas, value),
             ),
-          ],
-        ),
-        ScreenColumn(
-          gap: 14,
-          children: [
-            const DesignSectionLabel('Date type'),
+            const SizedBox(height: 11),
+            const DesignCopy(
+              'Date type',
+              size: 13,
+              height: 16 / 13,
+              weight: FontWeight.w700,
+            ),
+            const SizedBox(height: 23),
             PlanChoices(
               const ['Coffee', 'Walk', 'Dinner'],
               selected: _types,

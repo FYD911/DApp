@@ -898,17 +898,25 @@ class DesignRadioCard extends StatelessWidget {
 }
 
 class DesignStatusBadge extends StatelessWidget {
-  const DesignStatusBadge(this.icon, {super.key});
+  const DesignStatusBadge(
+    this.icon, {
+    this.topMargin = 5,
+    this.gradient,
+    super.key,
+  });
   final String icon;
+  final double topMargin;
+  final Gradient? gradient;
 
   @override
   Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(top: 5),
+    margin: EdgeInsets.only(top: topMargin),
     width: 104,
     height: 104,
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: AppColors.surfaceStrong,
+      gradient: gradient,
       shape: BoxShape.circle,
       border: Border.all(color: const Color(0x55ff168b)),
     ),
@@ -921,8 +929,12 @@ class DesignStatusHero extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.detail,
+    this.badgeTopMargin = 5,
+    this.badgeGradient,
     super.key,
   });
+  final double badgeTopMargin;
+  final Gradient? badgeGradient;
   final String icon;
   final String title;
   final String detail;
@@ -931,7 +943,11 @@ class DesignStatusHero extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     spacing: 14,
     children: [
-      DesignStatusBadge(icon),
+      DesignStatusBadge(
+        icon,
+        topMargin: badgeTopMargin,
+        gradient: badgeGradient,
+      ),
       Column(
         spacing: 8,
         children: [
