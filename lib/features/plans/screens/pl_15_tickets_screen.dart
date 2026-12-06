@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
@@ -56,26 +57,7 @@ class Pl15TicketsScreen extends StatelessWidget {
     ),
     footer: AppButton(
       'Event guest list',
-      onPressed: () => showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        builder: (_) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: const Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 10,
-              children: [
-                DesignHeading('Event guest list', size: 24),
-                DesignCopy('Liam, 31'),
-                DesignCopy('Noah, 30'),
-                DesignCopy('Omar, 32'),
-              ],
-            ),
-          ),
-        ),
-      ),
+      onPressed: () => context.push('/plans/pl-19'),
     ),
   );
 }

@@ -100,6 +100,16 @@ void main() {
         '/plans/pl-16': 'Post-event connections',
         '/plans/pl-17': 'Duo centre',
         '/plans/pl-18': 'Squad centre',
+        '/plans/pl-19': 'Event guest list',
+        '/plans/pl-20': 'Guest check-in',
+        '/plans/pl-21': 'Event referral claim',
+        '/plans/pl-22': 'Date spot ideas',
+        '/plans/pl-23': 'Partner ticket listings',
+        '/plans/pl-24': 'Refund request',
+        '/plans/pl-25': 'Invite matches to event',
+        '/plans/pl-26': 'Squad discover deck',
+        '/plans/pl-27': 'Squad invite landing',
+        '/profile/pr-01': 'Profile',
       };
       for (final entry in routes.entries) {
         router.go(entry.key);
@@ -110,7 +120,8 @@ void main() {
             .bottomNavigationBar;
         if (entry.key == '/likes/lk-01' ||
             entry.key == '/chats/ch-01' ||
-            entry.key == '/plans/pl-01') {
+            entry.key == '/plans/pl-01' ||
+            entry.key == '/profile/pr-01') {
           expect(nav, isNotNull);
           expect(tester.getTopLeft(find.byWidget(nav!)).dy, 764);
           expect(find.bySemanticsLabel('Back'), findsNothing);
@@ -139,6 +150,8 @@ void main() {
                     '/plans/pl-08',
                     '/plans/pl-17',
                     '/plans/pl-18',
+                    '/plans/pl-26',
+                    '/plans/pl-27',
                   ].contains(entry.key))) {
             expect(footerBand, findsOneWidget);
             expect(tester.getSize(footerBand).width, 390);

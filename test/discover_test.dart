@@ -42,7 +42,7 @@ void main() {
       'Chats': '/chats/ch-01',
       'Coaching': '/coaching',
       'Plans': '/plans/pl-01',
-      'Profile': '/profile',
+      'Profile': '/profile/pr-01',
       'Discover': '/discover/ds-01',
     };
     for (final tab in tabs.entries) {

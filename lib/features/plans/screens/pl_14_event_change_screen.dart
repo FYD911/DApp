@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../plan_widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../plan_session.dart';
 
 class Pl14EventChangeScreen extends ConsumerStatefulWidget {
   const Pl14EventChangeScreen({super.key});
@@ -57,19 +55,8 @@ class _Pl14EventChangeScreenState extends ConsumerState<Pl14EventChangeScreen> {
           context.push('/plans/pl-15');
         } else if (_selection == 'Move to another date') {
           context.push('/plans/pl-06');
-        } else if (await confirmChatAction(
-              context,
-              'Refund request',
-              'Release your demo booking and request a full refund?',
-              'Request refund',
-            ) &&
-            mounted) {
-          ref.read(eventBookingProvider.notifier).state = false;
-          showChatNotice(
-            context,
-            'Refund requested',
-            'Your demo seat was released.',
-          );
+        } else {
+          context.push('/plans/pl-24');
         }
       },
     ),

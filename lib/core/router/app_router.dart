@@ -4,6 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
+import '../../features/profile/screens/pr_01_home_screen.dart';
+import '../../features/plans/screens/pl_19_guest_list_screen.dart';
+import '../../features/plans/screens/pl_20_guest_check_in_screen.dart';
+import '../../features/plans/screens/pl_21_referral_screen.dart';
+import '../../features/plans/screens/pl_22_date_spots_screen.dart';
+import '../../features/plans/screens/pl_23_partner_tickets_screen.dart';
+import '../../features/plans/screens/pl_24_refund_screen.dart';
+import '../../features/plans/screens/pl_25_event_invites_screen.dart';
+import '../../features/plans/screens/pl_26_squad_discovery_screen.dart';
+import '../../features/plans/screens/pl_27_squad_invite_screen.dart';
 import '../../features/plans/screens/pl_09_live_round_screen.dart';
 import '../../features/plans/screens/pl_10_concierge_screen.dart';
 import '../../features/plans/screens/pl_11_reservation_screen.dart';
@@ -618,7 +628,48 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/plans/pl-18',
             builder: (_, _) => const Pl18SquadScreen(),
           ),
-          for (final tab in [MainTab.coaching, MainTab.profile])
+          GoRoute(path: '/profile', redirect: (_, _) => MainTab.profile.path),
+          GoRoute(
+            path: '/plans/pl-19',
+            builder: (_, _) => const Pl19GuestListScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-20',
+            builder: (_, _) => const Pl20GuestCheckInScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-21',
+            builder: (_, _) => const Pl21ReferralScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-22',
+            builder: (_, _) => const Pl22DateSpotsScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-23',
+            builder: (_, _) => const Pl23PartnerTicketsScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-24',
+            builder: (_, _) => const Pl24RefundScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-25',
+            builder: (_, _) => const Pl25EventInvitesScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-26',
+            builder: (_, _) => const Pl26SquadDiscoveryScreen(),
+          ),
+          GoRoute(
+            path: '/plans/pl-27',
+            builder: (_, _) => const Pl27SquadInviteScreen(),
+          ),
+          GoRoute(
+            path: '/profile/pr-01',
+            builder: (_, _) => const Pr01HomeScreen(),
+          ),
+          for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),
         ],
       ),

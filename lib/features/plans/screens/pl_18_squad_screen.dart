@@ -38,7 +38,7 @@ class Pl18SquadScreen extends StatelessWidget {
     ),
     footer: AppButton(
       'Squad discover deck',
-      onPressed: () => context.push('/discover/ds-10'),
+      onPressed: () => context.push('/plans/pl-26'),
     ),
   );
 }
