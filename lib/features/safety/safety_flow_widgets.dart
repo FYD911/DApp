@@ -137,7 +137,12 @@ class FlowFormState extends State<FlowForm> {
           ),
       ]);
 
-  Widget pills(String group, List<String> options, {bool multiple = false}) {
+  Widget pills(
+    String group,
+    List<String> options, {
+    bool multiple = false,
+    bool accentSelection = true,
+  }) {
     final current = _choices[group] ?? options.first;
     final selected = current.split('\n').toSet();
     return Wrap(
@@ -147,7 +152,8 @@ class FlowFormState extends State<FlowForm> {
         for (final option in options)
           DesignPill(
             option,
-            fill: AppColors.maroon,
+            fill: accentSelection ? AppColors.maroon : AppColors.surface,
+            accentSelection: accentSelection,
             selected: selected.contains(option),
             onPressed: () => setState(() {
               if (multiple) {
@@ -333,6 +339,7 @@ class FlowStatusHero extends DesignStatusHero {
     required super.icon,
     required super.title,
     required super.detail,
+    super.detailSize,
     super.key,
   }) : super(
          badgeTopMargin: 0,

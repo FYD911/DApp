@@ -1,3 +1,5 @@
+import '../../features/coaching/screens/coaching_insight_screens.dart';
+import '../../features/host/screens/host_event_screens.dart';
 import '../../features/coaching/screens/coaching_week_screens.dart';
 import '../../features/helper/screens/helper_screens.dart';
 import 'dart:typed_data';
@@ -1044,6 +1046,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/family/fg-03',
             builder: (context, _) => familyChaperoneView(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-09',
+            builder: (context, _) => coachingRepair(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-10',
+            builder: (context, _) => coachingComplete(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-11',
+            builder: (context, _) => coachingBlueprint(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-12',
+            builder: (context, _) => const CoachingWeeklyInsights(),
+          ),
+          GoRoute(
+            path: '/coaching/co-13',
+            builder: (context, _) => coachingSkillReader(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-14',
+            builder: (context, _) => coachingNudge(context),
+          ),
+          GoRoute(
+            path: '/coaching/co-15',
+            builder: (context, _) => coachingGuides(context),
+          ),
+          GoRoute(
+            path: '/host/ht-01',
+            builder: (context, _) => hostDashboard(context),
+          ),
+          GoRoute(
+            path: '/host/ht-02',
+            builder: (context, _) => hostEditEvent(context),
+          ),
+          GoRoute(
+            path: '/host/ht-03',
+            builder: (context, _) => hostCheckIn(context),
           ),
           GoRoute(path: '/coaching', redirect: (_, _) => coachingHome),
           GoRoute(

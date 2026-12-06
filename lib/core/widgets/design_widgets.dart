@@ -937,11 +937,13 @@ class DesignStatusHero extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.detail,
+    this.detailSize = 15,
     this.badgeTopMargin = 5,
     this.badgeGradient,
     super.key,
   });
   final double badgeTopMargin;
+  final double detailSize;
   final Gradient? badgeGradient;
   final String icon;
   final String title;
@@ -960,7 +962,7 @@ class DesignStatusHero extends StatelessWidget {
         spacing: 8,
         children: [
           DesignHeading(title, align: TextAlign.center),
-          DesignCopy(detail, align: TextAlign.center),
+          DesignCopy(detail, align: TextAlign.center, size: detailSize),
         ],
       ),
     ],

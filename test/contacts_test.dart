@@ -189,6 +189,26 @@ void main() {
         '/marriage/mr-11': 'Timed photo reveal',
         '/family/fg-01': 'Guest invite',
         '/family/fg-02': 'Family introduction',
+        '/helper/hp-01': 'Helper invite',
+        '/helper/hp-02': 'Suggest edits',
+        '/coaching/co-01': 'Coaching',
+        '/coaching/co-02': 'Week roadmap',
+        '/coaching/co-03': 'Values and strengths picker',
+        '/coaching/co-04': 'Coaching quiz',
+        '/coaching/co-05': 'Reflection',
+        '/coaching/co-06': 'Skill card deck',
+        '/coaching/co-07': 'Action task tracker',
+        '/coaching/co-08': 'Conversation prompts',
+        '/coaching/co-09': 'Repair phrases',
+        '/coaching/co-10': 'Week complete',
+        '/coaching/co-11': 'Connection Blueprint',
+        '/coaching/co-12': 'Weekly insights',
+        '/coaching/co-13': 'Skill card reader',
+        '/coaching/co-14': 'Weekly nudge',
+        '/coaching/co-15': 'Expert guides',
+        '/host/ht-01': 'Host dashboard',
+        '/host/ht-02': 'Create or edit event',
+        '/host/ht-03': 'Check-in and rounds',
         '/family/fg-03': 'Chaperone view',
       };
       for (final entry in routes.entries) {
@@ -200,6 +220,7 @@ void main() {
             .bottomNavigationBar;
         if (entry.key == '/likes/lk-01' ||
             entry.key == '/chats/ch-01' ||
+            entry.key == '/coaching/co-01' ||
             entry.key == '/plans/pl-01' ||
             entry.key == '/profile/pr-01') {
           expect(nav, isNotNull);
