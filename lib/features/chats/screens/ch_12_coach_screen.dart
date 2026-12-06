@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -47,13 +48,20 @@ class _Ch12CoachScreenState extends State<Ch12CoachScreen> {
               InkWell(
                 borderRadius: BorderRadius.circular(20),
                 onTap: () async {
-                  final edited = await editDesignText(
+                  final result = await openDesignSheet(
                     context,
-                    title: 'Edit draft',
-                    initialValue: draft,
+                    25,
+                    note: draft,
                   );
-                  if (!context.mounted || edited == null || edited.isEmpty)
-                    return;
+                  if (!mounted || result?.confirmed != true) return;
+                  final text = result!.note;
+                  final edited = switch (result.choice) {
+                    'Warmer' => 'Hey! ${text.trim()}',
+                    'Shorter' =>
+                      text.contains(':') ? text.split(':').last.trim() : text,
+                    'Funnier' => '${text.trim()} 🙂',
+                    _ => text,
+                  };
                   if (widget.returnDraft && context.canPop()) {
                     context.pop(edited);
                   } else {

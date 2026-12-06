@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -77,7 +78,13 @@ class _St16PauseDeleteScreenState extends ConsumerState<St16PauseDeleteScreen> {
               .read(settingsChoiceProvider.notifier)
               .update((items) => {...items, 'Away status': _away.text.trim()});
           if (_action == 'Pause a zone') {
-            context.push('/settings/st-03');
+            final result = await openDesignSheet(context, 27);
+            if (mounted && result?.confirmed == true) {
+              ref
+                  .read(settingsZonesProvider.notifier)
+                  .update((zones) => {...zones, 'Dating': 'Paused'});
+              context.push('/settings/st-03');
+            }
             return;
           }
           if (_action == 'Snooze') {
@@ -93,13 +100,8 @@ class _St16PauseDeleteScreenState extends ConsumerState<St16PauseDeleteScreen> {
             }
             return;
           }
-          if (await confirmChatAction(
-                context,
-                'Delete account confirm',
-                'Request deletion for this demo account?',
-                'Request deletion',
-              ) &&
-              mounted) {
+          final result = await openDesignSheet(context, 28);
+          if (mounted && result?.confirmed == true) {
             ref.read(settingsDeletionProvider.notifier).state = true;
             context.push('/settings/st-11');
           }

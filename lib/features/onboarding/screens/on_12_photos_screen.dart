@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -122,9 +123,16 @@ class _On12PhotosScreenState extends ConsumerState<On12PhotosScreen> {
               'Choose 6 to 9 sample photos.',
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-          const DesignNotice(
-            'waitlist-spark',
-            'Tip: put a clear smiling face first.',
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () async {
+              final result = await openDesignSheet(context, 26);
+              if (mounted && result?.confirmed == true) await _pick(0);
+            },
+            child: const DesignNotice(
+              'waitlist-spark',
+              'Tip: put a clear smiling face first.',
+            ),
           ),
         ],
       ),

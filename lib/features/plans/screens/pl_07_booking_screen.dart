@@ -1,9 +1,9 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../plan_widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,8 @@ class Pl07BookingScreen extends ConsumerWidget {
             context.push('/plans/pl-15');
             return;
           }
-          final ok = await confirmChatAction(
-            context,
-            'Book a seat',
-            'Reserve a seat at Singles dinner, Fitzroy in this demo?',
-            'Book seat',
-          );
-          if (context.mounted && ok) {
+          final result = await openDesignSheet(context, 22);
+          if (context.mounted && result?.confirmed == true) {
             ref.read(eventBookingProvider.notifier).state = true;
             context.push('/plans/pl-15');
           }

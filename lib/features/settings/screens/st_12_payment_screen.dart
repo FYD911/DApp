@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -38,11 +39,16 @@ class _St12PaymentScreenState extends State<St12PaymentScreen> {
     ),
     footer: AppButton(
       'Purchase confirm',
-      onPressed: () => showChatNotice(
-        context,
-        'Purchase confirm',
-        'Demo payment method: $_method.',
-      ),
+      onPressed: () async {
+        final result = await openDesignSheet(context, 24, person: _method);
+        if (mounted && result?.confirmed == true) {
+          showChatNotice(
+            context,
+            'Purchase confirmed',
+            'Demo payment method: $_method.',
+          );
+        }
+      },
     ),
   );
 }

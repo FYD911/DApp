@@ -1,3 +1,4 @@
+import 'package:dating_to_marry/features/sheets/design_sheet.dart';
 import 'package:dating_to_marry/app.dart';
 import 'package:dating_to_marry/core/router/app_router.dart';
 import 'package:dating_to_marry/core/theme/app_colors.dart';
@@ -322,6 +323,8 @@ void main() {
       expect(find.byTooltip('Unmute'), findsOneWidget);
       await tester.tap(find.byTooltip('End call'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Decline'));
+      await tester.pumpAndSettle();
       expect(find.byTooltip('Send'), findsOneWidget);
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
@@ -346,6 +349,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Reply queue: 6 of 8'), findsOneWidget);
       expect(find.text('Ava, 27'), findsNothing);
+
+      for (var index = 1; index <= 30; index++) {
+        final id = index.toString().padLeft(2, '0');
+        router.go('/sheets/sh-$id');
+        await tester.pumpAndSettle();
+        expect(find.byType(DesignSheet), findsOneWidget, reason: 'SH-$id');
+        expect(tester.takeException(), isNull, reason: 'SH-$id');
+      }
 
       router.go('/chats/ch-20');
       await tester.pumpAndSettle();
@@ -375,7 +386,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Booking confirmed or waitlisted'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Book seat'));
+      await tester.tap(find.text('See ticket'));
       await tester.pumpAndSettle();
       expect(find.text('Ticket wallet'), findsOneWidget);
       expect(

@@ -1,8 +1,8 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
-import '../../chats/chat_widgets.dart';
 import '../plan_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../plan_session.dart';
@@ -43,13 +43,8 @@ class _Pl24RefundScreenState extends ConsumerState<Pl24RefundScreen> {
           context.go(plansHome);
           return;
         }
-        if (await confirmChatAction(
-              context,
-              'Confirm refund',
-              'Release your demo seat and request a refund?',
-              'Request refund',
-            ) &&
-            mounted) {
+        final result = await openDesignSheet(context, 23);
+        if (mounted && result?.confirmed == true) {
           ref.read(eventBookingProvider.notifier).state = false;
           setState(() => _requested = true);
         }

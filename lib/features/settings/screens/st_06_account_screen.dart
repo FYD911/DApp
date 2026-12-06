@@ -1,3 +1,5 @@
+import '../../../data/repositories/mock_repository.dart';
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -57,6 +59,17 @@ class St06AccountScreen extends ConsumerWidget {
                 'Active sessions',
                 '2 devices',
                 '/settings/st-14',
+              ),
+              DesignRow(
+                title: 'Log out',
+                subtitle: '',
+                onTap: () async {
+                  final result = await openDesignSheet(context, 29);
+                  if (context.mounted && result?.confirmed == true) {
+                    ref.read(onboardingProvider.notifier).reset();
+                    context.go('/onboarding/on-01');
+                  }
+                },
               ),
             ],
           ),

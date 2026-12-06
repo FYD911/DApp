@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -19,9 +20,15 @@ class Pl15TicketsScreen extends StatelessWidget {
           child: ScreenColumn(
             gap: 10,
             children: [
-              const Text(
-                'Singles dinner, Fitzroy',
-                style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0),
+              InkWell(
+                onTap: () => openDesignSheet(context, 22),
+                child: const Text(
+                  'Singles dinner, Fitzroy',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
               ),
               const DesignCopy('Thu 12 Dec · Seat 4', size: 13),
               Center(

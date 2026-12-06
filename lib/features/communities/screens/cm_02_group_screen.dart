@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -5,7 +6,6 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../../data/mock/community_data.dart';
-import '../../chats/chat_widgets.dart';
 import '../community_widgets.dart';
 
 class Cm02GroupScreen extends StatefulWidget {
@@ -136,13 +136,9 @@ class _Cm02GroupScreenState extends State<Cm02GroupScreen> {
             setState(() => _tab = 'Rules');
             return;
           }
-          final accepted = await confirmChatAction(
-            context,
-            'Group rules',
-            'Respect other members and protect their privacy.',
-            'Accept rules',
-          );
-          if (mounted && accepted) setState(() => _accepted = true);
+          final result = await openDesignSheet(context, 21);
+          if (mounted && result?.confirmed == true)
+            setState(() => _accepted = true);
         },
       ),
     );

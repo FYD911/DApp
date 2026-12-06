@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -105,75 +106,83 @@ class _DesignSheetState extends State<DesignSheet> {
                   top: Radius.circular(28),
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: SafeArea(
-                  top: false,
-                  minimum: EdgeInsets.only(
-                    bottom: MediaQuery.viewInsetsOf(context).bottom,
-                  ),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 13, 20, 24),
-                    child: ScreenColumn(
-                      gap: 14,
-                      children: [
-                        Center(
-                          child: Container(
-                            width: 44,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              color: AppColors.outline,
-                              borderRadius: BorderRadius.circular(3),
+                child: CustomPaint(
+                  foregroundPainter: const _SheetLip(),
+                  child: SafeArea(
+                    top: false,
+                    minimum: EdgeInsets.only(
+                      bottom: MediaQuery.viewInsetsOf(context).bottom,
+                    ),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 13, 20, 24),
+                      child: ScreenColumn(
+                        gap: 14,
+                        children: [
+                          Center(
+                            child: Container(
+                              width: 44,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color: AppColors.outline,
+                                borderRadius: BorderRadius.circular(3),
+                              ),
                             ),
                           ),
-                        ),
-                        Row(
-                          spacing: 14,
-                          children: [
-                            Container(
-                              width: 52,
-                              height: 52,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: AppColors.maroon,
-                                borderRadius: BorderRadius.circular(16),
+                          Row(
+                            spacing: 14,
+                            children: [
+                              Container(
+                                width: 52,
+                                height: 52,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AppColors.maroon,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: DesignIcon(spec.icon, 26),
                               ),
-                              child: DesignIcon(spec.icon, 26),
-                            ),
-                            Expanded(
-                              child: ScreenColumn(
-                                gap: 4,
-                                children: [
-                                  Text(
-                                    widget.launch?.title ?? spec.title,
-                                    style: const TextStyle(
-                                      fontSize: 21,
-                                      height: 1.15,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0,
+                              Expanded(
+                                child: ScreenColumn(
+                                  gap: 4,
+                                  children: [
+                                    Text(
+                                      widget.launch?.title ?? spec.title,
+                                      style: const TextStyle(
+                                        fontSize: 21,
+                                        height: 1.15,
+                                        fontWeight: FontWeight.w700,
+                                        letterSpacing: 0,
+                                      ),
                                     ),
-                                  ),
-                                  if (detail.isNotEmpty)
-                                    DesignCopy(detail, size: 14, height: 1.55),
-                                ],
+                                    if (detail.isNotEmpty)
+                                      DesignCopy(
+                                        detail,
+                                        size: 14,
+                                        height: 1.55,
+                                      ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        for (final (index, section) in spec.sections.indexed)
-                          _body(index, section),
-                        ScreenColumn(
-                          gap: 8,
-                          children: [
-                            for (final (index, action) in spec.actions.indexed)
-                              AppButton(
-                                action,
-                                primary: index == 0,
-                                outlined: index == 1 && spec.outlinedSecond,
-                                minHeight: index == 0 ? 50 : 52,
-                                onPressed: () => _finish(index),
-                              ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                          for (final (index, section) in spec.sections.indexed)
+                            _body(index, section),
+                          ScreenColumn(
+                            gap: 8,
+                            children: [
+                              for (final (index, action)
+                                  in spec.actions.indexed)
+                                AppButton(
+                                  action,
+                                  primary: index == 0,
+                                  outlined: index == 1 && spec.outlinedSecond,
+                                  minHeight: index == 0 ? 50 : 52,
+                                  onPressed: () => _finish(index),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -208,7 +217,12 @@ class _DesignSheetState extends State<DesignSheet> {
           gap: 8,
           children: [
             for (final (label, detail) in entries)
-              DesignRow(title: label, subtitle: detail),
+              DesignRow(
+                title: label,
+                subtitle: label == 'Pay with'
+                    ? widget.launch?.person ?? detail
+                    : detail,
+              ),
           ],
         );
       case SheetSectionKind.chips:
@@ -301,7 +315,16 @@ class _DesignSheetState extends State<DesignSheet> {
         );
       case SheetSectionKind.avatar:
         return Center(
-          child: DiscoverInitial(entries.first.$1, size: 96, fontSize: 34),
+          child: DiscoverInitial(
+            entries.first.$1,
+            size: 96,
+            fontSize: 38,
+            gradient: const LinearGradient(
+              begin: Alignment(-.36, -1),
+              end: Alignment(.36, 1),
+              colors: [AppColors.hot, AppColors.rich],
+            ),
+          ),
         );
       case SheetSectionKind.quote:
         return DesignPanel(
@@ -314,7 +337,9 @@ class _DesignSheetState extends State<DesignSheet> {
                   DesignCopy(copy, size: 13)
                 else
                   Text(
-                    copy,
+                    widget.spec.title == 'AI draft'
+                        ? widget.launch?.note ?? copy
+                        : copy,
                     style: const TextStyle(fontSize: 15, height: 1.55),
                   ),
             ],
@@ -327,7 +352,7 @@ class _DesignSheetState extends State<DesignSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10,
             children: [
-              const DesignIcon('rules-safe', 18),
+              DesignIcon(section.alternate ? 'plan-check' : 'rules-safe', 18),
               Expanded(
                 child: Text(
                   entries.first.$1,
@@ -343,18 +368,29 @@ class _DesignSheetState extends State<DesignSheet> {
         );
       case SheetSectionKind.photo:
         return ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(18),
           child: Container(
             height: 160,
-            alignment: Alignment.bottomCenter,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppColors.rich, AppColors.deepPurple],
+                begin: Alignment(-.45, -1),
+                end: Alignment(.45, 1),
+                colors: [AppColors.maroon, AppColors.rich, AppColors.purple],
+                stops: [0, .52, 1],
               ),
             ),
-            child: const Opacity(
-              opacity: .55,
-              child: DesignIcon('photo-avatar', 180),
+            child: LayoutBuilder(
+              builder: (context, constraints) => OverflowBox(
+                maxHeight: double.infinity,
+                alignment: Alignment.bottomCenter,
+                child: Opacity(
+                  opacity: .55,
+                  child: SvgPicture.asset(
+                    'assets/icons/photo-avatar.svg',
+                    width: constraints.maxWidth * .7,
+                  ),
+                ),
+              ),
             ),
           ),
         );
@@ -369,12 +405,15 @@ class _DesignSheetState extends State<DesignSheet> {
                   button: true,
                   selected: i <= selected,
                   label: '${i + 1} stars',
-                  child: Icon(
-                    i <= selected
-                        ? Icons.star_rounded
-                        : Icons.star_border_rounded,
-                    color: AppColors.hot,
-                    size: 34,
+                  child: SvgPicture.asset(
+                    'assets/icons/sheet-03.svg',
+                    width: 34,
+                    height: 34,
+                    colorFilter: ColorFilter.mode(
+                      i <= selected ? AppColors.hot : AppColors.outline,
+                      BlendMode.srcIn,
+                    ),
+                    excludeFromSemantics: true,
                   ),
                 ),
               ),
@@ -382,4 +421,28 @@ class _DesignSheetState extends State<DesignSheet> {
         );
     }
   }
+}
+
+class _SheetLip extends CustomPainter {
+  const _SheetLip();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const radius = Radius.circular(28);
+    final lip = Path()
+      ..moveTo(.5, 28.5)
+      ..arcToPoint(const Offset(28.5, .5), radius: radius)
+      ..lineTo(size.width - 28.5, .5)
+      ..arcToPoint(Offset(size.width - .5, 28.5), radius: radius);
+    canvas.drawPath(
+      lip,
+      Paint()
+        ..color = const Color(0x88ff168b)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SheetLip oldDelegate) => false;
 }

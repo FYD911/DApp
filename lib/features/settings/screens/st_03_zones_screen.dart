@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -18,13 +19,20 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
   Future<void> _change(String zone) async {
     final state = ref.read(settingsZonesProvider)[zone];
     final action = state == 'Active' ? 'Pause' : 'Join';
-    if (await confirmChatAction(
-          context,
-          '$action $zone?',
-          'Update this zone for your demo profile. ',
-          action,
-        ) &&
-        mounted) {
+    final confirmed = action == 'Pause'
+        ? (await openDesignSheet(
+                context,
+                27,
+                title: 'Pause $zone?',
+              ))?.confirmed ==
+              true
+        : await confirmChatAction(
+            context,
+            'Join $zone?',
+            'Make this zone active for your demo profile.',
+            'Join',
+          );
+    if (confirmed && mounted) {
       ref
           .read(settingsZonesProvider.notifier)
           .update(

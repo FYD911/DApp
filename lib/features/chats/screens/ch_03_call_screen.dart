@@ -125,8 +125,7 @@ class _Ch03CallScreenState extends ConsumerState<Ch03CallScreen> {
             label: 'End call',
             icon: Icons.call_outlined,
             end: true,
-            onPressed: _endCall,
-            onLongPress: () async {
+            onPressed: () async {
               final result = await openDesignSheet(context, 11);
               if (mounted && result?.action == 1) _endCall();
             },
@@ -142,35 +141,30 @@ class _CallButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
-    this.onLongPress,
     this.active = false,
     this.end = false,
   });
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
-  final VoidCallback? onLongPress;
   final bool active;
   final bool end;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onLongPress: onLongPress,
-    child: DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: const CircleBorder(),
-        gradient: end ? AppColors.actionGradient : null,
-        color: end
-            ? null
-            : (active ? const Color(0x40ffffff) : const Color(0x2effffff)),
-      ),
-      child: IconButton(
-        tooltip: label,
-        onPressed: onPressed,
-        icon: Icon(icon),
-        color: Colors.white,
-        constraints: const BoxConstraints.tightFor(width: 60, height: 60),
-      ),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: ShapeDecoration(
+      shape: const CircleBorder(),
+      gradient: end ? AppColors.actionGradient : null,
+      color: end
+          ? null
+          : (active ? const Color(0x40ffffff) : const Color(0x2effffff)),
+    ),
+    child: IconButton(
+      tooltip: label,
+      onPressed: onPressed,
+      icon: Icon(icon),
+      color: Colors.white,
+      constraints: const BoxConstraints.tightFor(width: 60, height: 60),
     ),
   );
 }

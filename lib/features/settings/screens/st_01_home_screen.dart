@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../settings_widgets.dart';
@@ -27,6 +28,20 @@ class St01HomeScreen extends StatelessWidget {
             detail,
             '/settings/st-${number.toString().padLeft(2, '0')}',
           ),
+        DesignRow(
+          title: 'Rate the app',
+          subtitle: '',
+          onTap: () async {
+            final result = await openDesignSheet(context, 30);
+            if (context.mounted &&
+                result?.confirmed == true &&
+                result?.choice != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Thanks for rating the demo')),
+              );
+            }
+          },
+        ),
       ],
     ),
   );
