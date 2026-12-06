@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/mock/onboarding_catalog.dart';
 import '../../features/safety/screens/sf_01_home_screen.dart';
+import '../../features/safety/screens/safety_report_screens.dart';
 import '../../features/settings/screens/st_12_payment_screen.dart';
 import '../../features/settings/screens/st_13_travel_screen.dart';
 import '../../features/settings/screens/st_14_security_screen.dart';
@@ -918,6 +919,46 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/safety/sf-01',
             builder: (_, _) => const Sf01HomeScreen(),
+          ),
+          GoRoute(
+            path: '/safety/sf-02',
+            builder: (context, _) => safetyReport(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-03',
+            builder: (context, _) => safetyBlocked(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-04',
+            builder: (context, _) => safetyReportStatus(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-05',
+            builder: (context, _) => safetyContacts(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-06',
+            builder: (context, _) => safetyReverification(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-07',
+            builder: (context, _) => safetyAccountLimits(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-08',
+            builder: (context, _) => safetyHelp(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-09',
+            builder: (context, _) => safetyClosedConnection(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-10',
+            builder: (context, _) => safetyFaceData(context),
+          ),
+          GoRoute(
+            path: '/safety/sf-11',
+            builder: (context, _) => safetyQuiz(context),
           ),
           for (final tab in [MainTab.coaching])
             GoRoute(path: tab.path, builder: (_, _) => MainTabPage(tab)),

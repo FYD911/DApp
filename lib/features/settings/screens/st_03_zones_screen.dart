@@ -47,7 +47,7 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
         children: [
           const DesignHeading('Zones'),
           ScreenColumn(
-            gap: 10,
+            gap: 8,
             children: [
               for (final entry in zones.entries)
                 DesignRow(

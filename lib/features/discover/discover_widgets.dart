@@ -161,6 +161,7 @@ class DiscoverPage extends StatelessWidget {
     required this.body,
     this.footer,
     this.footerBand = false,
+    this.footerBandColor = AppColors.dark,
     this.footerLift = 0,
     this.stackedFooter = false,
     this.topLevel = false,
@@ -177,6 +178,7 @@ class DiscoverPage extends StatelessWidget {
   final Widget body;
   final Widget? footer;
   final bool footerBand;
+  final Color footerBandColor;
   final double footerLift;
   final bool stackedFooter;
   final bool topLevel;
@@ -214,6 +216,7 @@ class DiscoverPage extends StatelessWidget {
                       'settings' when path != '/settings/st-01' =>
                         '/settings/st-01',
                       'settings' => MainTab.profile.path,
+                      'marriage' || 'family' => MainTab.profile.path,
                       'communities' when path != '/communities/cm-01' =>
                         '/communities/cm-01',
                       _ => discoverHome,
@@ -238,7 +241,7 @@ class DiscoverPage extends StatelessWidget {
       if (footer != null)
         if (footerBand || stackedFooter)
           ColoredBox(
-            color: AppColors.dark,
+            color: footerBandColor,
             child: Padding(
               padding: EdgeInsets.only(
                 bottom: MediaQuery.paddingOf(context).bottom,
@@ -299,6 +302,7 @@ class ProfilePhoto extends StatelessWidget {
     this.cropPortrait = false,
     this.background,
     this.portraitOpacity = .38,
+    this.portraitColor,
     super.key,
   });
 
@@ -309,6 +313,7 @@ class ProfilePhoto extends StatelessWidget {
   final bool cropPortrait;
   final Gradient? background;
   final double portraitOpacity;
+  final Color? portraitColor;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -346,9 +351,12 @@ class ProfilePhoto extends StatelessWidget {
                           maxHeight: double.infinity,
                           minHeight: 0,
                           alignment: Alignment.bottomCenter,
-                          child: _SamplePortrait(portraitOpacity),
+                          child: _SamplePortrait(
+                            portraitOpacity,
+                            portraitColor,
+                          ),
                         )
-                      : _SamplePortrait(portraitOpacity),
+                      : _SamplePortrait(portraitOpacity, portraitColor),
                 ),
               ),
             ),
@@ -361,9 +369,10 @@ class ProfilePhoto extends StatelessWidget {
 }
 
 class _SamplePortrait extends StatelessWidget {
-  const _SamplePortrait(this.opacity);
+  const _SamplePortrait(this.opacity, this.color);
 
   final double opacity;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => AspectRatio(
@@ -372,6 +381,9 @@ class _SamplePortrait extends StatelessWidget {
       opacity: opacity,
       child: SvgPicture.asset(
         'assets/icons/photo-avatar.svg',
+        colorFilter: color == null
+            ? null
+            : ColorFilter.mode(color!, BlendMode.srcIn),
         fit: BoxFit.contain,
         alignment: Alignment.bottomCenter,
       ),

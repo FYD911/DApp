@@ -35,7 +35,8 @@ class _St08VisibilityPreviewScreenState
           ProfilePhoto(
             profile: repo.discoverProfile('person-1'),
             height: 340,
-            portraitOpacity: blurred ? .18 : .55,
+            portraitOpacity: .55,
+            portraitColor: const Color(0xfff1e9e4),
             overlay: Align(
               alignment: Alignment.bottomLeft,
               child: Padding(

@@ -46,11 +46,16 @@ class _Pr15MusicScreenState extends State<Pr15MusicScreen> {
                 const DesignCopy(
                   'My anthem',
                   size: 13,
+                  height: 16 / 13,
                   weight: FontWeight.w700,
                 ),
                 Text(
                   _tracks['My anthem']!,
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1.55,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
               ],
             ),

@@ -50,9 +50,9 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => _toggle(_days, day),
                     child: Container(
-                      height: 62,
+                      height: 60,
                       decoration: BoxDecoration(
-                        color: _days.contains(day) ? null : AppColors.surface,
+                        color: _days.contains(day) ? null : AppColors.maroon,
                         gradient: _days.contains(day)
                             ? AppColors.actionGradient
                             : null,
@@ -62,12 +62,19 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 4,
                         children: [
-                          DesignCopy(day, size: 13),
+                          Text(
+                            day,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 15 / 12,
+                            ),
+                          ),
                           Text(
                             date,
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
-                              fontSize: 19,
+                              fontSize: 16,
+                              height: 21 / 16,
                             ),
                           ),
                         ],
@@ -78,14 +85,11 @@ class _Pl02AvailabilityScreenState extends State<Pl02AvailabilityScreen> {
               ),
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: PlanChoices(
-            const ['Morning', 'Afternoon', 'Evening'],
-            selected: _dayParts,
-            fill: AppColors.maroon,
-            onSelect: (value) => _toggle(_dayParts, value),
-          ),
+        PlanChoices(
+          const ['Morning', 'Afternoon', 'Evening'],
+          selected: _dayParts,
+          fill: AppColors.maroon,
+          onSelect: (value) => _toggle(_dayParts, value),
         ),
         ScreenColumn(
           gap: 14,

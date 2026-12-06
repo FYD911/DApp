@@ -357,11 +357,11 @@ void main() {
         find.byType(TextField),
         'Local report for this test',
       );
-      await tester.tap(find.widgetWithText(TextButton, 'Save'));
+      await tester.tap(find.widgetWithText(TextButton, 'Block confirm'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(TextButton, 'Done'));
+      await tester.tap(find.widgetWithText(TextButton, 'Block and report'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('My reports and appeals'));
+      router.go('/safety/sf-04');
       await tester.pumpAndSettle();
       expect(find.text('Local report for this test'), findsOneWidget);
 
