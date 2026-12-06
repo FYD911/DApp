@@ -39,20 +39,13 @@ class _Pr27DateIdeasScreenState extends State<Pr27DateIdeasScreen> {
                     _ideas[entry.key] = entry.value + 1;
                   }
                 }),
-                trailing: Icon(
-                  _liked.contains(entry.key)
-                      ? Icons.favorite
-                      : Icons.favorite_border,
-                  size: 18,
-                ),
               ),
           ],
         ),
-        AppButton(
-          'Add an idea',
-          primary: false,
-          outlined: true,
-          onPressed: () async {
+        DesignRow(
+          title: 'Add an idea',
+          subtitle: '',
+          onTap: () async {
             final idea = await editDesignText(
               context,
               title: 'Add an idea',

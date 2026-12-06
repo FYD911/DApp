@@ -42,6 +42,8 @@ class _Pr22LifestylePhotosScreenState
     final repo = ref.watch(mockRepositoryProvider);
     return ProfilePage(
       title: 'Lifestyle photos and voice stories',
+      titleFontSize: 16,
+      titleMaxWidth: 225,
       body: ScreenColumn(
         children: [
           const DesignHeading('Lifestyle photos'),
@@ -79,7 +81,6 @@ class _Pr22LifestylePhotosScreenState
                 DesignRow(
                   title: 'Voice story on photo ${_current + 1}',
                   subtitle: '0:15',
-                  icon: 'voice-microphone',
                   onTap: () => showChatNotice(
                     context,
                     'Voice story',

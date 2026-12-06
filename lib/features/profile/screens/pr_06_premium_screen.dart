@@ -29,13 +29,21 @@ class Pr06PremiumScreen extends StatelessWidget {
             child: DesignPanel(
               strong: tier == 'Premium',
               child: ScreenColumn(
-                gap: 8,
+                gap: 5,
                 children: [
                   Row(
                     spacing: 8,
                     children: [
                       Expanded(child: DesignHeading(tier, size: 22)),
-                      const DesignCopy(r'A$[PRICE]/mo', size: 13),
+                      const Text(
+                        r'A$[PRICE]/mo',
+                        style: TextStyle(
+                          color: AppColors.hot,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18,
+                          letterSpacing: 0,
+                        ),
+                      ),
                     ],
                   ),
                   for (final feature in features)

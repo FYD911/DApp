@@ -32,14 +32,26 @@ class St02PrivacyScreen extends StatelessWidget {
             SettingsToggle('Show online status', initial: false),
             SettingsToggle('Hide my age', initial: false),
             SettingsToggle('Let others recommend my profile', initial: true),
-            SettingsLink('Chat export', '', '/chats/ch-18'),
           ],
         ),
       ],
     ),
-    footer: AppButton(
-      "Visibility preview",
-      onPressed: () => context.push('/settings/st-08'),
+    footer: ScreenColumn(
+      gap: 8,
+      children: [
+        AppButton(
+          'Chat export',
+          minHeight: 52,
+          onPressed: () => context.push('/chats/ch-18'),
+        ),
+        AppButton(
+          'Visibility preview',
+          primary: false,
+          outlined: true,
+          minHeight: 52,
+          onPressed: () => context.push('/settings/st-08'),
+        ),
+      ],
     ),
   );
 }

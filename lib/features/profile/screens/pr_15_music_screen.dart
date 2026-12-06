@@ -62,6 +62,7 @@ class _Pr15MusicScreenState extends State<Pr15MusicScreen> {
           children: [
             for (final entry in _tracks.entries.skip(1))
               DesignPill(
+                transparent: true,
                 entry.value.isEmpty ? entry.key : entry.value,
                 onPressed: () => _edit(entry.key),
               ),

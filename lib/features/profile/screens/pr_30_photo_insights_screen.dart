@@ -31,34 +31,34 @@ class _Pr30PhotoInsightsScreenState
             onSelect: (value) => setState(() => _zone = value),
           ),
           Row(
-            spacing: 8,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10,
             children: [
-              for (final (id, label) in [
-                (_zone == 'Dating' ? 'person-3' : 'person-1', 'Photo 2 (hike)'),
-                (_zone == 'Dating' ? 'person-1' : 'person-3', 'Photo 1'),
-                ('person-5', 'Photo 3'),
+              for (final id in [
+                _zone == 'Dating' ? 'person-3' : 'person-1',
+                _zone == 'Dating' ? 'person-1' : 'person-3',
+                'person-5',
               ])
                 Expanded(
-                  child: ScreenColumn(
-                    gap: 4,
-                    children: [
-                      ProfilePhoto(
-                        profile: repo.discoverProfile(id),
-                        height: 130,
-                        radius: 16,
-                        portraitOpacity: .55,
-                      ),
-                      DesignCopy(label, size: 12, align: TextAlign.center),
-                      if (label.startsWith('Photo 2'))
-                        const DesignCopy(
-                          'Most liked',
-                          size: 12,
-                          align: TextAlign.center,
-                        ),
-                    ],
+                  child: ProfilePhoto(
+                    profile: repo.discoverProfile(id),
+                    height: 130,
+                    radius: 20,
+                    portraitOpacity: .55,
                   ),
                 ),
+            ],
+          ),
+          const ScreenColumn(
+            gap: 8,
+            children: [
+              DesignProgress(
+                'Photo 2 (hike)',
+                'Most liked',
+                .64,
+                labelHeight: 1.2,
+              ),
+              DesignProgress('Photo 1', '', .22, labelHeight: 1.2),
+              DesignProgress('Photo 3', '', .14, labelHeight: 1.2),
             ],
           ),
           const DesignNotice('discover-today', 'Try your hiking photo first.'),

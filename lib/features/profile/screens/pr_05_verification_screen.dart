@@ -19,7 +19,8 @@ class Pr05VerificationScreen extends StatelessWidget {
             DesignRow(
               title: 'Liveness selfie',
               subtitle: 'Done 1 Dec',
-              icon: 'selfie-review',
+              icon: 'plan-check',
+              trailing: const SizedBox.shrink(),
               onTap: () => showChatNotice(
                 context,
                 'Liveness selfie',
@@ -29,7 +30,7 @@ class Pr05VerificationScreen extends StatelessWidget {
             DesignRow(
               title: 'Photo ID',
               subtitle: 'Optional · needed to host',
-              icon: 'device-check',
+              icon: 'recovery-phone',
               onTap: () => context.push('/profile/pr-08'),
             ),
             DesignRow(

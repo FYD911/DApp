@@ -107,6 +107,8 @@ class DesignTopBar extends StatelessWidget {
     this.leading,
     this.trailing,
     this.topPadding = 24,
+    this.titleMaxWidth,
+    this.titleFontSize = 17,
     super.key,
   });
 
@@ -115,6 +117,8 @@ class DesignTopBar extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
   final double topPadding;
+  final double? titleMaxWidth;
+  final double titleFontSize;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -145,13 +149,20 @@ class DesignTopBar extends StatelessWidget {
                     )),
         ),
         Expanded(
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 17,
-              letterSpacing: 0,
-              fontWeight: FontWeight.w700,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: titleMaxWidth ?? double.infinity,
+              ),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: titleFontSize,
+                  letterSpacing: 0,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ),
@@ -726,6 +737,7 @@ class DesignProgress extends StatelessWidget {
     this.labelHeight,
     this.labelSize = 13,
     this.headerGap = 6,
+    this.solidBar = false,
     super.key,
   });
   final String label;
@@ -734,6 +746,7 @@ class DesignProgress extends StatelessWidget {
   final double? labelHeight;
   final double labelSize;
   final double headerGap;
+  final bool solidBar;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -787,7 +800,8 @@ class DesignProgress extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: AppColors.actionGradient,
+                gradient: solidBar ? null : AppColors.actionGradient,
+                color: solidBar ? AppColors.hot : null,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),

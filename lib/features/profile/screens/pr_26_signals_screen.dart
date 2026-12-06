@@ -11,8 +11,23 @@ class Pr26SignalsScreen extends StatelessWidget {
     title: "Signals",
     body: ScreenColumn(
       children: [
-        const DesignHeading('Signals: 5 of 7'),
-        const DesignProgress('', 'Badge at 6', 5 / 7),
+        const DesignPanel(
+          strong: true,
+          child: ScreenColumn(
+            gap: 10,
+            children: [
+              Text(
+                'Signals: 5 of 7',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0,
+                ),
+              ),
+              DesignProgress('', 'Badge at 6', 5 / 7, labelHeight: 1.2),
+            ],
+          ),
+        ),
         ScreenColumn(
           gap: 8,
           children: [

@@ -29,8 +29,12 @@ class Pr10WalletScreen extends ConsumerWidget {
               ])
                 Expanded(
                   child: DesignPanel(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 9,
+                    ),
                     child: ScreenColumn(
-                      gap: 4,
+                      gap: 2,
                       children: [
                         Text(
                           '$count',

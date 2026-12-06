@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -37,38 +36,28 @@ class _Challenge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DesignPanel(
-    child: ScreenColumn(
-      gap: 10,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0),
-        ),
-        Row(
-          spacing: 10,
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: progress / 3,
-                  minHeight: 8,
-                  color: AppColors.hot,
-                  backgroundColor: AppColors.surfaceStrong,
-                ),
-              ),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 72),
+      child: ScreenColumn(
+        gap: 10,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0,
+              height: 1.25,
             ),
-            Text(
-              '$progress of 3',
-              style: const TextStyle(
-                fontSize: 13,
-                color: AppColors.hot,
-                letterSpacing: 0,
-              ),
-            ),
-          ],
-        ),
-      ],
+          ),
+          DesignProgress(
+            '',
+            '$progress of 3',
+            progress / 3,
+            labelHeight: 1.2,
+            solidBar: true,
+          ),
+        ],
+      ),
     ),
   );
 }

@@ -16,10 +16,42 @@ class Pr04PersonalityScreen extends StatelessWidget {
           child: ScreenColumn(
             gap: 10,
             children: [
-              DesignHeading('The Steady Heart', size: 22),
-              DesignProgress('Agreeable', '', .86),
-              DesignProgress('Open', '', .74),
-              DesignProgress('Steady', '', .80),
+              Text(
+                'The Steady Heart',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  height: 1.15,
+                  color: designPink,
+                  letterSpacing: 0,
+                ),
+              ),
+              ScreenColumn(
+                gap: 8,
+                children: [
+                  DesignProgress(
+                    'Agreeable',
+                    '',
+                    .82,
+                    labelHeight: 1.1,
+                    headerGap: 5,
+                  ),
+                  DesignProgress(
+                    'Open',
+                    '',
+                    .64,
+                    labelHeight: 1.1,
+                    headerGap: 5,
+                  ),
+                  DesignProgress(
+                    'Steady',
+                    '',
+                    .70,
+                    labelHeight: 1.1,
+                    headerGap: 5,
+                  ),
+                ],
+              ),
             ],
           ),
         ),

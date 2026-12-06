@@ -38,7 +38,7 @@ class _Pr28PersonalityExplorerScreenState
                   'Enneagram' => 'Type 9 · The Peacemaker',
                   'Zodiac' => 'Pisces',
                   _ => 'The Steady Heart',
-                }, size: 22),
+                }, size: 17),
                 const DesignCopy('Clicks with The Adventurer and The Planner.'),
               ],
             ),

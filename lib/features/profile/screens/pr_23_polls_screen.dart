@@ -46,6 +46,7 @@ class _Pr23PollsScreenState extends State<Pr23PollsScreen> {
               DesignRow(
                 title: 'Option ${index + 1}',
                 subtitle: value.isEmpty ? 'Add' : value,
+                trailing: const SizedBox.shrink(),
                 onTap: () => _edit(index),
               ),
           ],

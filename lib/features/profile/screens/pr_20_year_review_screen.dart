@@ -16,7 +16,7 @@ class Pr20YearReviewScreen extends StatelessWidget {
         Container(
           height: 300,
           alignment: Alignment.bottomLeft,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: const LinearGradient(
@@ -32,7 +32,15 @@ class Pr20YearReviewScreen extends StatelessWidget {
             spacing: 2,
             children: [
               DesignCopy('Your 2026', size: 14),
-              DesignHeading('24 matches, 6 dates, 1 Sunday regular', size: 28),
+              Text(
+                '24 matches, 6 dates,\n1 Sunday regular',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w800,
+                  height: 1.1,
+                  letterSpacing: 0,
+                ),
+              ),
             ],
           ),
         ),

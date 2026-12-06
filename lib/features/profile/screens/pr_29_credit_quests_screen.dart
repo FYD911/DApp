@@ -22,7 +22,7 @@ class Pr29CreditQuestsScreen extends ConsumerWidget {
               DesignRow(
                 title: 'Add a voice story',
                 subtitle: '+20 credits',
-                trailing: DesignCopy(story ? 'Done' : 'To do', size: 13),
+                trailing: story ? const DesignCopy('Done', size: 13) : null,
                 onTap: story ? null : () => context.push('/profile/pr-22'),
               ),
               const DesignRow(

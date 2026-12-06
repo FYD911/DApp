@@ -165,6 +165,8 @@ class DiscoverPage extends StatelessWidget {
     this.stackedFooter = false,
     this.topLevel = false,
     this.headerTopPadding = 24,
+    this.titleMaxWidth,
+    this.titleFontSize = 17,
     this.hasHeroIcon = false,
     this.leading,
     this.trailing,
@@ -179,6 +181,8 @@ class DiscoverPage extends StatelessWidget {
   final bool stackedFooter;
   final bool topLevel;
   final double headerTopPadding;
+  final double? titleMaxWidth;
+  final double titleFontSize;
   final bool hasHeroIcon;
   final Widget? leading;
   final Widget? trailing;
@@ -191,6 +195,8 @@ class DiscoverPage extends StatelessWidget {
         child: DesignTopBar(
           title: title,
           topPadding: headerTopPadding,
+          titleMaxWidth: titleMaxWidth,
+          titleFontSize: titleFontSize,
           leading: topLevel ? const TabRootLogo() : leading,
           trailing: trailing,
           onBack: topLevel
