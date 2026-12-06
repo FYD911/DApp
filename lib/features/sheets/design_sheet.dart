@@ -88,7 +88,20 @@ class _DesignSheetState extends State<DesignSheet> {
         fit: StackFit.expand,
         children: [
           if (widget.background case final Widget background) ...[
-            ExcludeSemantics(child: IgnorePointer(child: background)),
+            ColoredBox(
+              color: AppColors.dark,
+              child: ExcludeSemantics(
+                child: IgnorePointer(
+                  child: Transform.translate(
+                    offset: const Offset(0, -12),
+                    child: Opacity(
+                      opacity: spec.scrimAlpha == 158 ? .8 : 1,
+                      child: background,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             GestureDetector(
               onTap: () => _finish(-1),
               child: ColoredBox(
@@ -97,91 +110,106 @@ class _DesignSheetState extends State<DesignSheet> {
             ),
           ],
           Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 500),
-              child: Material(
-                color: AppColors.wine,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(28),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: CustomPaint(
-                  foregroundPainter: const _SheetLip(),
-                  child: SafeArea(
-                    top: false,
-                    minimum: EdgeInsets.only(
-                      bottom: MediaQuery.viewInsetsOf(context).bottom,
-                    ),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 13, 20, 24),
-                      child: ScreenColumn(
-                        gap: 14,
-                        children: [
-                          Center(
-                            child: Container(
-                              width: 44,
-                              height: 5,
-                              decoration: BoxDecoration(
-                                color: AppColors.outline,
-                                borderRadius: BorderRadius.circular(3),
+            alignment: spec.banner
+                ? Alignment.topCenter
+                : Alignment.bottomCenter,
+            child: Padding(
+              padding: spec.banner
+                  ? const EdgeInsets.fromLTRB(12, 56, 12, 0)
+                  : EdgeInsets.zero,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 500),
+                child: Material(
+                  color: AppColors.wine,
+                  borderRadius: spec.banner
+                      ? BorderRadius.circular(22)
+                      : const BorderRadius.vertical(top: Radius.circular(28)),
+                  clipBehavior: Clip.antiAlias,
+                  child: CustomPaint(
+                    foregroundPainter: _SheetLip(spec.banner ? 22 : 28),
+                    child: SafeArea(
+                      top: false,
+                      minimum: EdgeInsets.only(
+                        bottom: MediaQuery.viewInsetsOf(context).bottom,
+                      ),
+                      child: SingleChildScrollView(
+                        padding: spec.banner
+                            ? const EdgeInsets.fromLTRB(16, 15, 16, 24)
+                            : const EdgeInsets.fromLTRB(20, 13, 20, 24),
+                        child: ScreenColumn(
+                          gap: spec.banner ? 12 : 14,
+                          children: [
+                            if (!spec.banner)
+                              Center(
+                                child: Container(
+                                  width: 44,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.outline,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                ),
                               ),
+                            Row(
+                              spacing: 14,
+                              children: [
+                                Container(
+                                  width: 52,
+                                  height: 52,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.maroon,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: DesignIcon(spec.icon, 26),
+                                ),
+                                Expanded(
+                                  child: ScreenColumn(
+                                    gap: 4,
+                                    children: [
+                                      Text(
+                                        widget.launch?.title ?? spec.title,
+                                        style: const TextStyle(
+                                          fontSize: 21,
+                                          height: 1.15,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 0,
+                                        ),
+                                      ),
+                                      if (detail.isNotEmpty)
+                                        DesignCopy(
+                                          detail,
+                                          size: 14,
+                                          height: 1.55,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          Row(
-                            spacing: 14,
-                            children: [
-                              Container(
-                                width: 52,
-                                height: 52,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: AppColors.maroon,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: DesignIcon(spec.icon, 26),
+                            for (final (index, section)
+                                in spec.sections.indexed)
+                              _body(index, section),
+                            if (spec.banner && spec.actions.length > 1)
+                              Row(
+                                spacing: 8,
+                                children: [
+                                  for (final (index, action)
+                                      in spec.actions.indexed)
+                                    Expanded(child: _action(index, action)),
+                                ],
+                              )
+                            else
+                              ScreenColumn(
+                                gap: 8,
+                                children: [
+                                  for (final (index, action)
+                                      in spec.actions.indexed)
+                                    _action(index, action),
+                                ],
                               ),
-                              Expanded(
-                                child: ScreenColumn(
-                                  gap: 4,
-                                  children: [
-                                    Text(
-                                      widget.launch?.title ?? spec.title,
-                                      style: const TextStyle(
-                                        fontSize: 21,
-                                        height: 1.15,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 0,
-                                      ),
-                                    ),
-                                    if (detail.isNotEmpty)
-                                      DesignCopy(
-                                        detail,
-                                        size: 14,
-                                        height: 1.55,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          for (final (index, section) in spec.sections.indexed)
-                            _body(index, section),
-                          ScreenColumn(
-                            gap: 8,
-                            children: [
-                              for (final (index, action)
-                                  in spec.actions.indexed)
-                                AppButton(
-                                  action,
-                                  primary: index == 0,
-                                  outlined: index == 1 && spec.outlinedSecond,
-                                  minHeight: index == 0 ? 50 : 52,
-                                  onPressed: () => _finish(index),
-                                ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -193,6 +221,14 @@ class _DesignSheetState extends State<DesignSheet> {
       ),
     );
   }
+
+  Widget _action(int index, String action) => AppButton(
+    action,
+    primary: index == 0,
+    outlined: index == 1 && widget.spec.outlinedSecond,
+    minHeight: index == 0 ? 50 : 52,
+    onPressed: () => _finish(index),
+  );
 
   Widget _body(int index, SheetSection section) {
     final selected = _selection(index, section);
@@ -216,8 +252,9 @@ class _DesignSheetState extends State<DesignSheet> {
         return ScreenColumn(
           gap: 8,
           children: [
-            for (final (label, detail) in entries)
+            for (final (i, (label, detail)) in entries.indexed)
               DesignRow(
+                icon: section.rowIcons.isEmpty ? null : section.rowIcons[i],
                 title: label,
                 subtitle: label == 'Pay with'
                     ? widget.launch?.person ?? detail
@@ -234,7 +271,7 @@ class _DesignSheetState extends State<DesignSheet> {
               DesignPill(
                 label,
                 selected: i == selected,
-                accentSelection: false,
+                accentSelection: section.accent,
                 fill: section.alternate ? AppColors.maroon : AppColors.surface,
                 onPressed: () => select(i),
               ),
@@ -254,7 +291,11 @@ class _DesignSheetState extends State<DesignSheet> {
           contentPadding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
         );
       case SheetSectionKind.footnote:
-        return DesignCopy(entries.first.$1, size: 13);
+        return DesignCopy(
+          entries.first.$1,
+          size: 13,
+          align: section.alternate ? TextAlign.center : null,
+        );
       case SheetSectionKind.stats:
         return Row(
           spacing: 8,
@@ -334,7 +375,18 @@ class _DesignSheetState extends State<DesignSheet> {
             children: [
               for (final (i, (copy, _)) in entries.indexed)
                 if (i == 0 && entries.length > 1)
-                  DesignCopy(copy, size: 13)
+                  if (section.alternate)
+                    Text(
+                      copy,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        height: 21 / 16,
+                        color: designPink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    )
+                  else
+                    DesignCopy(copy, size: 13)
                 else
                   Text(
                     widget.spec.title == 'AI draft'
@@ -394,6 +446,20 @@ class _DesignSheetState extends State<DesignSheet> {
             ),
           ),
         );
+      case SheetSectionKind.preview:
+        return Center(
+          child: Container(
+            width: section.alternate ? 84 : double.infinity,
+            height: section.alternate ? 84 : 180,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.dark,
+              gradient: section.alternate ? AppColors.actionGradient : null,
+              borderRadius: BorderRadius.circular(section.alternate ? 42 : 18),
+            ),
+            child: DesignIcon(entries.first.$1, section.alternate ? 36 : 40),
+          ),
+        );
       case SheetSectionKind.stars:
         return Wrap(
           spacing: 8,
@@ -424,16 +490,17 @@ class _DesignSheetState extends State<DesignSheet> {
 }
 
 class _SheetLip extends CustomPainter {
-  const _SheetLip();
+  const _SheetLip(this.corner);
+  final double corner;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const radius = Radius.circular(28);
+    final radius = Radius.circular(corner);
     final lip = Path()
-      ..moveTo(.5, 28.5)
-      ..arcToPoint(const Offset(28.5, .5), radius: radius)
-      ..lineTo(size.width - 28.5, .5)
-      ..arcToPoint(Offset(size.width - .5, 28.5), radius: radius);
+      ..moveTo(.5, corner + .5)
+      ..arcToPoint(Offset(corner + .5, .5), radius: radius)
+      ..lineTo(size.width - corner - .5, .5)
+      ..arcToPoint(Offset(size.width - .5, corner + .5), radius: radius);
     canvas.drawPath(
       lip,
       Paint()
@@ -444,5 +511,6 @@ class _SheetLip extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SheetLip oldDelegate) => false;
+  bool shouldRepaint(covariant _SheetLip oldDelegate) =>
+      oldDelegate.corner != corner;
 }

@@ -48,6 +48,11 @@ class _Ds03SwipeScreenState extends ConsumerState<Ds03SwipeScreen> {
 
     return DiscoverPage(
       title: 'Browse and swipe',
+      trailing: IconButton(
+        tooltip: 'How Discover works',
+        icon: const Icon(Icons.help_outline, size: 20),
+        onPressed: () => openDesignSheet(context, 31),
+      ),
       body: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,

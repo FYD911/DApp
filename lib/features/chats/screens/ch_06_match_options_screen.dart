@@ -31,6 +31,15 @@ class Ch06MatchOptionsScreen extends ConsumerWidget {
         title: '$action $name?',
       );
       if (!context.mounted || result?.confirmed != true) return;
+      if (action == 'Unmatch') {
+        final reason = await openDesignSheet(context, 37);
+        if (!context.mounted) return;
+        if (reason?.confirmed == true && reason?.choice != null) {
+          ref
+              .read(unmatchReasonsProvider.notifier)
+              .update((reasons) => {...reasons, id: reason!.choice!});
+        }
+      }
       ref.read(removedChatsProvider.notifier).update((ids) => {...ids, id});
       context.go(MainTab.chats.path);
     }

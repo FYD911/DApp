@@ -30,6 +30,7 @@ const sheetBatch3 = <int, SheetSpec>{
       SheetSection(
         SheetSectionKind.notice,
         entries: [('Free refund until 24 hours before.', '')],
+        alternate: true,
       ),
     ],
   ),

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -110,11 +111,12 @@ class Pr10WalletScreen extends ConsumerWidget {
             minHeight: 52,
             primary: false,
             outlined: true,
-            onPressed: () => showChatNotice(
-              context,
-              'Auto top-up offer',
-              'Choose Auto top-up in Wallet to enable it for this demo.',
-            ),
+            onPressed: () async {
+              final result = await openDesignSheet(context, 38);
+              if (context.mounted && result?.confirmed == true) {
+                ref.read(profileAutoTopUpProvider.notifier).state = true;
+              }
+            },
           ),
         ],
       ),

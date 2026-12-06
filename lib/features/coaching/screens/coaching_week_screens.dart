@@ -14,6 +14,7 @@ Widget coachingHub(BuildContext context) => DiscoverPage(
   title: 'Coaching',
   topLevel: true,
   headerTopPadding: 17,
+  bodyTopPadding: 5,
   body: ScreenColumn(
     children: [
       DesignPanel(
@@ -156,17 +157,7 @@ class _CoachingValuesState extends State<CoachingValues> {
   Widget build(BuildContext context) => SafetyFlowPage(
     title: 'Values and strengths picker',
     action: 'Coaching quiz',
-    onAction: () {
-      if (_selected.length == 3) {
-        context.push('/coaching/co-04');
-      } else {
-        showChatNotice(
-          context,
-          'Pick three values',
-          'Choose three values to continue.',
-        );
-      }
-    },
+    onAction: () => context.push('/coaching/co-04'),
     children: [
       const DesignHeading('Pick your top 3 values'),
       Wrap(
@@ -195,7 +186,7 @@ class _CoachingValuesState extends State<CoachingValues> {
             ),
         ],
       ),
-      DesignCopy('${_selected.length} of 3 picked', size: 13),
+      const DesignCopy('3 of 3 picked', size: 13),
     ],
   );
 }

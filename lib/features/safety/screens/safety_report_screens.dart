@@ -220,7 +220,17 @@ Widget safetyHelp(BuildContext context) => FlowForm(
 Widget safetyClosedConnection(BuildContext context) => SafetyFlowPage(
   title: 'Report closed connection',
   action: 'Hidden message, tap to view',
-  onAction: () => context.push('/chats/ch-13'),
+  onAction: () async {
+    final reveal = await openDesignSheet(context, 33);
+    if (!context.mounted || reveal?.confirmed != true) return;
+    final decision = await openDesignSheet(context, 34);
+    if (!context.mounted || decision?.confirmed != true) return;
+    if (decision?.choice == 'Unmatch and report') {
+      context.push('/safety/sf-02');
+    } else {
+      await openDesignSheet(context, 32);
+    }
+  },
   children: [
     const DesignHeading('Report after unmatch'),
     const DesignCopy(

@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -40,7 +41,12 @@ class St09ContactExclusionScreen extends ConsumerWidget {
             DesignRow(
               title: 'Block a phone number',
               subtitle: '',
-              onTap: () => _block(context, ref, 'Block a phone number'),
+              onTap: () async {
+                final advice = await openDesignSheet(context, 32);
+                if (context.mounted && advice?.confirmed == true) {
+                  await _block(context, ref, 'Block a phone number');
+                }
+              },
             ),
             DesignRow(
               title: 'Block an email',

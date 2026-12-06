@@ -12,6 +12,7 @@ enum SheetSectionKind {
   notice,
   photo,
   stars,
+  preview,
 }
 
 class SheetSection {
@@ -20,11 +21,15 @@ class SheetSection {
     this.entries = const [],
     this.selected = -1,
     this.alternate = false,
+    this.accent = false,
+    this.rowIcons = const [],
   });
   final SheetSectionKind kind;
   final List<(String, String)> entries;
   final int selected;
   final bool alternate;
+  final bool accent;
+  final List<String> rowIcons;
 }
 
 class SheetSpec {
@@ -37,6 +42,7 @@ class SheetSpec {
     required this.actions,
     this.sections = const [],
     this.outlinedSecond = false,
+    this.banner = false,
   });
 
   final String background;
@@ -47,6 +53,7 @@ class SheetSpec {
   final List<String> actions;
   final List<SheetSection> sections;
   final bool outlinedSecond;
+  final bool banner;
 }
 
 class SheetResult {

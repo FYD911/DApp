@@ -1,3 +1,4 @@
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -66,6 +67,39 @@ class Ch10SettingsScreen extends ConsumerWidget {
                         );
                   },
                 ),
+              DesignRow(
+                title: 'Snooze chat notifications',
+                subtitle: ref.watch(snoozedChatsProvider)[id] ?? '',
+                onTap: () async {
+                  final result = await openDesignSheet(context, 35);
+                  if (!context.mounted || result?.confirmed != true) return;
+                  ref
+                      .read(snoozedChatsProvider.notifier)
+                      .update(
+                        (entries) => {
+                          ...entries,
+                          id: result?.choice ?? '1 hour',
+                        },
+                      );
+                  final nudge = await openDesignSheet(context, 36);
+                  if (context.mounted && nudge?.confirmed == true) {
+                    ref
+                        .read(localMessagesProvider.notifier)
+                        .update(
+                          (messages) => {
+                            ...messages,
+                            id: [
+                              ...?messages[id],
+                              const LocalChatMessage(
+                                'What are you up to this weekend?',
+                              ),
+                            ],
+                          },
+                        );
+                    openChatThread(context, id);
+                  }
+                },
+              ),
               DesignRow(
                 title: 'Chat theme',
                 subtitle: theme,

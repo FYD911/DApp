@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import '../../sheets/sheet_navigation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
@@ -41,7 +43,15 @@ class St07SubscriptionScreen extends ConsumerWidget {
           ScreenColumn(
             gap: 8,
             children: [
-              const SettingsLink('Change plan', '', '/profile/pr-06'),
+              DesignRow(
+                title: 'Change plan',
+                subtitle: '',
+                onTap: () async {
+                  final result = await openDesignSheet(context, 39);
+                  if (context.mounted && result?.confirmed == true)
+                    context.push('/profile/pr-06');
+                },
+              ),
               const SettingsDemoRow(
                 'Restore purchases',
                 '',
@@ -51,22 +61,23 @@ class St07SubscriptionScreen extends ConsumerWidget {
                 title: ending ? 'Keep subscription' : 'Cancel subscription',
                 subtitle: 'Keeps Plus until 3 Jan',
                 onTap: () async {
-                  final action = ending
-                      ? 'Keep subscription'
-                      : 'Cancel subscription';
-                  if (await confirmChatAction(
-                        context,
-                        action,
-                        'Update your demo Plus renewal?',
-                        action,
-                      ) &&
-                      context.mounted) {
+                  if (ending) {
                     ref
                             .read(
                               settingsSubscriptionCancelledProvider.notifier,
                             )
                             .state =
-                        !ending;
+                        false;
+                    return;
+                  }
+                  final result = await openDesignSheet(context, 40);
+                  if (context.mounted && result?.action == 1) {
+                    ref
+                            .read(
+                              settingsSubscriptionCancelledProvider.notifier,
+                            )
+                            .state =
+                        true;
                   }
                 },
               ),

@@ -169,6 +169,7 @@ class DiscoverPage extends StatelessWidget {
     this.stackedFooter = false,
     this.topLevel = false,
     this.headerTopPadding = 24,
+    this.bodyTopPadding = 8,
     this.titleMaxWidth,
     this.titleFontSize = 17,
     this.hasHeroIcon = false,
@@ -187,6 +188,7 @@ class DiscoverPage extends StatelessWidget {
   final bool stackedFooter;
   final bool topLevel;
   final double headerTopPadding;
+  final double bodyTopPadding;
   final double? titleMaxWidth;
   final double titleFontSize;
   final bool hasHeroIcon;
@@ -239,7 +241,10 @@ class DiscoverPage extends StatelessWidget {
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               18,
-              designBodyTopPadding(8, hasHeroIcon: topLevel || hasHeroIcon),
+              designBodyTopPadding(
+                bodyTopPadding,
+                hasHeroIcon: topLevel || hasHeroIcon,
+              ),
               18,
               20,
             ),

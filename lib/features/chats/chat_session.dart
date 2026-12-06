@@ -20,7 +20,13 @@ final archivedChatsProvider = StateProvider<Set<String>>((ref) => const {});
 final demoArchivedThreadsProvider = StateProvider<Set<String>>(
   (ref) => demoArchivedChats.keys.toSet(),
 );
+final snoozedChatsProvider = StateProvider<Map<String, String>>(
+  (ref) => const {},
+);
 final mutedChatsProvider = StateProvider<Set<String>>((ref) => const {});
+final unmatchReasonsProvider = StateProvider<Map<String, String>>(
+  (ref) => const {},
+);
 final removedChatsProvider = StateProvider<Set<String>>((ref) => const {});
 final chatPreferencesProvider = StateProvider<Map<String, Map<String, bool>>>(
   (ref) => const {},
