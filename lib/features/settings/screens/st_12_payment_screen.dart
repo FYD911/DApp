@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
@@ -23,18 +22,14 @@ class _St12PaymentScreenState extends State<St12PaymentScreen> {
         ScreenColumn(
           gap: 8,
           children: [
-            for (final (method, detail, icon) in const [
-              ('Visa ending 4417', 'Default', 'device-check'),
-              ('Apple Pay', '', 'passkey'),
-              ('Pay on the web', 'Saves store fees', 'discover-invite'),
+            for (final (method, detail) in const [
+              ('Visa ending 4417', 'Default'),
+              ('Apple Pay', ''),
+              ('Pay on the web', 'Saves store fees'),
             ])
               DesignRow(
                 title: method,
                 subtitle: detail,
-                icon: icon,
-                trailing: _method == method
-                    ? const Icon(Icons.check, color: AppColors.hot, size: 18)
-                    : null,
                 onTap: () => setState(() => _method = method),
               ),
           ],

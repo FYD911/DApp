@@ -85,19 +85,24 @@ class _Ds09PriorityScreenState extends ConsumerState<Ds09PriorityScreen> {
             ),
           ),
           const DesignHeading('Send a Rose'),
-          DesignCopy(
-            available
-                ? 'Roses are shown first. You have 1 free Rose this week.'
-                : 'You’ve used your free Rose this week.',
-          ),
-          DesignField(
-            label: 'Add a note',
-            hint: '',
-            controller: _note,
-            lines: 4,
-            textStyle: const TextStyle(fontSize: 17, height: 1.1),
-            verticalPadding: 16,
-            fixedHeight: 109,
+          ScreenColumn(
+            gap: 11,
+            children: [
+              DesignCopy(
+                available
+                    ? 'Roses are shown first. You have 1 free Rose this week.'
+                    : 'You’ve used your free Rose this week.',
+              ),
+              DesignField(
+                label: 'Add a note',
+                hint: '',
+                controller: _note,
+                lines: 4,
+                textStyle: const TextStyle(fontSize: 17, height: 1.1),
+                verticalPadding: 16,
+                fixedHeight: 109,
+              ),
+            ],
           ),
         ],
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/design_widgets.dart';
 import '../../chats/chat_widgets.dart';
@@ -61,34 +62,53 @@ class _St03ZonesScreenState extends ConsumerState<St03ZonesScreen> {
                     _change(entry.key);
                   },
                 ),
-              const SettingsLink(
-                'Marriage profile',
-                '',
-                '/profile/pr-02?zone=Marriage',
-              ),
-              const SettingsDemoRow(
-                'Pick a new admin before leaving a group',
-                '',
-                'Admins can hand over their group to another member before leaving.',
-              ),
             ],
           ),
         ],
       ),
-      footer: AppButton(
-        'Pause zone confirm',
-        onPressed: () {
-          final active = zones.entries.where(
-            (entry) => entry.value == 'Active',
-          );
-          if (active.isEmpty) {
-            showChatNotice(context, 'Zones', 'All joined zones are paused.');
-            return;
-          }
-          _change(
-            zones[_activeZone] == 'Active' ? _activeZone : active.first.key,
-          );
-        },
+      footer: ScreenColumn(
+        gap: 8,
+        children: [
+          AppButton(
+            'Marriage profile',
+
+            onPressed: () => context.push('/profile/pr-02?zone=Marriage'),
+          ),
+          AppButton(
+            'Pick a new admin before leaving a group',
+            primary: false,
+            outlined: true,
+            minHeight: 52,
+            leftAligned: true,
+            onPressed: () => showChatNotice(
+              context,
+              'Pick a new admin',
+              'Admins can hand over their group to another member before leaving.',
+            ),
+          ),
+          AppButton(
+            'Pause zone confirm',
+            primary: false,
+            outlined: true,
+            minHeight: 52,
+            onPressed: () {
+              final active = zones.entries.where(
+                (entry) => entry.value == 'Active',
+              );
+              if (active.isEmpty) {
+                showChatNotice(
+                  context,
+                  'Zones',
+                  'All joined zones are paused.',
+                );
+                return;
+              }
+              _change(
+                zones[_activeZone] == 'Active' ? _activeZone : active.first.key,
+              );
+            },
+          ),
+        ],
       ),
     );
   }

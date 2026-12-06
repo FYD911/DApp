@@ -28,6 +28,7 @@ class _St08VisibilityPreviewScreenState
         children: [
           ProfilePicker(
             const ['Dating', 'Marriage'],
+            accentSelection: false,
             selected: _zone,
             onSelect: (value) => setState(() => _zone = value),
           ),
@@ -44,7 +45,14 @@ class _St08VisibilityPreviewScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 4,
                   children: [
-                    const DesignHeading('Zara, 29', size: 22),
+                    const Text(
+                      'Zara, 29',
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0,
+                      ),
+                    ),
                     DesignCopy(
                       blurred
                           ? 'Photos blurred · first name only'

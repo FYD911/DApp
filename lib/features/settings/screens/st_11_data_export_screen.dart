@@ -20,6 +20,7 @@ class St11DataExportScreen extends StatelessWidget {
             ('Email with link', ''),
           ],
           completed: 1,
+          stepPadding: 6,
         ),
       ],
     ),

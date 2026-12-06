@@ -96,6 +96,7 @@ class _Pr16SharingScreenState extends State<Pr16SharingScreen> {
         ),
         AppButton(
           'Show: Shared profile not available',
+          minHeight: 52,
           primary: false,
           outlined: true,
           onPressed: () => showChatNotice(

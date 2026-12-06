@@ -101,6 +101,7 @@ class Pr10WalletScreen extends ConsumerWidget {
           ),
           AppButton(
             'Auto top-up offer',
+            minHeight: 52,
             primary: false,
             outlined: true,
             onPressed: () => showChatNotice(

@@ -250,7 +250,7 @@ class DiscoverPage extends StatelessWidget {
                     heightFactor: 1,
                     child: Padding(
                       padding: stackedFooter
-                          ? const EdgeInsets.fromLTRB(20, 12, 20, 22)
+                          ? const EdgeInsets.fromLTRB(20, 12, 20, 16)
                           : EdgeInsets.fromLTRB(
                               20,
                               9 - footerLift,
@@ -507,7 +507,7 @@ class ProfileSwipeCard extends StatelessWidget {
           Positioned(
             left: 18,
             right: 18,
-            bottom: lowerDetails ? 76 : 86,
+            bottom: lowerDetails ? 74 : 86,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 4,

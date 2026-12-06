@@ -39,11 +39,7 @@ class St02PrivacyScreen extends StatelessWidget {
     footer: ScreenColumn(
       gap: 8,
       children: [
-        AppButton(
-          'Chat export',
-          minHeight: 52,
-          onPressed: () => context.push('/chats/ch-18'),
-        ),
+        AppButton('Chat export', onPressed: () => context.push('/chats/ch-18')),
         AppButton(
           'Visibility preview',
           primary: false,

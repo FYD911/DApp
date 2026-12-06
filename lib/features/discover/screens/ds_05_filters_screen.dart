@@ -183,8 +183,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
               for (final filter in DiscoverFilter.values)
                 DesignRow(
                   title: filter.label,
-                  verticalPadding: 8,
-                  minHeight: 52,
+                  verticalPadding: 7.5,
+                  minHeight: 58,
                   subtitle: state.value(filter),
                   trailing: DesignCopy(
                     state.strict.contains(filter) ? 'Strict' : 'Flexible',
@@ -196,8 +196,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.signalsOnly,
                 child: DesignRow(
                   title: 'Has Signals badge',
-                  verticalPadding: 8,
-                  minHeight: 52,
+                  verticalPadding: 7.5,
+                  minHeight: 56,
                   subtitle: '',
                   trailing: DesignSwitch(enabled: state.signalsOnly),
                   onTap: () => session.setSignals(!state.signalsOnly),
@@ -207,8 +207,8 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 toggled: state.prioritiseNearby,
                 child: DesignRow(
                   title: 'Prioritise nearby',
-                  verticalPadding: 8,
-                  minHeight: 52,
+                  verticalPadding: 7.5,
+                  minHeight: 58,
                   subtitle: 'Not a hard filter',
                   trailing: DesignSwitch(enabled: state.prioritiseNearby),
                   onTap: () => session.setNearby(!state.prioritiseNearby),
@@ -232,6 +232,7 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                 ),
                 Text(
                   poolSize == 0 ? '0 people' : '1,240 people',
+                  key: const ValueKey('pool-count'),
                   textAlign: TextAlign.end,
                   style: const TextStyle(
                     color: AppColors.hot,
@@ -246,6 +247,7 @@ class _Ds05FiltersScreenState extends ConsumerState<Ds05FiltersScreen> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: FractionallySizedBox(
+                      key: const ValueKey('pool-progress'),
                       widthFactor: poolSize == 0 ? 0 : .56,
                       child: const DecoratedBox(
                         decoration: BoxDecoration(

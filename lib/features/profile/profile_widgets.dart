@@ -51,12 +51,14 @@ class ProfilePicker extends StatelessWidget {
     this.values, {
     required this.selected,
     required this.onSelect,
+    this.accentSelection = true,
     super.key,
   });
 
   final List<String> values;
   final String selected;
   final ValueChanged<String> onSelect;
+  final bool accentSelection;
 
   @override
   Widget build(BuildContext context) => Wrap(
@@ -67,6 +69,7 @@ class ProfilePicker extends StatelessWidget {
         DesignPill(
           value,
           selected: value == selected,
+          accentSelection: accentSelection,
           onPressed: () => onSelect(value),
         ),
     ],

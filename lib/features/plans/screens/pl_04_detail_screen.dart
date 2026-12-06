@@ -82,6 +82,7 @@ class Pl04DetailScreen extends ConsumerWidget {
           AppButton('Plans home', onPressed: () => context.go(plansHome)),
           AppButton(
             'Reschedule picker',
+            minHeight: 52,
             primary: false,
             outlined: true,
             onPressed: () => context.push('/plans/pl-02'),

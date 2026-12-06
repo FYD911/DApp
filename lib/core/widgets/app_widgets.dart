@@ -11,6 +11,7 @@ class AppButton extends StatelessWidget {
     this.filled = false,
     this.minHeight,
     this.leading,
+    this.leftAligned = false,
     super.key,
   });
   final String label;
@@ -20,13 +21,14 @@ class AppButton extends StatelessWidget {
   final bool filled;
   final double? minHeight;
   final Widget? leading;
+  final bool leftAligned;
 
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(primary ? 999 : 16);
     final text = Text(
       label,
-      textAlign: TextAlign.center,
+      textAlign: leftAligned ? TextAlign.start : TextAlign.center,
       style: const TextStyle(letterSpacing: 0),
     );
     return DecoratedBox(
@@ -46,6 +48,10 @@ class AppButton extends StatelessWidget {
               ? AppColors.text
               : AppColors.hot,
           minimumSize: Size(double.infinity, minHeight ?? (primary ? 50 : 52)),
+          padding: leftAligned
+              ? const EdgeInsets.symmetric(horizontal: 20, vertical: 6)
+              : null,
+          alignment: leftAligned ? Alignment.centerLeft : Alignment.center,
           visualDensity: primary || minHeight != null
               ? VisualDensity.standard
               : null,
@@ -53,6 +59,7 @@ class AppButton extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w700,
             fontSize: 16,
+            height: leftAligned ? 1.2 : null,
             letterSpacing: 0,
           ),
         ),

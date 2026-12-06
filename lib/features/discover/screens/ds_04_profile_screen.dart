@@ -146,6 +146,7 @@ class Ds04ProfileScreen extends ConsumerWidget {
           AppButton('Compatibility map', onPressed: showCompatibility),
           AppButton(
             'Recommend to a friend',
+            minHeight: 52,
             primary: false,
             outlined: true,
             onPressed: () async {

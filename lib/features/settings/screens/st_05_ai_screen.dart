@@ -26,7 +26,7 @@ class St05AiScreen extends StatelessWidget {
               subtitle: 'Only when you open it',
               initial: true,
             ),
-            SettingsLink('Your Type card', '', '/profile/pr-28'),
+            SettingsToggle('Your Type card', initial: true, darkOnKnob: true),
           ],
         ),
         const DesignCopy('AI never sends anything without you.', size: 13),

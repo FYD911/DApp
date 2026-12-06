@@ -24,13 +24,14 @@ class St04NotificationsScreen extends StatelessWidget {
             ),
             SettingsToggle(
               'Likes',
+              subtitle: 'Daily digest',
               darkOnKnob: true,
               initial: true,
               preference: 'notification.likes',
             ),
-            SettingsToggle('Daily digest', darkOnKnob: true, initial: false),
             SettingsToggle(
               'Email',
+              greyOff: true,
               darkOnKnob: true,
               initial: false,
               preference: 'notification.email',

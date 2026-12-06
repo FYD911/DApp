@@ -20,11 +20,19 @@ class St07SubscriptionScreen extends ConsumerWidget {
             child: ScreenColumn(
               gap: 8,
               children: [
-                const DesignHeading('Plus', size: 22),
+                const Text(
+                  'Plus',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0,
+                  ),
+                ),
                 DesignCopy(
                   ending
                       ? 'Ends 3 Jan 2027'
                       : r'Renews 3 Jan 2027 · A$[PRICE]/month',
+                  size: 14,
                 ),
               ],
             ),

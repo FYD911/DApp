@@ -1,5 +1,7 @@
 import 'package:dating_to_marry/app.dart';
 import 'package:dating_to_marry/core/router/app_router.dart';
+import 'package:dating_to_marry/core/theme/app_colors.dart';
+import 'package:dating_to_marry/core/widgets/app_widgets.dart';
 import 'package:dating_to_marry/features/discover/discover_session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,18 +84,54 @@ void main() {
       '29': 'Instant Match',
       '30': 'Instant Match confirmed',
     };
+    const footerScreens = {
+      '03',
+      '04',
+      '05',
+      '06',
+      '07',
+      '08',
+      '09',
+      '10',
+      '11',
+      '12',
+    };
     for (final screen in headers.entries) {
       router.go('/discover/ds-${screen.key}');
       await tester.pumpAndSettle();
       expect(find.text(screen.value), findsWidgets);
       expect(find.text('Chats'), findsNothing, reason: screen.value);
       expect(find.byTooltip('Back'), findsOneWidget);
+      if (footerScreens.contains(screen.key)) {
+        final buttons = find
+            .byType(AppButton)
+            .evaluate()
+            .map((element) => tester.getRect(find.byWidget(element.widget)))
+            .where((rect) => rect.top > 700)
+            .toList();
+        expect(buttons.last.bottom, closeTo(828, 1), reason: screen.value);
+      }
       expect(tester.takeException(), isNull, reason: screen.value);
     }
 
     router.go('/discover/ds-05');
     await tester.pumpAndSettle();
     expect(find.text('1,240 people'), findsOneWidget);
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('pool-count')))
+          .style
+          ?.color,
+      AppColors.hot,
+    );
+    expect(
+      tester
+          .widget<FractionallySizedBox>(
+            find.byKey(const ValueKey('pool-progress')),
+          )
+          .widthFactor,
+      .56,
+    );
     expect(
       tester.getRect(find.widgetWithText(TextButton, 'AI search')).bottom,
       828,
@@ -119,6 +157,10 @@ void main() {
     router.go('/discover/ds-09');
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byType(TextFormField)).height, closeTo(109, 2));
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).style?.fontSize,
+      17,
+    );
     await tester.tap(find.text('Priority interest confirm'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Send a Rose'));
